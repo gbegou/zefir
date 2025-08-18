@@ -1,0 +1,26 @@
+# ZEFIR
+
+**ZEFIR provides Engineering students in Fluid mechanics with Instructional
+Resources and tools.**
+
+Welcome to the ZEFIR project — a collection of educational
+materials, Python scripts, and practical tools designed to support learning
+and teaching in fluid mechanics and aerodynamics.  
+
+Whether you are an engineering student exploring fundamental concepts or an
+instructor preparing classroom demonstrations, ZEFIR aims at offering
+accessible resources to deepen your understanding of fluid mechanics and aerodynamics.
+
+## Features
+- Interactive Python examples and simulations  
+- Step-by-step tutorials on key fluid mechanics principles  
+- Visualization scripts to illustrate flow behavior  
+
+## License
+This project is licensed under the **MIT License** — you are free to use,
+modify, and share the materials, provided the license notice is included.
+See the [LICENSE](./LICENSE) file for details.
+
+---
+
+**ZEFIR — turning flow into insight.**
