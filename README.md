@@ -21,6 +21,11 @@ This project is licensed under the **MIT License** — you are free to use,
 modify, and share the materials, provided the license notice is included.
 See the [LICENSE](./LICENSE) file for details.
 
+
+## Project organization
+The ``drafts'' folder is intended for project contributors to provide
+raw scripts.
+
 ---
 
 **ZEFIR — turning flow into insight.**
