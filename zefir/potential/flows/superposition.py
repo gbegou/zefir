@@ -8,6 +8,7 @@ potential flows into a single composite flow field.
 import numpy as np
 from ...types import CplxNDArray, List
 from .base import ComplexPotential
+from ...logging import debug, info, error
 
 
 class PotentialSuperposition(ComplexPotential):
@@ -46,6 +47,7 @@ class PotentialSuperposition(ComplexPotential):
     
     def __init__(self, flows: List[ComplexPotential]|None=None):
         self._flows = flows if flows is not None else []
+        info(f"Created PotentialSuperposition with {len(self._flows)} flows")
 
     def append(self, flow:ComplexPotential):
         """Add a flow to the superposition.
@@ -60,6 +62,8 @@ class PotentialSuperposition(ComplexPotential):
         >>> superposition = PotentialSuperposition()
         >>> superposition.append(UniformFlow((1.0, 0.0)))
         """
+        flow_name = flow.__class__.__name__
+        debug(f"Appending {flow_name} to superposition (now {len(self._flows)+1} flows)")
         self._flows.append(flow)
 
     def __call__(self, z: CplxNDArray, deriv:int=0) -> CplxNDArray:
@@ -77,7 +81,8 @@ class PotentialSuperposition(ComplexPotential):
         CplxNDArray
             Sum of potentials/velocities from all flows
         """
+        debug(f"Evaluating superposition of {len(self._flows)} flows at {z.size} points (deriv={deriv})")
         out = np.zeros(z.shape, dtype=z.dtype)
-        for flow in self._flows:
+        for i, flow in enumerate(self._flows):
             out += flow(z, deriv=deriv)
         return out

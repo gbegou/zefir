@@ -8,6 +8,7 @@ velocity throughout the entire domain.
 import numpy as np
 from ...types import Tuple, CplxNDArray
 from .base import ComplexPotential, FlowMetadata, InvalidDerivLevel
+from ...logging import debug, info, error
 
 
 class UniformFlow(ComplexPotential):
@@ -59,6 +60,7 @@ class UniformFlow(ComplexPotential):
     def __init__(self, infinite_velocity:Tuple[float, float]):
         self._vinf: complex = complex(*infinite_velocity)
         self._infinite_velocity = infinite_velocity
+        debug(f"Created UniformFlow with velocity V∞ = ({infinite_velocity[0]:.3f}, {infinite_velocity[1]:.3f})")
 
     def __call__(
             self, z: CplxNDArray, deriv:int=0) -> CplxNDArray:
@@ -82,8 +84,11 @@ class UniformFlow(ComplexPotential):
             If deriv is not 0 or 1
         """
         if deriv == 0:
+            debug(f"Evaluating uniform flow potential at {z.size} points")
             return self._vinf*z
         elif deriv == 1:
+            debug(f"Evaluating uniform flow velocity at {z.size} points")
             return self._vinf*np.ones(z.shape, dtype=z.dtype)
         else: 
+            error(f"Invalid derivative level {deriv} requested for UniformFlow")
             raise InvalidDerivLevel()

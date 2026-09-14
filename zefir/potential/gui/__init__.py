@@ -9,6 +9,7 @@ The GUI consists of:
 - **Plot Widget**: Matplotlib embedded widget for flow visualization
 - **Flow Manager**: Controls for adding, editing, and removing flows
 - **Visualization Panel**: Settings for display options (streamlines, contours, etc.)
+- **Log Panel**: Interactive logging viewer with level filtering
 
 Example
 -------
@@ -34,5 +35,6 @@ Or simply:
 """
 
 from .main_window import PotentialFlowGUI, main
+from ..logging import QtLogHandler, LogLevel, configure_log, info, debug, error
 
-__all__ = ["PotentialFlowGUI", "main"]
+__all__ = ["PotentialFlowGUI", "main", "QtLogHandler", "LogLevel", "configure_log", "info", "debug", "error"]

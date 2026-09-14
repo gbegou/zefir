@@ -12,6 +12,8 @@ from PySide6.QtGui import QAction
 from .plot_widget import PotentialFlowPlotWidget
 from .flow_widgets import FlowListManager
 from .visualization_panel import VisualizationPanel
+from .log_widget import LogWidget
+from ..logging import configure_log, info, debug, error, QtLogHandler, LogLevel
 
 
 class PotentialFlowGUI(QMainWindow):
@@ -19,9 +21,19 @@ class PotentialFlowGUI(QMainWindow):
     
     def __init__(self, parent=None):
         super().__init__(parent)
+        self._setup_logging()
         self._setup_ui()
         self._setup_connections()
         self._setup_menu()
+        info("GUI initialized successfully")
+        
+    def _setup_logging(self):
+        """Set up logging for the GUI."""
+        # Configure logging with Qt handler
+        configure_log(level=LogLevel.INFO, stream=True)
+        
+        # Create Qt log handler and connect to log widget
+        self.qt_handler = QtLogHandler()
         
     def _setup_ui(self):
         """Set up the main user interface."""
@@ -46,6 +58,20 @@ class PotentialFlowGUI(QMainWindow):
         self.vis_panel = VisualizationPanel()
         self.vis_dock.setWidget(self.vis_panel)
         self.addDockWidget(Qt.RightDockWidgetArea, self.vis_dock)
+        
+        # Bottom dock: Log panel
+        self.log_dock = QDockWidget("Log Console", self)
+        self.log_dock.setAllowedAreas(Qt.BottomDockWidgetArea | Qt.TopDockWidgetArea)
+        self.log_widget = LogWidget()
+        self.log_dock.setWidget(self.log_widget)
+        self.addDockWidget(Qt.BottomDockWidgetArea, self.log_dock)
+        
+        # Connect Qt handler to log widget
+        self.qt_handler.log_signal.connect(self.log_widget.add_log)
+        
+        # Add handler to logger
+        from ..logging import add_handler
+        add_handler(self.qt_handler)
         
         # Central plot area
         self.plot_widget = PotentialFlowPlotWidget()
