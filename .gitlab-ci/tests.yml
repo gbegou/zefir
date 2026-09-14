@@ -24,12 +24,12 @@ test-potential-gui:
   script:
     - python -m pytest zefir/potential/gui/tests -v --tb=short -k "not test_gui_creation"
 
-# Test all components with full coverage
+# Test all components with full coverage (excluding GUI which requires display)
 test-all:
   extends: .test-template
   stage: test
   script:
-    - python -m pytest zefir/potential -v --tb=short --cov=zefir --cov-report=xml:coverage.xml --cov-report=term-missing
+    - python -m pytest zefir/potential/flows -v --tb=short --cov=zefir --cov-report=xml:coverage.xml --cov-report=term-missing
   artifacts:
     reports:
       coverage_report:
