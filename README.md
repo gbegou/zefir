@@ -1,5 +1,7 @@
 # ZEFIR
 
+![ZEFIR Logo](docs/source/_static/zefir-logo-stacked.svg)
+
 **ZEFIR provides Engineering students in Fluid mechanics with Instructional
 Resources and tools.**
 
