@@ -19,7 +19,8 @@ class TestUniformFlow:
         """Test UniformFlow with diagonal velocity."""
         flow = UniformFlow(infinite_velocity=(1.0, 1.0))
         
-        assert flow._vinf == complex(1.0, 1.0)
+        # In complex potential theory: _vinf = Vx - i*Vy
+        assert flow._vinf == complex(1.0, -1.0)
     
     def test_call_potential(self):
         """Test potential evaluation."""
@@ -36,8 +37,10 @@ class TestUniformFlow:
         flow = UniformFlow(infinite_velocity=(3.0, 4.0))
         z = np.array([1+0j, 2+0j, 0+1j])
         
+        # _vinf = 3 - 4j (convention: Vx - i*Vy)
+        # __call__ with deriv=1 returns _vinf
         velocity = flow(z, deriv=1)
-        expected = np.full_like(z, 3.0 + 4.0j)
+        expected = np.full_like(z, 3.0 - 4.0j)
         
         np.testing.assert_array_almost_equal(velocity, expected)
     
@@ -48,8 +51,10 @@ class TestUniformFlow:
         
         velocity = flow.velocity(z)
         
-        # Velocity should be constant everywhere and equal to conjugate
-        expected = np.conj(1.0 + 2.0j)
+        # velocity() returns the physical velocity (u + iv)
+        # which is the conjugate of _vinf (u - iv)
+        # _vinf = 1 - 2j, so velocity = conj(1 - 2j) = 1 + 2j
+        expected = np.full_like(z, 1.0 + 2.0j)
         assert np.allclose(velocity, expected)
     
     def test_get_parameters(self):
@@ -86,5 +91,6 @@ class TestUniformFlow:
         z = np.array([1+1j])
         
         velocity = flow.velocity(z)
-        # velocity() returns conjugate
-        assert velocity[0] == np.conj(complex(0.0, -1.0))
+        # _vinf = 0 - i*(-1) = 0 + 1j = 1j
+        # velocity() returns conj(_vinf) = conj(1j) = -1j
+        assert velocity[0] == -1j
