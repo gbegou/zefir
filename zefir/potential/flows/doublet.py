@@ -6,7 +6,7 @@ pattern commonly used to model flow around cylinders.
 """
 
 import numpy as np
-from ...types import Tuple, CplxNDArray
+from ...typing import Tuple, CplxNDArray, ParamType
 from .base import ComplexPotential, FlowMetadata, InvalidDerivLevel
 
 
@@ -48,13 +48,13 @@ class DoubletFlow(ComplexPotential):
         "Doublet",
         {
             "intensity": {
-                "type": "float",
+                "type": ParamType.FLOAT,
                 "default": 1.0,
                 "min": -100,
                 "max": 100
             },
             "center": {
-                "type": "vector2",
+                "type": ParamType.VECTOR2,
                 "default": [0.0, 0.0],
                 "min": -10,
                 "max": 10,

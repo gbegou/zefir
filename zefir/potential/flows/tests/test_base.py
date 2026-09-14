@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 from zefir.potential.flows.base import FlowMetadata, ComplexPotential
-from zefir.types import FrameType
+from zefir.typing import FrameType, ParamType
 
 
 class TestFlowMetadata:
@@ -14,8 +14,8 @@ class TestFlowMetadata:
         metadata = FlowMetadata(
             "Test Flow",
             {
-                "param1": {"type": "float", "default": 1.0, "min": 0, "max": 10},
-                "param2": {"type": "vector2", "default": [0.0, 0.0]}
+                "param1": {"type": ParamType.FLOAT, "default": 1.0, "min": 0, "max": 10},
+                "param2": {"type": ParamType.VECTOR2, "default": [0.0, 0.0]}
             },
             has_position=True
         )

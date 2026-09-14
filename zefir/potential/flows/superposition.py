@@ -6,7 +6,7 @@ potential flows into a single composite flow field.
 """
 
 import numpy as np
-from ...types import CplxNDArray, List
+from ...typing import CplxNDArray, List, ParamType
 from .base import ComplexPotential
 from zefir.logging import debug, info, error
 

@@ -6,7 +6,7 @@ which can model corner flows and other power-law potential flows.
 """
 
 import numpy as np
-from ...types import CplxNDArray
+from ...typing import CplxNDArray, ParamType
 from .base import ComplexPotential, FlowMetadata, InvalidDerivLevel
 
 
@@ -51,13 +51,13 @@ class PowerFlow(ComplexPotential):
         "Power Law",
         {
             "alpha": {
-                "type": "float",
+                "type": ParamType.FLOAT,
                 "default": 1.0,
                 "min": -10,
                 "max": 10
             },
             "beta": {
-                "type": "float",
+                "type": ParamType.FLOAT,
                 "default": 1.0,
                 "min": 0.1,
                 "max": 10

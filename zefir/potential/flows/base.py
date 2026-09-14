@@ -6,7 +6,7 @@ with metadata support for automatic GUI generation.
 """
 
 import numpy as np
-from ...types import Tuple, CplxNDArray, List, FrameType
+from ...typing import Tuple, CplxNDArray, List, FrameType, ParamType
 
 InvalidDerivLevel = ValueError
 
@@ -29,11 +29,12 @@ class FlowMetadata:
         
     Examples
     --------
+    >>> from zefir.typing import ParamType
     >>> metadata = FlowMetadata(
     ...     "Source Flow",
     ...     {
-    ...         "flow_rate": {"type": "float", "default": 1.0, "min": -100, "max": 100},
-    ...         "center": {"type": "vector2", "default": [0.0, 0.0], "min": -10, "max": 10}
+    ...         "flow_rate": {"type": ParamType.FLOAT, "default": 1.0, "min": -100, "max": 100},
+    ...         "center": {"type": ParamType.VECTOR2, "default": [0.0, 0.0], "min": -10, "max": 10}
     ...     },
     ...     has_position=True
     ... )
@@ -75,8 +76,9 @@ class ComplexPotential:
         
     Examples
     --------
+    >>> from zefir.typing import ParamType
     >>> class MyFlow(ComplexPotential):
-    ...     metadata = FlowMetadata("My Flow", {"param": {"type": "float", "default": 1.0}})
+    ...     metadata = FlowMetadata("My Flow", {"param": {"type": ParamType.FLOAT, "default": 1.0}})
     ...     def __init__(self, param=1.0):
     ...         self._param = param
     ...     def __call__(self, z, deriv=0):

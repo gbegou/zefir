@@ -11,6 +11,14 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtCore import Signal, Qt
 from zefir.potential.flows.base import ComplexPotential
+from zefir.typing import ParamType
+
+
+def _get_param_type_str(param_type) -> str:
+    """Convert parameter type to string, handling both enum and string values."""
+    if isinstance(param_type, ParamType):
+        return param_type.value
+    return str(param_type)
 from zefir.potential.flows.uniform import UniformFlow
 from zefir.potential.flows.source import SourceFlow
 from zefir.potential.flows.doublet import DoubletFlow
@@ -156,7 +164,8 @@ class GenericFlowWidget(QWidget):
         metadata = self._flow.metadata
         
         for param_name, param_info in metadata.parameters.items():
-            if param_info["type"] == "float":
+            type_str = _get_param_type_str(param_info["type"])
+            if type_str == "float":
                 debug(f"*** GENERIC FLOW WIDGET: Creating controls for parameter '{param_name}'")
                 # Create spinbox
                 spin = QDoubleSpinBox()
@@ -188,7 +197,8 @@ class GenericFlowWidget(QWidget):
                 layout.addRow(param_name.capitalize(), container)
                 debug(f"*** GENERIC FLOW WIDGET: Created controls for '{param_name}'")
                 
-            elif param_info["type"] == "vector2":
+            type_str = _get_param_type_str(param_info["type"])
+            if type_str == "vector2":
                 debug(f"*** GENERIC FLOW WIDGET: Creating controls for vector2 parameter '{param_name}'")
                 # Create container for X controls
                 x_container = QWidget()
@@ -301,12 +311,13 @@ class GenericFlowWidget(QWidget):
         metadata = self._flow.metadata
         
         for param_name, param_info in metadata.parameters.items():
-            if param_info["type"] == "float":
+            type_str = _get_param_type_str(param_info["type"])
+            if type_str == "float":
                 spin = self.findChild(QDoubleSpinBox, f"spin_{param_name}")
                 if spin:
                     params[param_name] = spin.value()
                     
-            elif param_info["type"] == "vector2":
+            if type_str == "vector2":
                 x_spin = self.findChild(QDoubleSpinBox, f"spin_{param_name}_x")
                 y_spin = self.findChild(QDoubleSpinBox, f"spin_{param_name}_y")
                 if x_spin and y_spin:
@@ -344,7 +355,7 @@ class GenericFlowWidget(QWidget):
         """Update position from mouse placement."""
         metadata = self._flow.metadata
         for param_name, param_info in metadata.parameters.items():
-            if param_info["type"] == "vector2":
+            if _get_param_type_str(param_info["type"]) == "vector2":
                 x_spin = self.findChild(QDoubleSpinBox, f"spin_{param_name}_x")
                 y_spin = self.findChild(QDoubleSpinBox, f"spin_{param_name}_y")
                 if x_spin and y_spin:
@@ -637,7 +648,7 @@ class FlowListManager(QWidget):
         """Update position from mouse placement."""
         metadata = self._flow.metadata
         for param_name, param_info in metadata.parameters.items():
-            if param_info["type"] == "vector2":
+            if _get_param_type_str(param_info["type"]) == "vector2":
                 x_spin = self.findChild(QDoubleSpinBox, f"spin_{param_name}_x")
                 y_spin = self.findChild(QDoubleSpinBox, f"spin_{param_name}_y")
                 if x_spin and y_spin:

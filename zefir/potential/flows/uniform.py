@@ -6,7 +6,7 @@ velocity throughout the entire domain.
 """
 
 import numpy as np
-from ...types import Tuple, CplxNDArray
+from ...typing import Tuple, CplxNDArray, ParamType
 from .base import ComplexPotential, FlowMetadata, InvalidDerivLevel
 from zefir.logging import debug, info, error
 
@@ -47,7 +47,7 @@ class UniformFlow(ComplexPotential):
         "Uniform Flow",
         {
             "infinite_velocity": {
-                "type": "vector2",
+                "type": ParamType.VECTOR2,
                 "default": [1.0, 0.0],
                 "min": -10,
                 "max": 10,
