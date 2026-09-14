@@ -164,7 +164,7 @@ class FlowListManager(QWidget):
         add_layout.addWidget(self.flow_combo)
         
         self.add_button = QPushButton("Add")
-        self.add_button.clicked.connect(self._add_flow)
+        self.add_button.clicked.connect(lambda: self._add_flow())
         add_layout.addWidget(self.add_button)
         layout.addLayout(add_layout)
         
@@ -185,7 +185,12 @@ class FlowListManager(QWidget):
         """Add a new flow of selected type."""
         if flow_instance is None:
             flow_type_name = self.flow_combo.currentText()
-            flow_class = self.FLOW_TYPES[flow_type_name]
+            flow_class = self.FLOW_TYPES.get(flow_type_name)
+            
+            if flow_class is None:
+                from zefir.logging import error
+                error(f"Unknown flow type: {flow_type_name}")
+                return
             
             # Create with default parameters based on flow type
             try:
@@ -205,7 +210,15 @@ class FlowListManager(QWidget):
             except Exception as e:
                 from zefir.logging import error
                 error(f"Failed to create flow instance: {e}")
+                import traceback
+                traceback.print_exc()
                 return  # Don't add the flow if creation failed
+        
+        # Double-check flow_instance is valid
+        if flow_instance is None:
+            from zefir.logging import error
+            error("flow_instance is None after creation attempt")
+            return
         
         # Create widget
         flow_widget = GenericFlowWidget(flow_instance)
@@ -239,7 +252,8 @@ class FlowListManager(QWidget):
         del item
         
         # Update indices in remaining items
-        for i, item in enumerate(self.flow_list.items()):
+        for i in range(self.flow_list.count()):
+            item = self.flow_list.item(i)
             item.setData(Qt.UserRole, i)
             
         # Emit signal
