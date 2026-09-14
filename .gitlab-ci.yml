@@ -18,67 +18,31 @@ build:
       - .coverage
     expire_in: 1 week
 
-# Test: Base package tests
-test-base:
+# Test: All potential flow tests
+test-potential-flows:
   stage: test
   script:
-    - python -m pytest zefir/potential/flows/tests/test_base.py -v --tb=short
+    - python -m pytest zefir/potential/flows/tests -v --tb=short --cov=zefir.potential.flows --cov-report=xml:coverage.xml --cov-report=term-missing
   needs: ["build"]
-
-# Test: Uniform flow tests
-test-uniform:
-  stage: test
-  script:
-    - python -m pytest zefir/potential/flows/tests/test_uniform.py -v --tb=short
-  needs: ["build"]
-
-# Test: Source flow tests
-test-source:
-  stage: test
-  script:
-    - python -m pytest zefir/potential/flows/tests/test_source.py -v --tb=short
-  needs: ["build"]
-
-# Test: Doublet flow tests
-test-doublet:
-  stage: test
-  script:
-    - python -m pytest zefir/potential/flows/tests/test_doublet.py -v --tb=short
-  needs: ["build"]
-
-# Test: Vortex flow tests
-test-vortex:
-  stage: test
-  script:
-    - python -m pytest zefir/potential/flows/tests/test_vortex.py -v --tb=short
-  needs: ["build"]
-
-# Test: Power flow tests
-test-power:
-  stage: test
-  script:
-    - python -m pytest zefir/potential/flows/tests/test_power.py -v --tb=short
-  needs: ["build"]
-
-# Test: Superposition tests
-test-superposition:
-  stage: test
-  script:
-    - python -m pytest zefir/potential/flows/tests/test_superposition.py -v --tb=short
-  needs: ["build"]
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+    when: always
 
 # Test: GUI tests (non-visual)
-test-gui:
+test-potential-gui:
   stage: test
   script:
     - python -m pytest zefir/potential/gui/tests -v --tb=short -k "not test_gui_creation"
   needs: ["build"]
 
-# Test: All flow tests with coverage
-test-all-flows:
+# Test: All tests with coverage report
+test-all:
   stage: test
   script:
-    - python -m pytest zefir/potential/flows/tests -v --tb=short --cov=zefir.potential.flows --cov-report=xml:coverage.xml --cov-report=term-missing
+    - python -m pytest zefir/potential -v --tb=short --cov=zefir --cov-report=xml:coverage.xml --cov-report=term-missing
   needs: ["build"]
   artifacts:
     reports:
