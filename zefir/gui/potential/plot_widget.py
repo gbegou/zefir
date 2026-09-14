@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from zefir.potential import PotentialSuperposition, ComplexPotential
+from zefir.logging import info
 
 
 class PotentialFlowPlotWidget(QWidget):
@@ -87,6 +88,7 @@ class PotentialFlowPlotWidget(QWidget):
         self._flows = PotentialSuperposition()
         for flow in flows:
             self._flows.append(flow)
+        info(f"Updated superposition with {len(flows)} flow(s)")
         self._redraw()
         
     def set_visualization_mode(self, mode: str):

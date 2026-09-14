@@ -58,7 +58,9 @@ class UniformFlow(ComplexPotential):
     )
     
     def __init__(self, infinite_velocity:Tuple[float, float]):
-        self._vinf: complex = complex(*infinite_velocity)
+        # In complex potential theory: dw/dz = u - iv
+        # So we need to negate the y-component when creating the complex velocity
+        self._vinf: complex = complex(infinite_velocity[0], -infinite_velocity[1])
         self._infinite_velocity = infinite_velocity
         debug(f"Created UniformFlow with velocity V∞ = ({infinite_velocity[0]:.3f}, {infinite_velocity[1]:.3f})")
 

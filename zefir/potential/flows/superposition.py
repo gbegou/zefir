@@ -47,7 +47,7 @@ class PotentialSuperposition(ComplexPotential):
     
     def __init__(self, flows: List[ComplexPotential]|None=None):
         self._flows = flows if flows is not None else []
-        info(f"Created PotentialSuperposition with {len(self._flows)} flows")
+        debug(f"Created PotentialSuperposition with {len(self._flows)} flows")
 
     def append(self, flow:ComplexPotential):
         """Add a flow to the superposition.

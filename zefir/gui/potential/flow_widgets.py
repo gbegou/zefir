@@ -65,14 +65,21 @@ class GenericFlowWidget(QWidget):
         
     def _on_parameter_changed(self, value):
         """Handle parameter change and emit signal."""
-        from zefir.logging import debug, error
+        from zefir.logging import debug
         # Update the stored flow instance with new parameters
         new_flow = self.get_flow()
         debug(f"Parameter changed: creating new flow instance {new_flow.__class__.__name__}")
-        # Find the parent FlowListManager and update the flow
+        # Find the parent FlowListManager by searching up the widget tree
         parent = self.parent()
-        if isinstance(parent, FlowListManager):
-            parent.update_flow_instance(self._flow, new_flow)
+        flow_manager = None
+        while parent is not None:
+            if isinstance(parent, FlowListManager):
+                flow_manager = parent
+                break
+            parent = parent.parent()
+        
+        if flow_manager:
+            flow_manager.update_flow_instance(self._flow, new_flow)
         self.parameters_changed.emit()
         
     def get_flow(self) -> ComplexPotential:
@@ -274,9 +281,12 @@ class FlowListManager(QWidget):
     
     def update_flow_instance(self, old_flow, new_flow):
         """Update a flow instance with a new one (when parameters change)."""
+        from zefir.logging import debug, error
         for i, (flow, widget) in enumerate(self._flows):
             if flow is old_flow:
                 self._flows[i] = (new_flow, widget)
+                # Also update the widget's _flow reference
+                widget._flow = new_flow
                 debug(f"Updated flow {i}: {old_flow.__class__.__name__} -> {new_flow.__class__.__name__}")
                 return
         error(f"Flow instance not found in flow list: {old_flow}")
