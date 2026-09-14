@@ -1,13 +1,46 @@
 # The Docker image that will be used to build your app
-image: node:lts
-create-pages:
-  pages:
-    # The folder that contains the files to be exposed at the Page URL
-    publish: public
+image: python:3.12
+
+stages:
+  - test
+  - docs
+  - deploy
+
+# Test job to run pytest
+test:
+  stage: test
+  script:
+    - pip install -e .[dev]
+    - python -m pytest zefir/potential/flows/tests -v --tb=short --cov=zefir.potential.flows --cov-report=term-missing
+    - python -m pytest zefir/potential/gui/tests -v --tb=short -k "not test_gui_creation"  # Skip Qt-dependent tests
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+    when: always
+
+# Build documentation
+build-docs:
+  stage: docs
+  script:
+    - pip install -e .[dev]
+    - sphinx-build -b html docs/source docs/build/html
+  artifacts:
+    paths:
+      - docs/build/html
+    expire_in: 1 week
   rules:
-    # This ensures that only pushes to the default branch will trigger
-    # a pages deploy
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-  # Functions that should be executed before the build script is run
-  before_script:
-    - npm ci
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# Deploy to GitLab Pages
+pages:
+  stage: deploy
+  script:
+    - pip install -e .[dev]
+    - sphinx-build -b html docs/source public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

@@ -24,7 +24,11 @@ classifiers = [
   "Programming Language :: Python :: Implementation :: CPython",
   "Programming Language :: Python :: Implementation :: PyPy",
 ]
-dependencies = []
+dependencies = [
+    "numpy>=1.20",
+    "matplotlib>=3.5",
+    "PySide6>=6.0",
+]
 
 [project.urls]
 Documentation = "https://gitlab.com/gbegou/zefir/-/blob/main/README.md"
@@ -42,12 +46,36 @@ extra-dependencies = [
 [tool.hatch.envs.types.scripts]
 check = "mypy --install-types --non-interactive {args:zefir tests}"
 
+[tool.hatch.envs.docs]
+extra-dependencies = [
+  "sphinx>=8.0",
+  "pydata-sphinx-theme>=0.15",
+  "sphinx-autodoc-typehints>=2.0",
+]
+
+[tool.hatch.envs.docs.scripts]
+build = "sphinx-build -b html docs/source docs/build/html"
+clean = "python -c \"import shutil; shutil.rmtree('docs/build', ignore_errors=True)\""
+serve = "python -m http.server 8000 -d docs/build/html"
+
+[tool.pytest.ini_options]
+testpaths = ["zefir"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+filterwarnings = [
+    "ignore::RuntimeWarning:zefir.potential.flows",
+]
+
 [tool.coverage.run]
 source_pkgs = ["zefir", "tests"]
 branch = true
 parallel = true
 omit = [
   "zefir/__about__.py",
+  "*/tests/*",
+  "*/gui/*"
 ]
 
 [tool.coverage.paths]
@@ -59,4 +87,7 @@ exclude_lines = [
   "no cov",
   "if __name__ == .__main__.:",
   "if TYPE_CHECKING:",
+  "pragma: no cover",
+  "def __repr__",
+  "raise NotImplementedError"
 ]
