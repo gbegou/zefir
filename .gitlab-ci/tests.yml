@@ -4,7 +4,7 @@
   before_script:
     - pip install -e ".[dev]"
 
-# Test all potential flow implementations
+# Test all potential flow implementations with coverage
 test-potential-flows:
   extends: .test-template
   stage: test
@@ -26,16 +26,3 @@ test-potential-gui:
   rules:
     - if: $CI_PIPELINE_SOURCE == "web"  # Only run on manual pipeline trigger
     - if: $CI_RUNNER_DESCRIPTION =~ /.*gui.*/  # Or on specific runners with GUI support
-
-# Test all components with full coverage (excluding GUI which requires display)
-test-all:
-  extends: .test-template
-  stage: test
-  script:
-    - python -m pytest zefir/potential/flows -v --tb=short --cov=zefir --cov-report=xml:coverage.xml --cov-report=term-missing
-  artifacts:
-    reports:
-      coverage_report:
-        coverage_format: cobertura
-        path: coverage.xml
-    when: always

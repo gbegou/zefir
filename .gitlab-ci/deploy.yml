@@ -1,4 +1,4 @@
-# Deploy stage: Publish to GitLab Pages
+# Deploy stage: Publish to GitLab Pages (runs after both tests and docs succeed)
 
 .deploy-template:
   before_script:
@@ -14,3 +14,6 @@ pages:
       - public
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  needs:
+    - build-docs  # Wait for docs build to complete
+    - test-potential-flows  # Wait for tests to pass

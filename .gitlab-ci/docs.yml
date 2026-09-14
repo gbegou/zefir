@@ -1,4 +1,4 @@
-# Documentation stage: Build Sphinx docs
+# Documentation stage: Build Sphinx docs (runs in parallel with tests)
 
 .docs-template:
   before_script:
@@ -6,7 +6,7 @@
 
 build-docs:
   extends: .docs-template
-  stage: docs
+  stage: test  # Run in parallel with tests
   script:
     - sphinx-build -b html docs/source docs/build/html
   artifacts:
