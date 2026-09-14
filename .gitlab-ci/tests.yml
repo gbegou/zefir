@@ -17,12 +17,15 @@ test-potential-flows:
         path: coverage.xml
     when: always
 
-# Test GUI components (non-visual)
+# Test GUI components (non-visual) - skip in CI (requires display)
 test-potential-gui:
   extends: .test-template
   stage: test
   script:
     - python -m pytest zefir/potential/gui/tests -v --tb=short -k "not test_gui_creation"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web"  # Only run on manual pipeline trigger
+    - if: $CI_RUNNER_DESCRIPTION =~ /.*gui.*/  # Or on specific runners with GUI support
 
 # Test all components with full coverage (excluding GUI which requires display)
 test-all:
