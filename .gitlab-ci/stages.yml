@@ -4,6 +4,7 @@ stages:
   - test
   - docs
   - deploy
+  - deploy-docs-only  # Separate stage for docs-only deployments
 
 # Default image for all jobs
 image: python:3.12

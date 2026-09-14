@@ -1,4 +1,5 @@
-# Deploy stage: Publish to GitLab Pages (runs after both tests and docs succeed)
+# Deploy stage: Publish to GitLab Pages
+# This job runs after docs build completes, independent of tests
 
 .deploy-template:
   before_script:
@@ -6,7 +7,7 @@
 
 pages:
   extends: .deploy-template
-  stage: deploy
+  stage: deploy-docs-only  # Use separate stage to avoid test dependency
   script:
     - sphinx-build -b html docs/source public
   artifacts:
@@ -15,7 +16,4 @@ pages:
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   needs:
-    - build-docs  # Wait for docs build to complete
-    # test-potential-flows removed to allow docs-only deployments
-    # Uncomment if you want tests to be required for deployment:
-    # - test-potential-flows
+    - build-docs  # Only wait for docs build, not tests
