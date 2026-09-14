@@ -1,2 +1,3 @@
 from .__about__ import __version__
-from zefir import potential
+
+__all__ = ["__version__"]
