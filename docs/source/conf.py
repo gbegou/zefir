@@ -36,6 +36,7 @@ language = 'en'
 
 html_theme = 'pydata_sphinx_theme'
 html_static_path = ['_static']
+html_favicon = '_static/zefir-favicon.svg'
 
 # PyData theme options
 html_theme_options = {
@@ -45,6 +46,11 @@ html_theme_options = {
     "navbar_end": ["navbar-icon-links"],
     "footer_items": ["copyright", "sphinx-version"],
     "show_prev_next": True,
+    "logo": {
+        "image_light": "_static/zefir-logo.svg",
+        "image_dark": "_static/zefir-logo-dark.svg",
+        "alt_text": "zefir",
+    },
 }
 
 # HTML context

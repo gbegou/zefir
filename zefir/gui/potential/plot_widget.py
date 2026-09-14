@@ -123,7 +123,10 @@ class PotentialFlowPlotWidget(QWidget):
     
     def _redraw(self):
         """Redraw the plot with current settings."""
+        from zefir.logging import debug
+        debug(f"*** PLOT REDRAW: Starting redraw in {self._visualization_mode} mode")
         self.ax.clear()
+        debug(f"*** PLOT REDRAW: Axes cleared")
         
         # Create grid
         xvals = np.linspace(self._x_range[0], self._x_range[1], self._nx)
@@ -164,15 +167,21 @@ class PotentialFlowPlotWidget(QWidget):
             
         elif self._visualization_mode == self.MODE_VELOCITY:
             # Plot velocity magnitude
+            debug(f"*** PLOT REDRAW: Creating velocity magnitude contour with {self._contour_levels} levels")
             mesh = self.ax.pcolormesh(xvals, yvals, vel_magnitude,
                                      shading='auto', cmap='viridis')
+            debug(f"*** PLOT REDRAW: Adding colorbar for velocity")
             self.figure.colorbar(mesh, ax=self.ax, label='|V|')
             
         elif self._visualization_mode == self.MODE_PRESSURE:
             # Plot pressure coefficient
+            debug(f"*** PLOT REDRAW: Creating pressure coefficient contour with {self._contour_levels} levels")
             mesh = self.ax.pcolormesh(xvals, yvals, cp,
                                      shading='auto', cmap='RdYlBu_r')
+            debug(f"*** PLOT REDRAW: Adding colorbar for pressure")
             self.figure.colorbar(mesh, ax=self.ax, label='Cp')
+        debug(f"*** PLOT REDRAW: Redraw complete, calling canvas.draw()")
+        self.canvas.draw()
         
         # Configure axes
         self.ax.set_xlim(self._x_range)

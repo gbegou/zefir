@@ -43,10 +43,8 @@ class PotentialFlowGUI(QMainWindow):
         
     def _setup_logging(self):
         """Set up logging for the GUI."""
-        # Configure logging with Qt handler
-        configure_log(level=LogLevel.INFO, stream=True)
-        
-        # Create Qt log handler and connect to log widget
+        # Note: Logging is already configured in run_from_args() based on --log-level argument
+        # This method only creates the Qt handler for GUI log display
         self.qt_handler = QtLogHandler()
         
     def _setup_ui(self):

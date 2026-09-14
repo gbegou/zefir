@@ -6,16 +6,137 @@ from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, 
     QDoubleSpinBox, QPushButton, QComboBox,
     QScrollArea, QListWidget, QListWidgetItem,
-    QFormLayout, QGroupBox, QCheckBox, QFrame
+    QFormLayout, QGroupBox, QCheckBox, QFrame,
+    QSlider, QSizePolicy, QLineEdit
 )
 from PySide6.QtCore import Signal, Qt
-
 from zefir.potential.flows.base import ComplexPotential
 from zefir.potential.flows.uniform import UniformFlow
 from zefir.potential.flows.source import SourceFlow
 from zefir.potential.flows.doublet import DoubletFlow
 from zefir.potential.flows.vortex import SingularVortexFlow
 from zefir.potential.flows.power import PowerFlow
+from zefir.logging import debug, error
+
+
+class ParameterSlider(QWidget):
+    """Slider widget with editable min/max values displayed as text boxes.
+    
+    This widget combines a QSlider with QLineEdit inputs for min/max values.
+    Layout: [min textbox] --- [slider] --- [max textbox]
+    """
+    
+    value_changed = Signal(float)
+    
+    def __init__(self, min_val=0.0, max_val=10.0, default=5.0, parent=None):
+        super().__init__(parent)
+        self._min_val = min_val
+        self._max_val = max_val
+        self._current_value = default
+        debug(f"*** PARAMETER SLIDER INIT: Creating slider for range [{min_val}, {max_val}] with default {default}")
+        self._setup_ui(min_val, max_val, default)
+        
+    def _setup_ui(self, min_val, max_val, default):
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(4)
+        
+        # Min value textbox
+        self.min_input = QLineEdit()
+        self.min_input.setFixedWidth(50)
+        self.min_input.setText(f"{min_val:.2f}")
+        self.min_input.editingFinished.connect(self._on_min_changed)
+        debug(f"*** PARAMETER SLIDER INIT: Min input created with value {min_val}")
+        layout.addWidget(self.min_input)
+        
+        # Slider
+        self.slider = QSlider(Qt.Horizontal)
+        self.slider.setRange(0, 1000)  # High resolution for precision
+        initial_ratio = (default - min_val) / (max_val - min_val) if (max_val - min_val) != 0 else 0.5
+        initial_value = int(initial_ratio * 1000)
+        self.slider.setValue(initial_value)
+        self.slider.sliderMoved.connect(self._on_slider_moved)
+        self.slider.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
+        debug(f"*** PARAMETER SLIDER INIT: Slider created with initial value {initial_value} (ratio={initial_ratio:.3f})")
+        layout.addWidget(self.slider)
+        
+        # Max value textbox
+        self.max_input = QLineEdit()
+        self.max_input.setFixedWidth(50)
+        self.max_input.setText(f"{max_val:.2f}")
+        self.max_input.editingFinished.connect(self._on_max_changed)
+        debug(f"*** PARAMETER SLIDER INIT: Max input created with value {max_val}")
+        layout.addWidget(self.max_input)
+        
+        debug(f"*** PARAMETER SLIDER INIT: Slider fully initialized with _current_value={self._current_value}")
+        
+        # DEBUG: Force print to stdout
+        import sys
+        print(f"!!! DEBUG PARAMETER SLIDER: Created textbox-slider-textbox for range [{min_val}, {max_val}] default={default}", file=sys.stderr, flush=True)
+        
+    def _on_min_changed(self):
+        """Handle min value change from textbox."""
+        try:
+            new_min = float(self.min_input.text())
+            debug(f"*** PARAMETER SLIDER: Min changed from {self._min_val} to {new_min}")
+            self._min_val = new_min
+            # Rescale slider if valid range
+            if self._max_val > self._min_val:
+                ratio = (self._current_value - self._min_val) / (self._max_val - self._min_val)
+                new_slider_value = int(ratio * 1000)
+                debug(f"*** PARAMETER SLIDER: Rescaling slider to {new_slider_value} (ratio={ratio:.3f})")
+                self.slider.setValue(new_slider_value)
+            self.value_changed.emit(self._current_value)
+            debug(f"*** PARAMETER SLIDER: Emitted value_changed signal with {self._current_value}")
+        except ValueError:
+            debug(f"*** PARAMETER SLIDER: Invalid min value '{self.min_input.text()}', reverting to {self._min_val}")
+            self.min_input.setText(f"{self._min_val:.2f}")
+        
+    def _on_max_changed(self):
+        """Handle max value change from textbox."""
+        try:
+            new_max = float(self.max_input.text())
+            debug(f"*** PARAMETER SLIDER: Max changed from {self._max_val} to {new_max}")
+            self._max_val = new_max
+            # Rescale slider if valid range
+            if self._max_val > self._min_val:
+                ratio = (self._current_value - self._min_val) / (self._max_val - self._min_val)
+                new_slider_value = int(ratio * 1000)
+                debug(f"*** PARAMETER SLIDER: Rescaling slider to {new_slider_value} (ratio={ratio:.3f})")
+                self.slider.setValue(new_slider_value)
+            self.value_changed.emit(self._current_value)
+            debug(f"*** PARAMETER SLIDER: Emitted value_changed signal with {self._current_value}")
+        except ValueError:
+            debug(f"*** PARAMETER SLIDER: Invalid max value '{self.max_input.text()}', reverting to {self._max_val}")
+            self.max_input.setText(f"{self._max_val:.2f}")
+        
+    def _on_slider_moved(self, value):
+        """Handle slider movement."""
+        debug(f"*** PARAMETER SLIDER: Slider moved to {value}")
+        if self._max_val > self._min_val:
+            self._current_value = self._min_val + (self._max_val - self._min_val) * value / 1000
+            debug(f"*** PARAMETER SLIDER: Calculated new value {self._current_value} from range [{self._min_val}, {self._max_val}]")
+            self.value_changed.emit(self._current_value)
+            debug(f"*** PARAMETER SLIDER: Emitted value_changed signal with {self._current_value}")
+            
+    def setValue(self, value):
+        """Set the current value."""
+        self._current_value = value
+        if self._max_val > self._min_val:
+            ratio = (value - self._min_val) / (self._max_val - self._min_val)
+            self.slider.setValue(int(ratio * 1000))
+        self.value_changed.emit(value)
+        
+    def value(self):
+        """Get the current value."""
+        return self._current_value
+        
+    def setRange(self, min_val, max_val):
+        """Set the range (updates min/max inputs)."""
+        self.min_input.setText(f"{min_val:.2f}")
+        self.max_input.setText(f"{max_val:.2f}")
+        self._min_val = min_val
+        self._max_val = max_val
 
 
 class GenericFlowWidget(QWidget):
@@ -29,45 +150,115 @@ class GenericFlowWidget(QWidget):
         self._setup_ui()
         
     def _setup_ui(self):
+        from zefir.logging import debug
+        debug(f"*** GENERIC FLOW WIDGET: Setting up UI for flow {self._flow.__class__.__name__}")
         layout = QFormLayout(self)
         metadata = self._flow.metadata
         
         for param_name, param_info in metadata.parameters.items():
             if param_info["type"] == "float":
+                debug(f"*** GENERIC FLOW WIDGET: Creating controls for parameter '{param_name}'")
+                # Create spinbox
                 spin = QDoubleSpinBox()
                 spin.setRange(param_info["min"], param_info["max"])
                 spin.setSingleStep(0.1)
                 spin.setValue(param_info["default"])
+                spin.setDecimals(2)
                 spin.valueChanged.connect(self._on_parameter_changed)
                 spin.setObjectName(f"spin_{param_name}")
-                layout.addRow(param_name.capitalize(), spin)
+                
+                # Create slider with editable min/max
+                slider = ParameterSlider(
+                    param_info["min"],
+                    param_info["max"],
+                    param_info["default"]
+                )
+                # Fixed: Use value_changed instead of valueChanged
+                slider.value_changed.connect(lambda v, s=spin: s.setValue(v))
+                slider.setObjectName(f"slider_{param_name}")
+                
+                # Create a container layout for spinbox + slider
+                container = QWidget()
+                container_layout = QVBoxLayout(container)
+                container_layout.setContentsMargins(0, 0, 0, 0)
+                container_layout.setSpacing(2)
+                container_layout.addWidget(spin)
+                container_layout.addWidget(slider)
+                
+                layout.addRow(param_name.capitalize(), container)
+                debug(f"*** GENERIC FLOW WIDGET: Created controls for '{param_name}'")
                 
             elif param_info["type"] == "vector2":
-                # Create two spin boxes for x and y
+                debug(f"*** GENERIC FLOW WIDGET: Creating controls for vector2 parameter '{param_name}'")
+                # Create container for X controls
+                x_container = QWidget()
+                x_layout = QVBoxLayout(x_container)
+                x_layout.setContentsMargins(0, 0, 0, 0)
+                x_layout.setSpacing(2)
+                
+                # X spinbox
                 x_spin = QDoubleSpinBox()
                 x_spin.setRange(param_info["min"], param_info["max"])
                 x_spin.setSingleStep(0.1)
                 x_spin.setValue(param_info["default"][0])
-                x_spin.valueChanged.connect(self._on_parameter_changed)
+                x_spin.setDecimals(2)
                 x_spin.setObjectName(f"spin_{param_name}_x")
+                x_spin.valueChanged.connect(self._on_parameter_changed)
+                x_layout.addWidget(x_spin)
                 
+                # X slider
+                x_slider = ParameterSlider(
+                    param_info["min"],
+                    param_info["max"],
+                    param_info["default"][0]
+                )
+                x_slider.value_changed.connect(lambda v, s=x_spin: s.setValue(v))
+                x_slider.setObjectName(f"slider_{param_name}_x")
+                x_layout.addWidget(x_slider)
+                
+                # Create container for Y controls
+                y_container = QWidget()
+                y_layout = QVBoxLayout(y_container)
+                y_layout.setContentsMargins(0, 0, 0, 0)
+                y_layout.setSpacing(2)
+                
+                # Y spinbox
                 y_spin = QDoubleSpinBox()
                 y_spin.setRange(param_info["min"], param_info["max"])
                 y_spin.setSingleStep(0.1)
                 y_spin.setValue(param_info["default"][1])
-                y_spin.valueChanged.connect(self._on_parameter_changed)
+                y_spin.setDecimals(2)
                 y_spin.setObjectName(f"spin_{param_name}_y")
+                y_spin.valueChanged.connect(self._on_parameter_changed)
+                y_layout.addWidget(y_spin)
+                
+                # Y slider
+                y_slider = ParameterSlider(
+                    param_info["min"],
+                    param_info["max"],
+                    param_info["default"][1]
+                )
+                y_slider.value_changed.connect(lambda v, s=y_spin: s.setValue(v))
+                y_slider.setObjectName(f"slider_{param_name}_y")
+                y_layout.addWidget(y_slider)
                 
                 # Use labels if provided, otherwise default
                 labels = param_info.get("labels", ["X", "Y"])
-                layout.addRow(labels[0], x_spin)
-                layout.addRow(labels[1], y_spin)
+                layout.addRow(labels[0], x_container)
+                layout.addRow(labels[1], y_container)
+                debug(f"*** GENERIC FLOW WIDGET: Created controls for '{param_name}'")
         
+        debug(f"*** GENERIC FLOW WIDGET: UI setup complete")
+    
     def _on_parameter_changed(self, value):
         """Handle parameter change and emit signal."""
         from zefir.logging import debug, error
-        debug(f"*** PARAMETER CHANGED: _on_parameter_changed called with value={value}")
+        sender = self.sender()
+        param_name = sender.objectName().replace("spin_", "") if sender else "unknown"
+        debug(f"*** PARAMETER CHANGED: _on_parameter_changed called for '{param_name}' with value={value}")
+        debug(f"*** PARAMETER CHANGED: Widget objectName={self.objectName()}")
         # Update the stored flow instance with new parameters
+        debug(f"*** PARAMETER CHANGED: Getting new flow instance")
         new_flow = self.get_flow()
         debug(f"*** PARAMETER CHANGED: Created new flow instance: {new_flow.__class__.__name__}")
         debug(f"*** PARAMETER CHANGED: New flow parameters: {self._get_current_parameters()}")
@@ -89,14 +280,20 @@ class GenericFlowWidget(QWidget):
             flow_manager.update_flow_instance(self._flow, new_flow)
         else:
             error(f"*** PARAMETER CHANGED: FlowListManager NOT found in parent chain after {search_depth} levels!")
+        debug(f"*** PARAMETER CHANGED: Emitting parameters_changed signal")
         self.parameters_changed.emit()
         debug(f"*** PARAMETER CHANGED: Signal emitted")
         
     def get_flow(self) -> ComplexPotential:
         """Get the flow with current parameter values."""
+        from zefir.logging import debug
+        debug(f"*** GET FLOW: Creating new flow instance with current parameters")
         params = self._get_current_parameters()
+        debug(f"*** GET FLOW: Parameters: {params}")
         # Create new flow instance with updated parameters
-        return self._create_flow_from_params(params)
+        flow = self._create_flow_from_params(params)
+        debug(f"*** GET FLOW: Created flow {flow.__class__.__name__}")
+        return flow
     
     def _get_current_parameters(self) -> dict:
         """Get current parameter values from widgets."""
@@ -293,6 +490,7 @@ class FlowListManager(QWidget):
         # Create widget
         flow_widget = GenericFlowWidget(flow_instance)
         flow_widget.parameters_changed.connect(self.flow_changed.emit)
+        debug(f"*** ADD FLOW: Widget created successfully, connecting signals")
         
         # Add to list
         item = QListWidgetItem(flow_instance.metadata.name)
