@@ -12,7 +12,8 @@ from .flows import (
 
 # Optional GUI import
 try:
-    from .gui import PotentialFlowGUI, main as run_gui
+    from .gui import PotentialFlowGUI, main
+    run_gui = main  # Alias for consistency
     __all__ = [
         "ComplexPotential",
         "FlowMetadata",
@@ -23,7 +24,8 @@ try:
         "PowerFlow",
         "PotentialSuperposition",
         "PotentialFlowGUI",
-        "run_gui"
+        "run_gui",
+        "main"
     ]
 except ImportError:
     __all__ = [
