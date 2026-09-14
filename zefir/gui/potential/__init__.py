@@ -11,6 +11,15 @@ The GUI consists of:
 - **Visualization Panel**: Settings for display options (streamlines, contours, etc.)
 - **Log Panel**: Interactive logging viewer with level filtering
 
+Features
+--------
+- Add multiple flow types: Uniform Flow, Source/Sink, Doublet, Vortex, Power Law
+- Edit flow parameters in real-time (velocity, strength, position, etc.)
+- Visualize streamlines, velocity contours, and potential lines
+- Interactive mouse placement for flows with position
+- Superposition of multiple flows with real-time updates
+- Debug logging with configurable levels
+
 Example
 -------
 To launch the GUI:
@@ -32,6 +41,20 @@ Or simply:
 
     from zefir.potential import main
     main()
+
+Command Line Usage
+------------------
+Launch with debug logging:
+
+.. code-block:: bash
+
+    python -m zefir potentialflow --log-level DEBUG
+
+Launch in fullscreen mode:
+
+.. code-block:: bash
+
+    python -m zefir potentialflow --fullscreen
 """
 
 import argparse

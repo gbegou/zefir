@@ -65,6 +65,14 @@ class GenericFlowWidget(QWidget):
         
     def _on_parameter_changed(self, value):
         """Handle parameter change and emit signal."""
+        from zefir.logging import debug, error
+        # Update the stored flow instance with new parameters
+        new_flow = self.get_flow()
+        debug(f"Parameter changed: creating new flow instance {new_flow.__class__.__name__}")
+        # Find the parent FlowListManager and update the flow
+        parent = self.parent()
+        if isinstance(parent, FlowListManager):
+            parent.update_flow_instance(self._flow, new_flow)
         self.parameters_changed.emit()
         
     def get_flow(self) -> ComplexPotential:
@@ -264,6 +272,15 @@ class FlowListManager(QWidget):
         # Could highlight selected flow parameters
         pass
     
+    def update_flow_instance(self, old_flow, new_flow):
+        """Update a flow instance with a new one (when parameters change)."""
+        for i, (flow, widget) in enumerate(self._flows):
+            if flow is old_flow:
+                self._flows[i] = (new_flow, widget)
+                debug(f"Updated flow {i}: {old_flow.__class__.__name__} -> {new_flow.__class__.__name__}")
+                return
+        error(f"Flow instance not found in flow list: {old_flow}")
+    
     def get_all_flows(self) -> list:
         """Get all flow instances."""
         return [flow for flow, _ in self._flows]
@@ -276,11 +293,10 @@ class FlowListManager(QWidget):
     
     def set_flow_position(self, index: int, x: float, y: float):
         """Set position for a flow that supports it."""
-        _, widget = self.get_flow_widget_pair(index)
-        if widget and widget._flow.metadata.has_position:
+        flow_instance, widget = self.get_flow_widget_pair(index)
+        if flow_instance and widget and flow_instance.metadata.has_position:
             widget.set_position(x, y)
             self.flow_changed.emit()
-        return self._flow
     
     def set_position(self, x: float, y: float):
         """Update position from mouse placement."""
