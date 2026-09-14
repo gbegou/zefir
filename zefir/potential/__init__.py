@@ -12,7 +12,7 @@ from .flows import (
 
 # Optional GUI import
 try:
-    from .gui import PotentialFlowGUI, main
+    from .gui import PotentialFlowGUI, main as run_gui
     __all__ = [
         "ComplexPotential",
         "FlowMetadata",
@@ -23,7 +23,7 @@ try:
         "PowerFlow",
         "PotentialSuperposition",
         "PotentialFlowGUI",
-        "main"
+        "run_gui"
     ]
 except ImportError:
     __all__ = [

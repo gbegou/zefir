@@ -25,7 +25,7 @@ classifiers = [
   "Programming Language :: Python :: Implementation :: PyPy",
 ]
 dependencies = [
-    "numpy>=1.20",
+    "numpy>=1.20,<2.0",
     "matplotlib>=3.5",
     "PySide6>=6.0",
 ]
@@ -33,7 +33,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",
-    "pytest-cov>=5.0",
+    "pytest-cov>=5.0,<7.0",
     "sphinx>=8.0",
     "pydata-sphinx-theme>=0.15",
     "sphinx-autodoc-typehints>=2.0",
@@ -45,6 +45,9 @@ Documentation = "https://gitlab.com/gbegou/zefir/-/blob/main/README.md"
 License = "https://gitlab.com/gbegou/zefir/-/blob/main/LICENSE"
 Issues = "https://gitlab.com/gbegou/zefir/issues"
 Source = "https://gitlab.com/gbegou/zefir"
+
+[project.scripts]
+zefir = "zefir.potential:run_gui"
 
 [tool.hatch.version]
 path = "zefir/__about__.py"
@@ -77,11 +80,12 @@ addopts = "-v --tb=short"
 filterwarnings = [
     "ignore::RuntimeWarning:zefir.potential.flows",
 ]
+# Coverage configuration moved to pyproject.toml below
 
 [tool.coverage.run]
 source_pkgs = ["zefir", "tests"]
 branch = true
-parallel = true
+parallel = false
 omit = [
   "zefir/__about__.py",
   "*/tests/*",
