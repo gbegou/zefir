@@ -10,7 +10,7 @@ stages:
 test:
   stage: test
   script:
-    - pip install -e .[dev]
+    - pip install -e ".[dev]"
     - python -m pytest zefir/potential/flows/tests -v --tb=short --cov=zefir.potential.flows --cov-report=term-missing
     - python -m pytest zefir/potential/gui/tests -v --tb=short -k "not test_gui_creation"  # Skip Qt-dependent tests
   artifacts:
