@@ -7,9 +7,16 @@ elementary flow superposition.
 
 from .__about__ import __version__
 
+# Import logging early to configure it
+import zefir.logging
+
+# Import potential flows (numerical core)
+import zefir.potential
+
 __all__ = ["__version__"]
 
+
 def run_gui():
-    """Lazy import of GUI to avoid circular dependencies."""
-    from .potential import main
+    """Launch the potential flow GUI (default)."""
+    from .gui.potential import main
     return main()

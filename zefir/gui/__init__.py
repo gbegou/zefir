@@ -1,0 +1,1 @@
+from .potential import PotentialFlowGUI, main as potential_gui

@@ -35,6 +35,6 @@ Or simply:
 """
 
 from .main_window import PotentialFlowGUI, main
-from ..logging import QtLogHandler, LogLevel, configure_log, info, debug, error
+from zefir.logging import QtLogHandler, LogLevel, configure_log, info, debug, error
 
 __all__ = ["PotentialFlowGUI", "main", "QtLogHandler", "LogLevel", "configure_log", "info", "debug", "error"]
