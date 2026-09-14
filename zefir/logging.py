@@ -90,7 +90,16 @@ class QtLogHandler(logging.Handler):
     """
     def __init__(self):
         super().__init__()
-        self.log_signal = None  # Will be set by the GUI
+        # Create a Qt Signal that can be connected to slots
+        from PySide6.QtCore import Signal
+        from PySide6.QtCore import QObject
+        
+        # We need a QObject to hold the signal
+        class SignalHolder(QObject):
+            log_signal = Signal(str, str)  # message, level
+        
+        self._signal_holder = SignalHolder()
+        self.log_signal = self._signal_holder.log_signal
     
     def emit(self, record):
         """Emit log record to the signal if connected."""

@@ -187,17 +187,25 @@ class FlowListManager(QWidget):
             flow_type_name = self.flow_combo.currentText()
             flow_class = self.FLOW_TYPES[flow_type_name]
             
-            # Create with default parameters
-            if flow_class == UniformFlow:
-                flow_instance = flow_class((1.0, 0.0))
-            elif flow_class == SourceFlow:
-                flow_instance = flow_class(1.0, (-0.3, 0.0))
-            elif flow_class == DoubletFlow:
-                flow_instance = flow_class(1.0, (0.0, 0.0))
-            elif flow_class == SingularVortexFlow:
-                flow_instance = flow_class(1.0, (0.0, 0.0))
-            elif flow_class == PowerFlow:
-                flow_instance = flow_class(1.0, 1.0)
+            # Create with default parameters based on flow type
+            try:
+                if flow_class == UniformFlow:
+                    flow_instance = flow_class((1.0, 0.0))
+                elif flow_class == SourceFlow:
+                    flow_instance = flow_class(1.0, (-0.3, 0.0))
+                elif flow_class == DoubletFlow:
+                    flow_instance = flow_class(1.0, (0.0, 0.0))
+                elif flow_class == SingularVortexFlow:
+                    flow_instance = flow_class(1.0, (0.0, 0.0))
+                elif flow_class == PowerFlow:
+                    flow_instance = flow_class(1.0, 1.0)
+                else:
+                    # Fallback: try to create with no arguments
+                    flow_instance = flow_class()
+            except Exception as e:
+                from zefir.logging import error
+                error(f"Failed to create flow instance: {e}")
+                return  # Don't add the flow if creation failed
         
         # Create widget
         flow_widget = GenericFlowWidget(flow_instance)
