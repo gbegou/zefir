@@ -13,7 +13,7 @@ from .plot_widget import PotentialFlowPlotWidget
 from .flow_widgets import FlowListManager
 from .visualization_panel import VisualizationPanel
 from .log_widget import LogWidget
-from ..logging import configure_log, info, debug, error, QtLogHandler, LogLevel
+from zefir.logging import configure_log, info, debug, error, QtLogHandler, LogLevel, add_handler
 
 
 class PotentialFlowGUI(QMainWindow):
@@ -70,7 +70,6 @@ class PotentialFlowGUI(QMainWindow):
         self.qt_handler.log_signal.connect(self.log_widget.add_log)
         
         # Add handler to logger
-        from ..logging import add_handler
         add_handler(self.qt_handler)
         
         # Central plot area

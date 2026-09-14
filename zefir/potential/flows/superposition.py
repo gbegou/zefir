@@ -8,7 +8,7 @@ potential flows into a single composite flow field.
 import numpy as np
 from ...types import CplxNDArray, List
 from .base import ComplexPotential
-from ...logging import debug, info, error
+from zefir.logging import debug, info, error
 
 
 class PotentialSuperposition(ComplexPotential):

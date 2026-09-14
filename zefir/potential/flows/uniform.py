@@ -8,7 +8,7 @@ velocity throughout the entire domain.
 import numpy as np
 from ...types import Tuple, CplxNDArray
 from .base import ComplexPotential, FlowMetadata, InvalidDerivLevel
-from ...logging import debug, info, error
+from zefir.logging import debug, info, error
 
 
 class UniformFlow(ComplexPotential):
