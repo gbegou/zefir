@@ -7,7 +7,8 @@ from PySide6.QtWidgets import (
     QDockWidget, QPushButton, QMessageBox, QApplication
 )
 from PySide6.QtCore import Qt, Slot
-from PySide6.QtGui import QAction
+from PySide6.QtGui import QAction, QIcon
+import os
 
 from .plot_widget import PotentialFlowPlotWidget
 from .flow_widgets import FlowListManager
@@ -25,7 +26,20 @@ class PotentialFlowGUI(QMainWindow):
         self._setup_ui()
         self._setup_connections()
         self._setup_menu()
+        self._set_window_icon()
         info("GUI initialized successfully")
+    
+    def _set_window_icon(self):
+        """Set the window icon from the logo files."""
+        # Try to find the favicon in the logo directory
+        logo_dir = os.path.join(os.path.dirname(__file__), "..", "logo")
+        favicon_path = os.path.join(logo_dir, "favicon.svg")
+        
+        if os.path.exists(favicon_path):
+            self.setWindowIcon(QIcon(favicon_path))
+            debug(f"Window icon set from: {favicon_path}")
+        else:
+            debug("Window icon not found, using default icon")
         
     def _setup_logging(self):
         """Set up logging for the GUI."""

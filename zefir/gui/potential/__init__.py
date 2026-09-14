@@ -7,18 +7,27 @@ and visualizing potential flows with elementary flow superposition.
 The GUI consists of:
 - **Main Window**: Top-level window with dockable panels
 - **Plot Widget**: Matplotlib embedded widget for flow visualization
-- **Flow Manager**: Controls for adding, editing, and removing flows
+- **Flow Manager**: Controls for adding, editing, and removing flows with single-flow parameter editing
 - **Visualization Panel**: Settings for display options (streamlines, contours, etc.)
 - **Log Panel**: Interactive logging viewer with level filtering
 
 Features
 --------
 - Add multiple flow types: Uniform Flow, Source/Sink, Doublet, Vortex, Power Law
-- Edit flow parameters in real-time (velocity, strength, position, etc.)
+- Streamlined UI with single-flow parameter editing (only selected flow parameters are shown)
+- Real-time parameter editing with immediate visualization updates
 - Visualize streamlines, velocity contours, and potential lines
 - Interactive mouse placement for flows with position
 - Superposition of multiple flows with real-time updates
-- Debug logging with configurable levels
+- Debug logging with configurable levels and comprehensive debug messages
+
+UI Organization
+---------------
+The flow manager panel is organized into sections:
+- **Flows Section**: List of all flows with add/remove controls
+- **Parameters Section**: Editor for the currently selected flow only
+- Placeholder message shown when no flow is selected
+- Newly added flows are automatically selected with parameters displayed
 
 Example
 -------
@@ -55,6 +64,16 @@ Launch in fullscreen mode:
 .. code-block:: bash
 
     python -m zefir potentialflow --fullscreen
+
+Debug Mode
+----------
+Use ``--log-level DEBUG`` to enable comprehensive debug logging that shows:
+- Flow creation and widget setup (``*** ADD FLOW:``)
+- Flow removal operations (``*** REMOVE FLOW:``)
+- Selection changes and parameter display (``*** SELECTION:``)
+- Editor clearing operations (``*** CLEAR EDITOR:``)
+- Parameter updates with widget tree traversal (``*** PARAMETER CHANGED:``)
+- Flow instance updates with ID tracking (``*** UPDATE FLOW:``)
 """
 
 import argparse
