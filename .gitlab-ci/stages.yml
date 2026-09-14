@@ -1,0 +1,13 @@
+# Stage definitions for the CI pipeline
+stages:
+  - build
+  - test
+  - docs
+  - deploy
+
+# Default image for all jobs
+image: python:3.12
+
+# Default timeout for all jobs
+default:
+  timeout: 1h

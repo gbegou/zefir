@@ -1,0 +1,38 @@
+# Test stage: Run tests in parallel
+
+.test-template:
+  before_script:
+    - pip install -e ".[dev]"
+
+# Test all potential flow implementations
+test-potential-flows:
+  extends: .test-template
+  stage: test
+  script:
+    - python -m pytest zefir/potential/flows/tests -v --tb=short --cov=zefir.potential.flows --cov-report=xml:coverage.xml --cov-report=term-missing
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+    when: always
+
+# Test GUI components (non-visual)
+test-potential-gui:
+  extends: .test-template
+  stage: test
+  script:
+    - python -m pytest zefir/potential/gui/tests -v --tb=short -k "not test_gui_creation"
+
+# Test all components with full coverage
+test-all:
+  extends: .test-template
+  stage: test
+  script:
+    - python -m pytest zefir/potential -v --tb=short --cov=zefir --cov-report=xml:coverage.xml --cov-report=term-missing
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+    when: always
