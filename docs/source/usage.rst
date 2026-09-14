@@ -1,14 +1,68 @@
 Usage Guide
 ===========
 
-Launching the GUI
------------------
+Command-Line Interface (CLI)
+----------------------------
 
-The easiest way to start using ZEFIR is through its graphical interface:
+ZEFIR provides a flexible command-line interface for launching different GUI applications:
+
+**Basic Usage:**
+
+.. code-block:: bash
+
+   # Show all available commands
+   python -m zefir --help
+
+   # Launch the potential flow GUI (default)
+   python -m zefir potentialflow
+
+   # Show potential flow specific options
+   python -m zefir potentialflow --help
+
+**CLI Options for Potential Flow:**
+
+.. code-block:: bash
+
+   usage: zefir potentialflow [-h] [--log-level {DEBUG,INFO,WARNING,ERROR,CRITICAL}] [--fullscreen]
+
+   Launch the potential flow visualization GUI
+
+   options:
+     -h, --help            show this help message and exit
+     --log-level {DEBUG,INFO,WARNING,ERROR,CRITICAL}
+                           Set the logging level (default: INFO)
+     --fullscreen          Start the GUI in fullscreen mode
+
+**Examples:**
+
+.. code-block:: bash
+
+   # Launch with debug logging
+   python -m zefir potentialflow --log-level DEBUG
+
+   # Launch in fullscreen mode
+   python -m zefir potentialflow --fullscreen
+
+   # Launch with warning level logs only
+   python -m zefir potentialflow --log-level WARNING
+
+Launching the GUI Programmatically
+----------------------------------
+
+You can also launch the GUI directly from Python:
+
+**Method 1: Using the main function**
 
 .. code-block:: python
 
-   from zefir.potential import PotentialFlowGUI
+   from zefir.gui.potential import main
+   main()
+
+**Method 2: Creating the GUI manually**
+
+.. code-block:: python
+
+   from zefir.gui.potential import PotentialFlowGUI
    import sys
    from PySide6.QtWidgets import QApplication
 
@@ -17,12 +71,22 @@ The easiest way to start using ZEFIR is through its graphical interface:
    window.show()
    sys.exit(app.exec())
 
-Or simply:
+**Method 3: With custom logging configuration**
 
 .. code-block:: python
 
-   from zefir.potential import main
-   main()
+   from zefir.gui.potential import PotentialFlowGUI
+   from zefir.logging import configure_log, LogLevel
+   import sys
+   from PySide6.QtWidgets import QApplication
+
+   # Configure logging
+   configure_log(level=LogLevel.DEBUG)
+
+   app = QApplication(sys.argv)
+   window = PotentialFlowGUI()
+   window.show()
+   sys.exit(app.exec())
 
 Creating Flows
 --------------
@@ -53,6 +117,21 @@ Switch between different visualization modes using the radio buttons in the righ
 - **Velocity Magnitude**: Color-coded plot of |V|
 - **Pressure Coefficient**: Color-coded plot of Cp = 1 - (V/V∞)²
 
+Log Console
+-----------
+
+The GUI includes an integrated log console dock panel at the bottom:
+
+- **Level Filtering**: Use radio buttons to filter logs by level (Debug, Info, Warning, Error, Critical)
+- **Color Coding**: 
+  - Debug: Gray
+  - Info: Blue
+  - Warning: Orange
+  - Error: Red
+  - Critical: Dark Red
+- **Monospace Font**: Easy to read log messages
+- **Real-time Updates**: Logs appear as they are generated
+
 Customization
 -------------
 
@@ -68,13 +147,22 @@ You can also use ZEFIR programmatically:
 .. code-block:: python
 
    from zefir.potential import UniformFlow, SourceFlow, PotentialSuperposition
+   from zefir.logging import info, debug
    import numpy as np
 
+   # Configure logging
+   from zefir.logging import configure_log, LogLevel
+   configure_log(level=LogLevel.DEBUG)
+
+   info("Creating flow superposition")
+   
    # Create flows
    flow = PotentialSuperposition()
    flow.append(UniformFlow((1.0, 0.0)))
    flow.append(SourceFlow(1.0, (-0.3, 0.0)))
    flow.append(SourceFlow(-1.0, (0.3, 0.0)))
+
+   debug("Flow superposition created with %d flows", len(flow._flows))
 
    # Evaluate on a grid
    x = np.linspace(-2, 2, 200)
@@ -85,6 +173,46 @@ You can also use ZEFIR programmatically:
    # Get potential and velocity
    potential = flow(Z)
    velocity = flow.velocity(Z)
+
+   info("Evaluated flow at %d points", Z.size)
+
+Logging System
+--------------
+
+ZEFIR includes a centralized logging system:
+
+**Basic Usage:**
+
+.. code-block:: python
+
+   from zefir.logging import info, debug, warning, error, configure_log, LogLevel
+
+   # Configure logging
+   configure_log(level=LogLevel.DEBUG)
+
+   # Log messages
+   debug("Debug message")
+   info("Info message")
+   warning("Warning message")
+   error("Error message")
+
+**Advanced Configuration:**
+
+.. code-block:: python
+
+   from zefir.logging import configure_log, LogLevel
+   import pathlib
+
+   # Log to file and stream
+   configure_log(
+       level=LogLevel.INFO,
+       file=pathlib.Path("zefir.log"),
+       stream=True
+   )
+
+**GUI Integration:**
+
+The GUI automatically connects to the logging system and displays messages in the log console panel.
 
 Examples
 --------

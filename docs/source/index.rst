@@ -28,20 +28,42 @@ ZEFIR — turning flow into insight.
 Key Features
 ------------
 
+- **Interactive CLI**: Launch GUIs via ``python -m zefir <command>`` with dynamic subcommand discovery
 - **Interactive GUI**: PySide6-based interface for creating and visualizing potential flows
 - **Elementary Flows**: Uniform flow, sources, sinks, doublets, vortices, and power law flows
 - **Multiple Visualization Modes**: Streamlines, potential lines, velocity magnitude, and pressure coefficient
+- **Integrated Logging**: Real-time log console with level filtering (DEBUG to CRITICAL)
 - **Educational Focus**: Designed for engineering students and instructors
-- **Extensible Architecture**: Easy to add new flow types and visualization options
+- **Extensible Architecture**: Easy to add new flow types, GUIs, and visualization options
 
 Quick Start
 -----------
 
-Launch the GUI:
+**Method 1: Using the CLI (Recommended)**
+
+.. code-block:: bash
+
+   # Launch the potential flow GUI
+   python -m zefir potentialflow
+
+   # With custom log level
+   python -m zefir potentialflow --log-level DEBUG
+
+   # In fullscreen mode
+   python -m zefir potentialflow --fullscreen
+
+**Method 2: Direct Python Import**
 
 .. code-block:: python
 
-   from zefir.potential import PotentialFlowGUI
+   from zefir.gui.potential import main
+   main()
+
+**Method 3: Programmatic GUI Creation**
+
+.. code-block:: python
+
+   from zefir.gui.potential import PotentialFlowGUI
    import sys
    from PySide6.QtWidgets import QApplication
 
