@@ -16,4 +16,6 @@ pages:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   needs:
     - build-docs  # Wait for docs build to complete
-    - test-potential-flows  # Wait for tests to pass
+    # test-potential-flows removed to allow docs-only deployments
+    # Uncomment if you want tests to be required for deployment:
+    # - test-potential-flows
