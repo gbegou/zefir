@@ -34,7 +34,67 @@ Or simply:
     main()
 """
 
+import argparse
 from .main_window import PotentialFlowGUI, main
 from zefir.logging import QtLogHandler, LogLevel, configure_log, info, debug, error
 
 __all__ = ["PotentialFlowGUI", "main", "QtLogHandler", "LogLevel", "configure_log", "info", "debug", "error"]
+
+
+def get_parser() -> argparse.ArgumentParser:
+    """
+    Return an argument parser for the potential flow GUI.
+    
+    This function is used by the main CLI to register this GUI as a subcommand.
+    
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser configured for potential flow GUI options
+    """
+    parser = argparse.ArgumentParser(
+        prog="potentialflow",
+        description="Launch the potential flow visualization GUI"
+    )
+    
+    parser.add_argument(
+        "--log-level",
+        choices=["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"],
+        default="INFO",
+        help="Set the logging level (default: INFO)"
+    )
+    
+    parser.add_argument(
+        "--fullscreen",
+        action="store_true",
+        help="Start the GUI in fullscreen mode"
+    )
+    
+    return parser
+
+
+def run_from_args(args: argparse.Namespace) -> int:
+    """
+    Run the potential flow GUI with parsed arguments.
+    
+    Parameters
+    ----------
+    args : argparse.Namespace
+        Parsed command-line arguments
+        
+    Returns
+    -------
+    int
+        Exit code (0 for success)
+    """
+    # Configure logging based on arguments
+    level = getattr(LogLevel, args.log_level, LogLevel.INFO)
+    configure_log(level=level)
+    
+    info("Launching Potential Flow GUI")
+    debug(f"Fullscreen mode: {args.fullscreen}")
+    
+    # Launch the GUI
+    main()
+    
+    return 0
