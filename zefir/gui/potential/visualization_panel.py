@@ -128,3 +128,45 @@ class VisualizationPanel(QWidget):
     def _on_resolution_changed(self, value: int):
         """Handle resolution change."""
         self.resolution_changed.emit(self.nx_spin.value(), self.ny_spin.value())
+    
+    def get_configuration(self):
+        """Get current visualization configuration."""
+        from zefir.config import VisualizationConfig
+        
+        # Determine which mode is selected
+        if self.streamlines_btn.isChecked():
+            show_streamlines = True
+            show_contours = False
+        elif self.potential_btn.isChecked() or self.velocity_btn.isChecked() or self.pressure_btn.isChecked():
+            show_streamlines = False
+            show_contours = True
+        else:
+            show_streamlines = False
+            show_contours = True
+        
+        return VisualizationConfig(
+            contour_levels=self.levels_slider.value(),
+            resolution=self.nx_spin.value(),  # Using nx as representative resolution
+            show_streamlines=show_streamlines,
+            show_contours=show_contours
+        )
+    
+    def load_configuration(self, config):
+        """Load visualization configuration."""
+        from zefir.logging import debug
+        
+        # Set contour levels
+        self.levels_slider.setValue(config.contour_levels)
+        self.levels_spin.setValue(config.contour_levels)
+        
+        # Set resolution
+        self.nx_spin.setValue(config.resolution)
+        self.ny_spin.setValue(config.resolution)
+        
+        # Set mode
+        if config.show_streamlines:
+            self.streamlines_btn.setChecked(True)
+        elif config.show_contours:
+            self.potential_btn.setChecked(True)
+        
+        debug(f"Loaded visualization config: {config}")

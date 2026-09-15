@@ -9,6 +9,8 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt, Slot
 from PySide6.QtGui import QAction, QIcon
 import os
+import json
+from pathlib import Path
 
 from .plot_widget import PotentialFlowPlotWidget
 from .flow_widgets import FlowListManager
@@ -158,14 +160,83 @@ class PotentialFlowGUI(QMainWindow):
     @Slot()
     def _save_config(self):
         """Save current configuration to file."""
-        # TODO: Implement save functionality
-        QMessageBox.information(self, "Save", "Save functionality coming soon!")
+        from PySide6.QtWidgets import QFileDialog
+        from PySide6.QtCore import QDir
+        from zefir.config import Configuration
+        from zefir.logging import info, error
         
+        # Get file path from user
+        file_path, _ = QFileDialog.getSaveFileName(
+            self,
+            "Save Configuration",
+            "",
+            "JSON Files (*.json);;All Files (*)"
+        )
+        
+        if not file_path:
+            return  # User cancelled
+        
+        try:
+            # Ensure .json extension
+            if not file_path.endswith('.json'):
+                file_path += '.json'
+            
+            # Create configuration
+            config = Configuration(
+                flows=self.flow_manager.get_configuration(),
+                visualization=self.vis_panel.get_configuration()
+            )
+            
+            # Save to file
+            config.save(Path(file_path))
+            info(f"Configuration saved to {file_path}")
+            QMessageBox.information(self, "Save", f"Configuration successfully saved to:\n{file_path}")
+        except Exception as e:
+            error(f"Failed to save configuration: {e}")
+            QMessageBox.critical(self, "Save Error", f"Failed to save configuration:\n{str(e)}")
+    
     @Slot()
     def _load_config(self):
         """Load configuration from file."""
-        # TODO: Implement load functionality
-        QMessageBox.information(self, "Load", "Load functionality coming soon!")
+        from PySide6.QtWidgets import QFileDialog
+        from zefir.config import Configuration
+        from zefir.logging import info, error
+        
+        # Get file path from user
+        file_path, _ = QFileDialog.getOpenFileName(
+            self,
+            "Load Configuration",
+            "",
+            "JSON Files (*.json);;All Files (*)"
+        )
+        
+        if not file_path:
+            return  # User cancelled
+        
+        try:
+            # Load configuration
+            config = Configuration.load(Path(file_path))
+            
+            # Apply flows
+            self.flow_manager.load_configuration(config.flows)
+            
+            # Apply visualization settings
+            self.vis_panel.load_configuration(config.visualization)
+            
+            # Update plot
+            self._update_flows()
+            
+            info(f"Configuration loaded from {file_path}")
+            QMessageBox.information(self, "Load", f"Configuration successfully loaded from:\n{file_path}")
+        except FileNotFoundError:
+            error(f"Configuration file not found: {file_path}")
+            QMessageBox.critical(self, "Load Error", f"File not found:\n{file_path}")
+        except json.JSONDecodeError as e:
+            error(f"Invalid JSON in configuration file: {e}")
+            QMessageBox.critical(self, "Load Error", f"Invalid JSON file:\n{str(e)}")
+        except Exception as e:
+            error(f"Failed to load configuration: {e}")
+            QMessageBox.critical(self, "Load Error", f"Failed to load configuration:\n{str(e)}")
         
     @Slot()
     def _show_about(self):

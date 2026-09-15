@@ -631,6 +631,78 @@ class FlowListManager(QWidget):
         """Get all flow instances."""
         return [flow for flow, _ in self._flows]
     
+    def get_configuration(self) -> list:
+        """Get configuration for all flows."""
+        from zefir.config import FlowConfig
+        configs = []
+        for flow, _ in self._flows:
+            flow_type = flow.__class__.__name__
+            parameters = flow.get_parameters()
+            configs.append(FlowConfig(flow_type=flow_type, parameters=parameters))
+        return configs
+    
+    def load_configuration(self, flow_configs: list) -> None:
+        """Load flows from configuration."""
+        from zefir.config import FlowConfig
+        from zefir.logging import debug, error
+        
+        # Clear existing flows
+        self._flows.clear()
+        self.flow_list.clear()
+        self._clear_editor()
+        
+        # Recreate flows from configuration
+        for flow_config in flow_configs:
+            flow_type = flow_config.flow_type
+            parameters = flow_config.parameters
+            
+            # Map flow type name to class
+            flow_class = self.FLOW_TYPES.get(flow_type.replace("Flow", ""))
+            if flow_class is None:
+                # Try direct match
+                for name, cls in self.FLOW_TYPES.items():
+                    if cls.__name__ == flow_type:
+                        flow_class = cls
+                        break
+            
+            if flow_class is None:
+                error(f"Unknown flow type: {flow_type}")
+                continue
+            
+            try:
+                # Create flow instance with parameters
+                if flow_type == "UniformFlow":
+                    flow = flow_class(tuple(parameters.get("infinite_velocity", [1.0, 0.0])))
+                elif flow_type == "SourceFlow":
+                    flow = flow_class(
+                        parameters.get("flow_rate", 1.0),
+                        tuple(parameters.get("center", [0.0, 0.0]))
+                    )
+                elif flow_type == "DoubletFlow":
+                    flow = flow_class(
+                        parameters.get("intensity", 1.0),
+                        tuple(parameters.get("center", [0.0, 0.0]))
+                    )
+                elif flow_type == "SingularVortexFlow":
+                    flow = flow_class(
+                        parameters.get("intensity", 1.0),
+                        tuple(parameters.get("center", [0.0, 0.0]))
+                    )
+                elif flow_type == "PowerFlow":
+                    flow = flow_class(
+                        alpha=parameters.get("alpha", 1.0),
+                        beta=parameters.get("beta", 1.0)
+                    )
+                else:
+                    # Generic fallback - try to instantiate with parameters
+                    flow = flow_class(**parameters)
+                
+                # Add flow to manager
+                self._add_flow(flow)
+                debug(f"Loaded flow: {flow_type} with parameters {parameters}")
+            except Exception as e:
+                error(f"Failed to load flow {flow_type}: {e}")
+    
     def get_flow_widget_pair(self, index: int):
         """Get flow instance and widget at specific index."""
         if 0 <= index < len(self._flows):
