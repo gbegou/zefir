@@ -19,7 +19,6 @@ Cours de Guillaume Bégou dispensé dans le cadre du cursus ingénieur de l'ESTA
    :caption: Applications et annexes
 
    applications/index
-   annexes/operateurs-cylindriques
 
 Conventions de notation
 -----------------------
