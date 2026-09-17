@@ -121,7 +121,7 @@ concentriques**. On parle de *source* si :math:`q_v > 0`, de *puits* si
 
    Source (:math:`q_v > 0`) et puits (:math:`q_v < 0`).
 
-Implémentation : :class:`zefir.potential.SourceFlow`.
+Implémentation : :class:`zefir.potential.SingularSourceFlow`.
 
 Tourbillon singulier
 ^^^^^^^^^^^^^^^^^^^^
@@ -185,7 +185,7 @@ Implémentation : :class:`zefir.potential.DoubletFlow`.
    :math:`K = 2 q_v a` constant, et compare au doublet exact::
 
       import numpy as np
-      from zefir.potential import PotentialSuperposition, SourceFlow, DoubletFlow
+      from zefir.potential import PotentialSuperposition, SingularSourceFlow, DoubletFlow
 
       K = 0.4
       z = np.array([1 + 0j, 0 + 1j, 2 - 1j])
@@ -194,8 +194,8 @@ Implémentation : :class:`zefir.potential.DoubletFlow`.
       for a in (0.2, 0.05, 0.01):
           qv = K / (2 * a)
           pair = PotentialSuperposition()
-          pair.append(SourceFlow(qv, (-a, 0.0)))
-          pair.append(SourceFlow(-qv, (a, 0.0)))
+          pair.append(SingularSourceFlow(qv, (-a, 0.0)))
+          pair.append(SingularSourceFlow(-qv, (a, 0.0)))
           print(a, np.max(np.abs(pair(z) - exact)))
 
 Superposition
@@ -230,7 +230,7 @@ construire l'écoulement autour d'un cylindre au chapitre suivant.
      - :class:`~zefir.potential.UniformFlow`
    * - source / puits
      - :math:`\dfrac{q_v}{2\pi} \ln(z - z_0)`
-     - :class:`~zefir.potential.SourceFlow`
+     - :class:`~zefir.potential.SingularSourceFlow`
    * - tourbillon
      - :math:`-i \dfrac{\Gamma}{2\pi} \ln(z - z_0)`
      - :class:`~zefir.potential.SingularVortexFlow`

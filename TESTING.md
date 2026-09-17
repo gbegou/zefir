@@ -103,6 +103,7 @@ Tests for potential flow implementations:
 - **test_vortex.py**: Singular vortex flows
 - **test_power.py**: Power law flows (corner flows)
 - **test_superposition.py**: Flow superposition
+- **test_joukowski.py**: Joukowski transformation for airfoil generation
 
 Each test file covers:
 - ✅ Object creation with various parameters
@@ -111,6 +112,7 @@ Each test file covers:
 - ✅ Parameter get/set operations
 - ✅ Edge cases and error handling
 - ✅ Invalid derivative levels
+- ✅ Transform methods (for JoukowskiTransform)
 
 ### GUI Tests (`zefir/potential/gui/tests/`)
 

@@ -7,11 +7,11 @@ This example demonstrates creating a source-sink pair.
 
 import numpy as np
 import matplotlib.pyplot as plt
-from zefir.potential import SourceFlow, PotentialSuperposition
+from zefir.potential import SingularSourceFlow, PotentialSuperposition
 
 # Create a source and a sink
-source = SourceFlow(flow_rate=2.0, center=(-0.5, 0.0))
-sink = SourceFlow(flow_rate=-2.0, center=(0.5, 0.0))
+source = SingularSourceFlow(flow_rate=2.0, center=(-0.5, 0.0))
+sink = SingularSourceFlow(flow_rate=-2.0, center=(0.5, 0.0))
 
 # Superpose them
 flow = PotentialSuperposition([source, sink])

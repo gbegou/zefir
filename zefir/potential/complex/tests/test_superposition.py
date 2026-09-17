@@ -5,7 +5,7 @@ import pytest
 from zefir.potential import (
     PotentialSuperposition,
     UniformFlow,
-    SourceFlow,
+    SingularSourceFlow,
     DoubletFlow
 )
 
@@ -58,7 +58,7 @@ class TestPotentialSuperposition:
         """Test appending multiple flows."""
         superposition = PotentialSuperposition()
         superposition.append(UniformFlow(infinite_velocity=(1.0, 0.0)))
-        superposition.append(SourceFlow(flow_rate=1.0, center=(0.0, 0.0)))
+        superposition.append(SingularSourceFlow(flow_rate=1.0, center=(0.0, 0.0)))
         superposition.append(DoubletFlow(intensity=1.0, center=(0.0, 0.0)))
         
         assert len(superposition._flows) == 3
@@ -115,7 +115,7 @@ class TestPotentialSuperposition:
         
         flow = PotentialSuperposition()
         flow.append(UniformFlow(infinite_velocity=(1.0, 0.0)))
-        flow.append(SourceFlow(flow_rate=1.0, center=(-0.5, 0.0)))
+        flow.append(SingularSourceFlow(flow_rate=1.0, center=(-0.5, 0.0)))
         flow.append(DoubletFlow(intensity=1.0, center=(0.5, 0.0)))
         flow.append(SingularVortexFlow(intensity=1.0, center=(0.0, 0.0)))
         flow.append(PowerFlow(alpha=0.5, beta=1.5))

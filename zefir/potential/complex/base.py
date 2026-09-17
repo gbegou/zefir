@@ -73,6 +73,8 @@ class ComplexPotential:
         Get current parameter values as a dictionary
     update_parameters(params)
         Update flow parameters from a dictionary
+    transform(z)
+        Apply a coordinate transformation to the complex plane
         
     Examples
     --------
@@ -83,6 +85,12 @@ class ComplexPotential:
     ...         self._param = param
     ...     def __call__(self, z, deriv=0):
     ...         return self._param * z
+    >>> # Example with transformation
+    >>> from zefir.potential import JoukowskiTransform
+    >>> flow = MyFlow(param=1.0)
+    >>> joukowsky = JoukowskiTransform(center_offset=0.8)
+    >>> z = np.array([1+0j, 2+0j])
+    >>> z_transformed = joukowsky.transform(z)
     """
     
     metadata = FlowMetadata("ComplexPotential", {})
@@ -190,3 +198,43 @@ class ComplexPotential:
                     if isinstance(value, (list, tuple)):
                         value = complex(*value)
                 setattr(self, f'_{param_name}', value)
+    
+    def transform(self, z: CplxNDArray) -> CplxNDArray:
+        """Apply a coordinate transformation to the complex plane.
+        
+        This method can be overridden by subclasses to apply specific
+        transformations (e.g., Joukowski transform for airfoil generation).
+        The default implementation returns the input unchanged (identity transformation).
+        
+        Parameters
+        ----------
+        z : CplxNDArray
+            Complex array of points to transform
+            
+        Returns
+        -------
+        CplxNDArray
+            Transformed points (identity by default)
+            
+        See Also
+        --------
+        JoukowskiTransform : A concrete implementation of coordinate transformation
+            for converting cylinder flow to airfoil flow.
+            
+        Examples
+        --------
+        Default identity transformation:
+        >>> flow = ComplexPotential()
+        >>> z = np.array([1+0j, 0+1j, -1+0j])
+        >>> z_transformed = flow.transform(z)
+        >>> np.allclose(z, z_transformed)
+        True
+        
+        Using Joukowski transformation:
+        >>> from zefir.potential import JoukowskiTransform
+        >>> joukowsky = JoukowskiTransform(center_offset=0.8)
+        >>> z = np.array([2+0j, 1+1j])
+        >>> z_transformed = joukowsky.transform(z)
+        """
+        # Default: identity transformation
+        return z

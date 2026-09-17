@@ -7,13 +7,14 @@ elementary flow superposition.
 
 from .__about__ import __version__
 
+# Expose typing module at package level to allow absolute imports
+import zefir.typing
 # Import logging early to configure it
 import zefir.logging
 
+
 # Import potential flows (numerical core)
 import zefir.potential
-
-__all__ = ["__version__"]
 
 
 def run_gui():

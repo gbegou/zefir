@@ -20,7 +20,7 @@ def _get_param_type_str(param_type) -> str:
         return param_type.value
     return str(param_type)
 from zefir.potential.flows.uniform import UniformFlow
-from zefir.potential.flows.source import SourceFlow
+from zefir.potential.flows.source import SingularSourceFlow
 from zefir.potential.flows.doublet import DoubletFlow
 from zefir.potential.flows.vortex import SingularVortexFlow
 from zefir.potential.flows.power import PowerFlow
@@ -333,8 +333,8 @@ class GenericFlowWidget(QWidget):
         # Special handling for flows with specific constructor signatures
         if flow_class == UniformFlow:
             return UniformFlow(tuple(params["infinite_velocity"]))
-        elif flow_class == SourceFlow:
-            return SourceFlow(
+        elif flow_class == SingularSourceFlow:
+            return SingularSourceFlow(
                 params["flow_rate"],
                 complex(*params["center"]) if isinstance(params["center"], list) else params["center"]
             )
@@ -371,7 +371,7 @@ class FlowListManager(QWidget):
     
     FLOW_TYPES = {
         "Uniform Flow": UniformFlow,
-        "Source/Sink": SourceFlow,
+        "Source/Sink": SingularSourceFlow,
         "Doublet": DoubletFlow,
         "Vortex": SingularVortexFlow,
         "Power Law": PowerFlow,
@@ -470,9 +470,9 @@ class FlowListManager(QWidget):
                 if flow_class == UniformFlow:
                     flow_instance = flow_class((1.0, 0.0))
                     debug(f"*** ADD FLOW: Created UniformFlow with velocity=(1.0, 0.0)")
-                elif flow_class == SourceFlow:
+                elif flow_class == SingularSourceFlow:
                     flow_instance = flow_class(1.0, (-0.3, 0.0))
-                    debug(f"*** ADD FLOW: Created SourceFlow with rate=1.0, center=(-0.3, 0.0)")
+                    debug(f"*** ADD FLOW: Created SingularSourceFlow with rate=1.0, center=(-0.3, 0.0)")
                 elif flow_class == DoubletFlow:
                     flow_instance = flow_class(1.0, (0.0, 0.0))
                     debug(f"*** ADD FLOW: Created DoubletFlow with intensity=1.0, center=(0.0, 0.0)")
@@ -673,7 +673,7 @@ class FlowListManager(QWidget):
                 # Create flow instance with parameters
                 if flow_type == "UniformFlow":
                     flow = flow_class(tuple(parameters.get("infinite_velocity", [1.0, 0.0])))
-                elif flow_type == "SourceFlow":
+                elif flow_type == "SingularSourceFlow":
                     flow = flow_class(
                         parameters.get("flow_rate", 1.0),
                         tuple(parameters.get("center", [0.0, 0.0]))

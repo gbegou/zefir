@@ -1,13 +1,14 @@
 # pylance: ignore[reportUnusedImport]
-from .flows import (
+from .complex import (
     ComplexPotential,
     FlowMetadata,
     UniformFlow,
-    SourceFlow,
+    SingularSourceFlow,
     DoubletFlow,
     SingularVortexFlow,
     PowerFlow,
     PotentialSuperposition,
+    JoukowskiTransform,
 )
 
 # Optional GUI import
@@ -18,11 +19,12 @@ try:
         "ComplexPotential",
         "FlowMetadata",
         "UniformFlow",
-        "SourceFlow",
+        "SingularSourceFlow",
         "DoubletFlow",
         "SingularVortexFlow",
         "PowerFlow",
         "PotentialSuperposition",
+        "JoukowskiTransform",
         "PotentialFlowGUI",
         "run_gui",
         "main"
@@ -32,9 +34,10 @@ except ImportError:
         "ComplexPotential",
         "FlowMetadata",
         "UniformFlow",
-        "SourceFlow",
+        "SingularSourceFlow",
         "DoubletFlow",
         "SingularVortexFlow",
         "PowerFlow",
-        "PotentialSuperposition"
+        "PotentialSuperposition",
+        "JoukowskiTransform"
     ]

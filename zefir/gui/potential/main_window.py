@@ -148,8 +148,8 @@ class PotentialFlowGUI(QMainWindow):
         selected_row = self.flow_manager.flow_list.currentRow()
         if selected_row < 0:
             # No flow selected, create a new source at the clicked position
-            from zefir.potential import SourceFlow
-            self.flow_manager._add_flow(SourceFlow(1.0, (x, y)))
+            from zefir.potential import SingularSourceFlow
+            self.flow_manager._add_flow(SingularSourceFlow(1.0, (x, y)))
         else:
             # Update position of selected flow
             self.flow_manager.set_flow_position(selected_row, x, y)

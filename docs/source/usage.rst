@@ -146,7 +146,7 @@ You can also use ZEFIR programmatically:
 
 .. code-block:: python
 
-   from zefir.potential import UniformFlow, SourceFlow, PotentialSuperposition
+   from zefir.potential import UniformFlow, SingularSourceFlow, PotentialSuperposition
    from zefir.logging import info, debug
    import numpy as np
 
@@ -159,8 +159,8 @@ You can also use ZEFIR programmatically:
    # Create flows
    flow = PotentialSuperposition()
    flow.append(UniformFlow((1.0, 0.0)))
-   flow.append(SourceFlow(1.0, (-0.3, 0.0)))
-   flow.append(SourceFlow(-1.0, (0.3, 0.0)))
+   flow.append(SingularSourceFlow(1.0, (-0.3, 0.0)))
+   flow.append(SingularSourceFlow(-1.0, (0.3, 0.0)))
 
    debug("Flow superposition created with %d flows", len(flow._flows))
 

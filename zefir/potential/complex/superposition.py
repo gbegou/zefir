@@ -35,7 +35,7 @@ class PotentialSuperposition(ComplexPotential):
         
     Examples
     --------
-    >>> from zefir.potential import UniformFlow, SourceFlow, DoubletFlow
+    >>> from zefir.potential import UniformFlow, SingularSourceFlow, DoubletFlow
     >>> # Create a flow around a cylinder (uniform + doublet)
     >>> flow = PotentialSuperposition()
     >>> flow.append(UniformFlow((1.0, 0.0)))

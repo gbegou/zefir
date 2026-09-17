@@ -28,7 +28,7 @@ pytest zefir/potential/flows/tests/test_uniform.py::TestUniformFlow::test_creati
 
 - `test_base.py` - Tests for base classes (ComplexPotential, FlowMetadata)
 - `test_uniform.py` - Tests for UniformFlow
-- `test_source.py` - Tests for SourceFlow
+- `test_source.py` - Tests for SingularSourceFlow
 - `test_doublet.py` - Tests for DoubletFlow
 - `test_vortex.py` - Tests for SingularVortexFlow
 - `test_power.py` - Tests for PowerFlow

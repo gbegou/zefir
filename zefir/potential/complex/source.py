@@ -1,7 +1,7 @@
 """
 Source/Sink flow implementation.
 
-This module provides the SourceFlow class representing a source or sink flow
+This module provides the SingularSourceFlow class representing a source or sink flow
 with radial flow pattern emanating from or converging to a point.
 """
 
@@ -10,7 +10,7 @@ from ...typing import Tuple, CplxNDArray, ParamType
 from .base import ComplexPotential, FlowMetadata, InvalidDerivLevel
 
 
-class SourceFlow(ComplexPotential):
+class SingularSourceFlow(ComplexPotential):
     """A source/sink flow defined by its flow rate and center.
     
     A source (or sink) flow represents fluid emanating from (or converging to)
@@ -39,7 +39,7 @@ class SourceFlow(ComplexPotential):
         
     Examples
     --------
-    >>> flow = SourceFlow(1.0, (0.5, 0.0))
+    >>> flow = SingularSourceFlow(1.0, (0.5, 0.0))
     >>> z = np.array([1+0j, 2+0j, 0+1j])
     >>> potential = flow(z)
     >>> velocity = flow.velocity(z)

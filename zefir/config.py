@@ -14,7 +14,7 @@ from pathlib import Path
 @dataclass
 class FlowConfig:
     """Configuration for a single flow instance."""
-    flow_type: str  # e.g., "SourceFlow", "UniformFlow", "DoubletFlow", etc.
+    flow_type: str  # e.g., "SingularSourceFlow", "UniformFlow", "DoubletFlow", etc.
     parameters: Dict[str, Any]  # Parameter values from flow metadata
 
 
