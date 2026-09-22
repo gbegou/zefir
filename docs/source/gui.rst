@@ -91,7 +91,7 @@ Flow Metadata System
 
 Each flow class includes metadata that enables automatic GUI generation:
 
-.. autoclass:: zefir.potential.flows.base.FlowMetadata
+.. autoclass:: zefir.potential.complex.base.FlowMetadata
    :members:
    :undoc-members:
    :show-inheritance:

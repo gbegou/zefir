@@ -218,7 +218,7 @@ class PotentialFlowGUI(QMainWindow):
             config = Configuration.load(Path(file_path))
             
             # Apply flows
-            self.flow_manager.load_configuration(config.flows)
+            self.flow_manager.load_configuration(config.complex)
             
             # Apply visualization settings
             self.vis_panel.load_configuration(config.visualization)

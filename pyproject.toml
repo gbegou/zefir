@@ -78,7 +78,7 @@ python_classes = ["Test*"]
 python_functions = ["test_*"]
 addopts = "-v --tb=short"
 filterwarnings = [
-    "ignore::RuntimeWarning:zefir.potential.flows",
+    "ignore::RuntimeWarning:zefir.potential.complex",
 ]
 # Coverage configuration moved to pyproject.toml below
 

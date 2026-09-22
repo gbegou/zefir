@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
     QSlider, QSizePolicy, QLineEdit
 )
 from PySide6.QtCore import Signal, Qt
-from zefir.potential.flows.base import ComplexPotential
+from zefir.potential.complex.base import ComplexPotential
 from zefir.typing import ParamType
 
 
@@ -19,11 +19,11 @@ def _get_param_type_str(param_type) -> str:
     if isinstance(param_type, ParamType):
         return param_type.value
     return str(param_type)
-from zefir.potential.flows.uniform import UniformFlow
-from zefir.potential.flows.source import SingularSourceFlow
-from zefir.potential.flows.doublet import DoubletFlow
-from zefir.potential.flows.vortex import SingularVortexFlow
-from zefir.potential.flows.power import PowerFlow
+from zefir.potential.complex.uniform import UniformFlow
+from zefir.potential.complex.source import SingularSourceFlow
+from zefir.potential.complex.doublet import DoubletFlow
+from zefir.potential.complex.vortex import SingularVortexFlow
+from zefir.potential.complex.power import PowerFlow
 from zefir.logging import debug, error
 
 

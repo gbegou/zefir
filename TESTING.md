@@ -59,7 +59,7 @@ pytest zefir/potential/flows/tests/test_uniform.py::TestUniformFlow::test_creati
 
 ### Run with Coverage
 ```bash
-pytest zefir/potential/flows/tests --cov=zefir.potential.flows --cov-report=html
+pytest zefir/potential/flows/tests --cov=zefir.potential.complex --cov-report=html
 ```
 
 Then open `htmlcov/index.html` in your browser.
@@ -86,7 +86,7 @@ python_classes = ["Test*"]
 python_functions = ["test_*"]
 addopts = "-v --tb=short"
 filterwarnings = [
-    "ignore::RuntimeWarning:zefir.potential.flows"
+    "ignore::RuntimeWarning:zefir.potential.complex"
 ]
 ```
 
@@ -141,7 +141,7 @@ See `.gitlab-ci.yml` for the complete configuration:
 pip install -e .[dev]
 
 # Run tests
-python -m pytest zefir/potential/flows/tests -v --tb=short --cov=zefir.potential.flows
+python -m pytest zefir/potential/flows/tests -v --tb=short --cov=zefir.potential.complex
 
 # Run GUI tests (skip Qt tests)
 python -m pytest zefir/potential/gui/tests -v -k "not test_gui_creation"
@@ -196,13 +196,13 @@ Run coverage reports:
 
 ```bash
 # HTML coverage
-pytest zefir/potential/flows/tests --cov=zefir.potential.flows --cov-report=html
+pytest zefir/potential/flows/tests --cov=zefir.potential.complex --cov-report=html
 
 # Terminal coverage
-pytest zefir/potential/flows/tests --cov=zefir.potential.flows --cov-report=term-missing
+pytest zefir/potential/flows/tests --cov=zefir.potential.complex --cov-report=term-missing
 
 # XML coverage (for CI/CD)
-pytest zefir/potential/flows/tests --cov=zefir.potential.flows --cov-report=xml:coverage.xml
+pytest zefir/potential/flows/tests --cov=zefir.potential.complex --cov-report=xml:coverage.xml
 ```
 
 ## Troubleshooting

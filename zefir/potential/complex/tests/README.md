@@ -11,7 +11,7 @@ pytest zefir/potential/flows/tests -v
 
 ### Run with coverage
 ```bash
-pytest zefir/potential/flows/tests --cov=zefir.potential.flows --cov-report=html
+pytest zefir/potential/flows/tests --cov=zefir.potential.complex --cov-report=html
 ```
 
 ### Run specific test file

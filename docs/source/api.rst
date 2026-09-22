@@ -15,7 +15,7 @@ Flow Implementations
 Base Class
 ~~~~~~~~~~
 
-.. automodule:: zefir.potential.flows.base
+.. automodule:: zefir.potential.complex.base
    :members:
    :undoc-members:
    :show-inheritance:
@@ -23,7 +23,7 @@ Base Class
 Uniform Flow
 ~~~~~~~~~~~~
 
-.. automodule:: zefir.potential.flows.uniform
+.. automodule:: zefir.potential.complex.uniform
    :members:
    :undoc-members:
    :show-inheritance:
@@ -31,7 +31,7 @@ Uniform Flow
 Source/Sink Flow
 ~~~~~~~~~~~~~~~~
 
-.. automodule:: zefir.potential.flows.source
+.. automodule:: zefir.potential.complex.source
    :members:
    :undoc-members:
    :show-inheritance:
@@ -39,7 +39,7 @@ Source/Sink Flow
 Doublet Flow
 ~~~~~~~~~~~~
 
-.. automodule:: zefir.potential.flows.doublet
+.. automodule:: zefir.potential.complex.doublet
    :members:
    :undoc-members:
    :show-inheritance:
@@ -47,7 +47,7 @@ Doublet Flow
 Vortex Flow
 ~~~~~~~~~~~
 
-.. automodule:: zefir.potential.flows.vortex
+.. automodule:: zefir.potential.complex.vortex
    :members:
    :undoc-members:
    :show-inheritance:
@@ -55,7 +55,7 @@ Vortex Flow
 Power Law Flow
 ~~~~~~~~~~~~~~
 
-.. automodule:: zefir.potential.flows.power
+.. automodule:: zefir.potential.complex.power
    :members:
    :undoc-members:
    :show-inheritance:
@@ -63,7 +63,7 @@ Power Law Flow
 Superposition
 ~~~~~~~~~~~~~
 
-.. automodule:: zefir.potential.flows.superposition
+.. automodule:: zefir.potential.complex.superposition
    :members:
    :undoc-members:
    :show-inheritance:

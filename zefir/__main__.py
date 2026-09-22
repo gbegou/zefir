@@ -29,8 +29,8 @@ def discover_gui_packages() -> Dict[str, tuple]:
             potential_gui.get_parser,
             potential_gui.run_from_args
         )
-    except (ImportError, AttributeError):
-        pass
+    except (ImportError, AttributeError) as e:
+        print(e)
     
     # Future GUI packages can be added here:
     # try:

@@ -9,7 +9,7 @@ test-potential-flows:
   extends: .test-template
   stage: test
   script:
-    - python -m pytest zefir/potential/flows/tests -v --tb=short --cov=zefir.potential.flows --cov-report=xml:coverage.xml --cov-report=term-missing
+    - python -m pytest zefir/potential/flows/tests -v --tb=short --cov=zefir.potential.complex --cov-report=xml:coverage.xml --cov-report=term-missing
   artifacts:
     reports:
       coverage_report:

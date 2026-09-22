@@ -2,7 +2,7 @@
 
 import numpy as np
 import pytest
-from zefir.potential.flows.base import FlowMetadata, ComplexPotential
+from zefir.potential.complex.base import FlowMetadata, ComplexPotential
 from zefir.typing import FrameType, ParamType
 
 
