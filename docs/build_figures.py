@@ -10,7 +10,8 @@ Usage, from the root of the repository:
     python docs/build_figures.py --show tube_a_choc # in a window, nothing written
 
 A script of docs/figures defines ``COURSE`` (subfolder of the output) and
-``FIGURES`` (file name -> function returning a figure). A script of
+``FIGURES`` (file name -> function returning a figure), and may define ``STYLE``
+(matplotlib settings, with ``_`` in place of the dot). A script of
 docs/animations defines ``ANIMATIONS`` in the same way, each function returning
 a ``zefir.plotting.Animation``. A new script is found automatically.
 
@@ -26,13 +27,14 @@ OUTPUT = DOCS / "source" / "_static" / "figures"
 
 
 def catalogue():
-    """(name, course, script, function, is_animation) for every figure."""
+    """(name, course, script, function, style, is_animation) for every figure."""
     entries = []
     for folder, table in (("figures", "FIGURES"), ("animations", "ANIMATIONS")):
         for script in sorted((DOCS / folder).glob("*.py")):
             module = runpy.run_path(str(script))
             for name, function in module.get(table, {}).items():
-                entries.append((name, module["COURSE"], script, function, table == "ANIMATIONS"))
+                entries.append((name, module["COURSE"], script, function,
+                                module.get("STYLE", {}), table == "ANIMATIONS"))
     names = [entry[0] for entry in entries]
     repeated = {name for name in names if names.count(name) > 1}
     if repeated:
@@ -50,7 +52,7 @@ def build(names=(), output=OUTPUT, force=False, log=print):
     unknown = set(names) - {entry[0] for entry in entries}
     if unknown:
         raise SystemExit(f"unknown figures: {sorted(unknown)} (see --list)")
-    for name, course, script, function, is_animation in entries:
+    for name, course, script, function, style, is_animation in entries:
         if names and name not in names:
             continue
         # The image of a video is written last: it stands for both files
@@ -60,7 +62,7 @@ def build(names=(), output=OUTPUT, force=False, log=print):
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
         log(f"{course}/{name}")
-        with course_style():
+        with course_style(**style):
             if is_animation:
                 animation = function()
                 animation.save(target)
@@ -79,7 +81,7 @@ def show(names):
 
     with course_style():
         running = [function().play() if is_animation else function()
-                   for name, _, _, function, is_animation in catalogue() if name in names]
+                   for name, _, _, function, _, is_animation in catalogue() if name in names]
         plt.show()
     return running
 
@@ -94,7 +96,7 @@ if __name__ == "__main__":
     parser.add_argument("--show", action="store_true", help="open in a window")
     args = parser.parse_args()
     if args.list:
-        for name, course, script, _, is_animation in catalogue():
+        for name, course, script, _, _, is_animation in catalogue():
             print(f"{course}/{name:28} {'video' if is_animation else 'image'}  {script.name}")
     elif args.show:
         show(args.names)

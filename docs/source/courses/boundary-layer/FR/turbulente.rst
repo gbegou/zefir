@@ -47,7 +47,7 @@ Effets sur la couche limite
 - L'inertie plus importante près de la paroi rend la couche limite turbulente
   plus résistante au décollement.
 
-.. figure:: /_static/cours/couche-limite/canal_turbulent.png
+.. figure:: /_static/figures/couche-limite/canal_turbulent.png
    :width: 80%
    :alt: Vitesse instantanée et vitesse moyenne dans un canal
 
@@ -150,7 +150,7 @@ lien entre la zone interne et la zone externe.
 
    \frac{\overline{u} - u_e}{u_\tau} = f\left(\frac{y}{\delta}\right)
 
-.. figure:: /_static/cours/couche-limite/profil_uplus.png
+.. figure:: /_static/figures/couche-limite/profil_uplus.png
    :width: 70%
    :alt: Profil de vitesse réduite u+ en fonction de y+
 

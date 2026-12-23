@@ -145,7 +145,7 @@ Une soufflerie fonctionne à :math:`M_e = 6`, :math:`T_i = 700` K et
 Missile hypersonique : préparation d'un calcul CFD (partiel 2024-2025)
 ----------------------------------------------------------------------
 
-.. figure:: /_static/cours/couche-limite/missile.png
+.. figure:: /_static/figures/couche-limite/missile.png
    :width: 60%
    :alt: Missile de longueur 4 m à Mach 4
 

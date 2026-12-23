@@ -32,7 +32,7 @@ La nature de la couche limite change les grandeurs qui intéressent l'ingénieur
      - fort
      - minimal ou inexistant
 
-.. figure:: /_static/cours/couche-limite/flux_transition.png
+.. figure:: /_static/figures/couche-limite/flux_transition.png
    :width: 60%
    :alt: Évolution du flux de chaleur à la paroi pendant la transition
 
