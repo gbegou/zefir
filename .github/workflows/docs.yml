@@ -27,6 +27,7 @@ jobs:
       - name: Run the notebooks once, their export does not check them
         run: for notebook in docs/notebooks/*.py; do python "$notebook"; done
       - run: sphinx-build -b html docs/source public
+      - run: sphinx-build -b html -D language=en docs/source public/en
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:

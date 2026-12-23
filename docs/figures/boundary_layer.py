@@ -9,9 +9,10 @@ from zefir.boundary_layer import (
     BETA_SEPARATION, KAPPA, falkner_skan, flat_plate, friction_ratio, levy_lees,
     temperature_profile, turbulent_profile,
 )
-from zefir.plotting import BLUE, CM, GREY, RED
+from zefir.plotting import BLUE, CM, GREY, RED, decimal, tr
 
 COURSE = "couche-limite"
+LANGUAGES = ("fr", "en")
 STYLE = dict(
     font_size=12,
     axes_labelsize=13,
@@ -49,7 +50,7 @@ def beta_labels(ax, profiles, top, gap, x=1.04):
     for i in np.argsort(place):
         y = max(place[i], y + gap)
         b, _, c = profiles[i]
-        ax.text(x, y, f"{b:.3g}".replace(".", ",").replace("-", "\u2212"), color=c,
+        ax.text(x, y, decimal(f"{b:.3g}").replace("-", "\u2212"), color=c,
                 va="center", fontsize=11)
 
 
@@ -118,8 +119,8 @@ def wall_units():
     m = (yp >= 1) & (yp <= 2 * dp)
     x = np.array([1, 2 * dp])
     ax.semilogx(x, np.log(x) / KAPPA + c, "--", color=RED, lw=1.5,
-                label=r"loi log: $\frac{1}{\kappa}\,\ln y^{+}+C$")
-    ax.semilogx(yp[m], up[m], color=BLUE, lw=2, label="profil complet")
+                label=tr("loi log", "log law") + r": $\frac{1}{\kappa}\,\ln y^{+}+C$")
+    ax.semilogx(yp[m], up[m], color=BLUE, lw=2, label=tr("profil complet", "complete profile"))
     ax.set(xlim=(1, 1e4), ylim=(0, 30))
     ax.set_xticks([1, 10, 100, 1000, 10000], ["1", "10", "100", "1000", r"$10^4$"])
     ax.grid(True, which="major", color="0.75", lw=0.6)
@@ -180,7 +181,7 @@ def separation():
     arrow(ax, (0.95 * L, bottom), (0.985 * L, bottom))
     ax.text(0.985 * L, bottom - 0.35, "$x$", ha="center", va="center", fontsize=13)
     ax.plot(xs[2], bottom, "o", color=RED, ms=6, zorder=6)
-    ax.annotate("Point de décollement", (xs[2], bottom - 0.08), (xs[2] + 0.7, 0.45),
+    ax.annotate(tr("Point de décollement", "Separation point"), (xs[2], bottom - 0.08), (xs[2] + 0.7, 0.45),
                 va="center", fontsize=13, arrowprops=dict(
                     arrowstyle="-", color="k", lw=1, shrinkB=2, relpos=(0, 0.5)))
     return fig
@@ -251,15 +252,15 @@ def bubble():
                         arrowstyle="-", color=GREY, lw=0.7, shrinkA=1, shrinkB=0))
     e = lambda v: np.interp(v, x, thick)
     b = lambda v: np.interp(v, x, recirculation)
-    label("Décollement", (xd, surface(xd)), (4.3, 4.45), "bottom")
-    label("Frontière de\ncouche limite", (7.2, surface(7.2) + e(7.2)), (7.5, 4.05), "bottom", BLUE)
+    label(tr("Décollement", "Separation"), (xd, surface(xd)), (4.3, 4.45), "bottom")
+    label(tr("Frontière de\ncouche limite", "Boundary layer\nedge"), (7.2, surface(7.2) + e(7.2)), (7.5, 4.05), "bottom", BLUE)
     label("Transition", (xt, surface(xt) + e(xt)), (10.9, 4.45), "bottom")
-    label("Recollement", (xr, surface(xr)), (13.6, 4.05), "bottom")
-    label("Couche limite\nlaminaire", (2.0, surface(2.0) + 0.1), (1.9, 0.95), "top")
-    label("Ligne de courant\nséparatrice", (6.6, surface(6.6) + b(6.6)), (5.3, 0.95), "top", RED)
-    label("Zone d'eau\nmorte", (9.2, surface(9.2) + 0.2), (8.4, 0.95), "top")
-    label("Tourbillon de\nrecirculation", (xc, yc), (11.2, 0.95), "top")
-    label("Couche limite\nturbulente", (14.3, surface(14.3) + 0.1), (14.6, 0.95), "top")
+    label(tr("Recollement", "Reattachment"), (xr, surface(xr)), (13.6, 4.05), "bottom")
+    label(tr("Couche limite\nlaminaire", "Laminar\nboundary layer"), (2.0, surface(2.0) + 0.1), (1.9, 0.95), "top")
+    label(tr("Ligne de courant\nséparatrice", "Dividing\nstreamline"), (6.6, surface(6.6) + b(6.6)), (5.3, 0.95), "top", RED)
+    label(tr("Zone d'eau\nmorte", "Dead-water\nregion"), (9.2, surface(9.2) + 0.2), (8.4, 0.95), "top")
+    label(tr("Tourbillon de\nrecirculation", "Recirculation\nvortex"), (xc, yc), (11.2, 0.95), "top")
+    label(tr("Couche limite\nturbulente", "Turbulent\nboundary layer"), (14.3, surface(14.3) + 0.1), (14.6, 0.95), "top")
     return fig
 
 
@@ -278,7 +279,7 @@ def falkner_skan_profiles():
         for b in betas:
             s = sol[(branch, b)]
             ax.plot(s.velocity(e), e, ls, color=c, lw=1.6,
-                    label={"attached": "attachée", "reversed": "décollée\n(Stewartson)"}[branch]
+                    label={"attached": tr("attachée", "attached"), "reversed": tr("décollée\n(Stewartson)", "separated\n(Stewartson)")}[branch]
                     if b == betas[0] else None)
             profiles.append((b, s, c))
     beta_labels(ax, profiles, top, 0.46)
@@ -286,7 +287,7 @@ def falkner_skan_profiles():
     ax.axvline(0, color="k", ls=":", lw=1)
     ax.axvline(1, color="k", ls=":", lw=1)
     ax.set(xlim=(-0.2, 1.01), ylim=(0, top), xticks=[0, 0.5, 1], yticks=range(0, 11, 2))
-    ax.set_xticklabels(["0", "0,5", "1"])
+    ax.set_xticklabels(["0", decimal("0.5"), "1"])
     ax.set_xlabel("$u/u_e=f'(\\eta)$", labelpad=1)
     ax.text(-0.18, top - 0.1, r"$\eta$", va="top", fontsize=14)
     ax.legend(loc="upper left", bbox_to_anchor=(0.16, 1.0), handlelength=1.6,
@@ -311,10 +312,10 @@ def levy_lees_profiles():
     ax.text(1.04, 5.2, r"$\beta_H=$", va="center", fontsize=12)
     ax.axvline(1, color="k", ls=":", lw=1)
     ax.set(xlim=(0, 1.01), ylim=(0, top), xticks=[0, 0.5, 1], yticks=(2, 4, 6))
-    ax.set_xticklabels(["0", "0,5", "1"])
+    ax.set_xticklabels(["0", decimal("0.5"), "1"])
     ax.set_xlabel("$u/u_e=f'(\\eta)$", labelpad=1)
     ax.text(0.03, top, r"$\eta$", va="top", fontsize=14)
-    ax.text(0.16, top - 0.1, "$M_e=2$\nparoi adiabatique", va="top", fontsize=11)
+    ax.text(0.16, top - 0.1, tr("$M_e=2$\nparoi adiabatique", "$M_e=2$\nadiabatic wall"), va="top", fontsize=11)
     return fig
 
 
@@ -379,12 +380,12 @@ def wedges():
         return xc, yc
 
     ang = dict(color=BLUE, fontsize=12, va="center")
-    xc, yc = cases(0.1, 3.1, 32, "Écoulement accéléré", r"$0<m<1$,  $0<\beta_H<1$", 0.85)
+    xc, yc = cases(0.1, 3.1, 32, tr("Écoulement accéléré", "Accelerated flow"), r"$0<m<1$,  $0<\beta_H<1$", 0.85)
     ax.text(xc + 1.5, yc + 0.38, r"$\frac{\pi\beta_H}{2}$", **{**ang, "fontsize": 15})
-    xc, yc = cases(4.7, 3.1, -32, "Écoulement décéléré", r"$m<0$,  $\beta_H<0$", 1.55)
+    xc, yc = cases(4.7, 3.1, -32, tr("Écoulement décéléré", "Decelerated flow"), r"$m<0$,  $\beta_H<0$", 1.55)
     ax.text(xc + 1.5, yc - 0.42, r"$\frac{\pi|\beta_H|}{2}$", **{**ang, "fontsize": 15})
-    cases(0.1, 0.05, 0, "Plaque plane", r"$m=0$,  $\beta_H=0$", 0.95)
-    xc, yc = cases(4.7, 0.05, 90, "Point d’arrêt", r"$m=1$,  $\beta_H=1$", 0.7)
+    cases(0.1, 0.05, 0, tr("Plaque plane", "Flat plate"), r"$m=0$,  $\beta_H=0$", 0.95)
+    xc, yc = cases(4.7, 0.05, 90, tr("Point d’arrêt", "Stagnation point"), r"$m=1$,  $\beta_H=1$", 0.7)
     ax.text(xc + 1.0, yc + 0.65, r"$\frac{\pi}{2}$", **{**ang, "fontsize": 15})
     return fig
 
@@ -394,9 +395,9 @@ def suction_blowing():
     eta = np.linspace(0, 10, 500)
     fig, ax = plt.subplots(figsize=(9.2 * CM, 7.6 * CM))
     fig.subplots_adjust(left=0.13, right=0.97, bottom=0.17, top=0.96)
-    for f_wall, color, style, name in ((0.6, BLUE, "-", "aspiration"),
-                                       (0.0, "k", "--", "paroi étanche"),
-                                       (-0.6, RED, "-", "soufflage")):
+    for f_wall, color, style, name in ((0.6, BLUE, "-", tr("aspiration", "suction")),
+                                       (0.0, "k", "--", tr("paroi étanche", "solid wall")),
+                                       (-0.6, RED, "-", tr("soufflage", "blowing"))):
         ax.plot(flat_plate(f_wall).velocity(eta), eta, color=color, ls=style, lw=2, label=name)
     ax.set(xlim=(0, 1.02), ylim=(0, 6), xlabel=r"$u/u_e$")
     ax.set_ylabel(r"$\eta$", rotation=0, labelpad=8)
@@ -420,11 +421,11 @@ def transition_heat_flux():
     top.plot(x, body + delta, color=BLUE, lw=1.6)
     shock = 1.2 + 0.285 * x + 2.1 * (1 - np.exp(-(x + 0.6) / 0.9))
     top.plot(x, shock, color="k", lw=1.6)
-    top.text(15.5, 8.2, "Choc", ha="right", fontsize=11)
-    top.text(24.8, 3.6, "Couche limite", color=BLUE, ha="right", fontsize=11)
+    top.text(15.5, 8.2, tr("Choc", "Shock"), ha="right", fontsize=11)
+    top.text(24.8, 3.6, tr("Couche limite", "Boundary layer"), color=BLUE, ha="right", fontsize=11)
     top.annotate("", (19.5, 5.9), (20.6, 4.5), arrowprops=dict(
         arrowstyle="-|>", color=BLUE, lw=1, shrinkA=0, shrinkB=0, mutation_scale=9))
-    top.text(0.2, 8.4, "Perturbations\nextérieures", color=RED, fontsize=11, va="center")
+    top.text(0.2, 8.4, tr("Perturbations\nextérieures", "External\nperturbations"), color=RED, fontsize=11, va="center")
     for r in (0.8, 1.4, 2.0):
         a = np.radians(np.linspace(-80, -10, 30))
         top.plot(0.2 + 1.3 * r * np.cos(a), 6.8 + r * np.sin(a), color=RED, lw=1.3)
@@ -440,10 +441,10 @@ def transition_heat_flux():
     bottom.set(xlim=(0, 25), ylim=(0, 0.1), xticks=[], yticks=[])
     bottom.set_xlabel(r"$x$", labelpad=3)
     bottom.set_ylabel(r"$|\Phi_p|$", labelpad=4)
-    bottom.text(24.8, 0.042, "loi turbulente", fontsize=11, color=GREY, ha="right")
-    bottom.text(24.8, 0.0125, "loi laminaire", fontsize=11, color=GREY, ha="right")
-    bottom.text(x1 - 0.3, 0.031, "début", ha="right", fontsize=11)
-    bottom.text(x2 + 0.4, 0.054, "fin de transition", fontsize=11)
+    bottom.text(24.8, 0.042, tr("loi turbulente", "turbulent law"), fontsize=11, color=GREY, ha="right")
+    bottom.text(24.8, 0.0125, tr("loi laminaire", "laminar law"), fontsize=11, color=GREY, ha="right")
+    bottom.text(x1 - 0.3, 0.031, tr("début", "start"), ha="right", fontsize=11)
+    bottom.text(x2 + 0.4, 0.054, tr("fin de transition", "end of transition"), fontsize=11)
     bottom.annotate("", (x2, 0.075), (x1, 0.075), arrowprops=dict(
         arrowstyle="<|-|>", color="k", lw=1, shrinkA=0, shrinkB=0, mutation_scale=9))
     bottom.text(0.5 * (x1 + x2), 0.078, "transition", ha="center", fontsize=11)
@@ -548,9 +549,9 @@ def temperature_profiles():
         y, t = temperature_profile(10, ratio)
         axes[1].plot(t, y, color=BLUE if ratio < 1 else "k" if ratio == 1 else RED,
                      ls="-" if ratio in (0.5, 1, 1.5) else "--",
-                     label=f"$T_p/T_f = {ratio}$".replace(".", "{,}"))
+                     label=f"$T_p/T_f = {ratio}$".replace(".", tr("{,}", ".")))
     axes[0].set(ylim=(0, 1.1), ylabel=r"$y/\delta$")
-    for ax, title in zip(axes, ("Paroi athermane", "$M_e = 10$")):
+    for ax, title in zip(axes, (tr("Paroi athermane", "Adiabatic wall"), "$M_e = 10$")):
         ax.set(xlabel="$T/T_e$", title=title)
         ax.legend()
     fig.tight_layout()
@@ -563,7 +564,7 @@ def compressibility_function():
     machs = np.linspace(0, 10, 101)
     for ratio, color in ((0.1, BLUE), (1, "k"), (2, RED)):
         for te, style in ((300, "-"), (2000, "--")):
-            label = f"$T_p/T_f = {ratio}$, $T_e = {te}$ K".replace("0.1", "0{,}1")
+            label = f"$T_p/T_f = {ratio}$, $T_e = {te}$ K".replace("0.1", tr("0{,}1", "0.1"))
             ax.plot(machs, [friction_ratio(m, te, ratio) for m in machs], color=color,
                     ls=style, label=label)
     ax.set(xlabel="$M_e$", ylabel="$f_c$", ylim=(0.35, 1.2))

@@ -1,0 +1,385 @@
+msgid "Définitions et ordres de grandeur"
+msgstr "Definitions and orders of magnitude"
+
+msgid "Couche limite dynamique"
+msgstr "Velocity boundary layer"
+
+msgid ""
+"Région de l'écoulement proche de la paroi dans laquelle les effets d'inertie (advection) et les "
+"effets visqueux sont **du même ordre de grandeur**. Sa hauteur :math:`\\delta` est la distance à "
+"la paroi qui sépare couche limite et écoulement extérieur."
+msgstr ""
+"Region of the flow close to the wall in which inertia (advection) and viscous effects are **of "
+"the same order of magnitude**. Its thickness :math:`\\delta` is the distance to the wall that "
+"separates the boundary layer from the outer flow."
+
+msgid "L'équation de Navier-Stokes (voir :doc:`/courses/dynamics/FR/index`) s'écrit"
+msgstr "The Navier-Stokes equation (see :doc:`/courses/dynamics/FR/index`) reads"
+
+msgid ""
+"\\rho \\frac{\\partial \\vec{v}}{\\partial t} + "
+"\\rho\\,\\overline{\\overline{\\mathrm{grad}}}\\vec{v}\\cdot\\vec{v}\n"
+"  = -\\vec{\\mathrm{grad}} P + \\vec{\\mathrm{div}}\\,\\overline{\\overline{\\sigma_v}}"
+msgstr ""
+"\\rho \\frac{\\partial \\vec{v}}{\\partial t} + "
+"\\rho\\,\\overline{\\overline{\\mathrm{grad}}}\\vec{v}\\cdot\\vec{v}\n"
+"  = -\\vec{\\mathrm{grad}} P + \\vec{\\mathrm{div}}\\,\\overline{\\overline{\\sigma_v}}"
+
+msgid "Pour comparer l'inertie et la viscosité, on retient un terme représentatif de chacune."
+msgstr "To compare inertia and viscosity, we keep one representative term of each."
+
+msgid "Ordre de grandeur de l'advection"
+msgstr "Order of magnitude of advection"
+
+msgid ""
+"Le long d'une plaque de longueur :math:`L`, la vitesse varie d'une quantité de l'ordre de "
+":math:`U_\\infty` sur une distance de l'ordre de :math:`L` :"
+msgstr ""
+"Along a plate of length :math:`L`, the velocity varies by an amount of order :math:`U_\\infty` "
+"over a distance of order :math:`L`:"
+
+#, python-brace-format
+msgid ""
+"\\frac{\\partial u}{\\partial x} \\propto \\frac{\\Delta u}{\\Delta x} \\propto "
+"\\frac{U_\\infty}{L}\n"
+"\\qquad\\Rightarrow\\qquad\n"
+"\\rho u \\frac{\\partial u}{\\partial x} \\propto \\frac{\\rho_\\infty U_\\infty^2}{L}"
+msgstr ""
+"\\frac{\\partial u}{\\partial x} \\propto \\frac{\\Delta u}{\\Delta x} \\propto "
+"\\frac{U_\\infty}{L}\n"
+"\\qquad\\Rightarrow\\qquad\n"
+"\\rho u \\frac{\\partial u}{\\partial x} \\propto \\frac{\\rho_\\infty U_\\infty^2}{L}"
+
+msgid "Ordre de grandeur de la diffusion"
+msgstr "Order of magnitude of diffusion"
+
+#, python-brace-format
+msgid ""
+"Dans la direction normale, la vitesse passe de 0 à :math:`U_\\infty` sur la hauteur "
+":math:`\\delta`, donc :math:`\\tau_p = \\mu \\left.\\frac{\\partial u}{\\partial y}\\right|_{y=0}"
+" \\propto \\mu_\\infty U_\\infty / \\delta`. La contrainte :math:`\\tau` s'annule en dehors de la"
+" couche limite :"
+msgstr ""
+"In the normal direction, the velocity goes from 0 to :math:`U_\\infty` over the thickness "
+":math:`\\delta`, hence :math:`\\tau_p = \\mu \\left.\\frac{\\partial u}{\\partial "
+"y}\\right|_{y=0} \\propto \\mu_\\infty U_\\infty / \\delta`. The stress :math:`\\tau` vanishes "
+"outside the boundary layer:"
+
+#, python-brace-format
+msgid ""
+"\\frac{\\partial}{\\partial y}\\left( \\mu \\frac{\\partial u}{\\partial y} \\right) = "
+"\\frac{\\partial \\tau}{\\partial y}\n"
+"  \\propto \\frac{\\tau_p}{\\delta} \\propto \\frac{\\mu_\\infty U_\\infty}{\\delta^2}"
+msgstr ""
+"\\frac{\\partial}{\\partial y}\\left( \\mu \\frac{\\partial u}{\\partial y} \\right) = "
+"\\frac{\\partial \\tau}{\\partial y}\n"
+"  \\propto \\frac{\\tau_p}{\\delta} \\propto \\frac{\\mu_\\infty U_\\infty}{\\delta^2}"
+
+msgid "Hauteur de la couche limite laminaire"
+msgstr "Thickness of the laminar boundary layer"
+
+msgid "Les deux effets sont du même ordre de grandeur dans la couche limite :"
+msgstr "Both effects are of the same order of magnitude in the boundary layer:"
+
+msgid ""
+"\\frac{\\text{advection}}{\\text{diffusion}}\n"
+"  \\propto \\frac{\\rho_\\infty U_\\infty^2 / L}{\\mu_\\infty U_\\infty / \\delta^2}\n"
+"  \\simeq 1"
+msgstr ""
+"\\frac{\\text{advection}}{\\text{diffusion}}\n"
+"  \\propto \\frac{\\rho_\\infty U_\\infty^2 / L}{\\mu_\\infty U_\\infty / \\delta^2}\n"
+"  \\simeq 1"
+
+msgid "Hauteur de couche limite laminaire"
+msgstr "Laminar boundary layer thickness"
+
+msgid ""
+"\\delta \\simeq \\frac{L}{\\sqrt{Re_L}},\n"
+"\\qquad Re_L = \\frac{U_\\infty L}{\\nu}"
+msgstr ""
+"\\delta \\simeq \\frac{L}{\\sqrt{Re_L}},\n"
+"\\qquad Re_L = \\frac{U_\\infty L}{\\nu}"
+
+msgid ""
+"Expérimentalement on observe :math:`\\delta \\ll L` : c'est la **distorsion géométrique**. Le "
+"concept de couche limite s'applique donc quand :math:`Re_L \\gg 1`."
+msgstr ""
+"Experiments show that :math:`\\delta \\ll L`: this is the **geometric distortion**. The boundary "
+"layer concept therefore applies when :math:`Re_L \\gg 1`."
+
+msgid "Exemples d'application de :eq:`cl-delta-ordre`"
+msgstr "Examples of application of :eq:`cl-delta-ordre`"
+
+msgid "Cas"
+msgstr "Case"
+
+msgid ":math:`U` (m/s)"
+msgstr ":math:`U` (m/s)"
+
+msgid ":math:`L` (m)"
+msgstr ":math:`L` (m)"
+
+msgid ":math:`\\rho` (kg/m³)"
+msgstr ":math:`\\rho` (kg/m³)"
+
+msgid ":math:`\\mu` (Pa.s)"
+msgstr ":math:`\\mu` (Pa.s)"
+
+msgid ":math:`\\delta` (mm)"
+msgstr ":math:`\\delta` (mm)"
+
+#, python-brace-format
+msgid "Air en altitude, :math:`M_\\infty = 0{,}7`"
+msgstr "Air at altitude, :math:`M_\\infty = 0.7`"
+
+msgid "210"
+msgstr "210"
+
+msgid "10"
+msgstr "10"
+
+msgid "0,45"
+msgstr "0.45"
+
+#, python-brace-format
+msgid ":math:`1{,}47\\,10^{-5}`"
+msgstr ":math:`1.47 \\times 10^{-5}`"
+
+msgid "1,25"
+msgstr "1.25"
+
+msgid "Air au sol, 130 km/h"
+msgstr "Air at ground level, 130 km/h"
+
+msgid "36"
+msgstr "36"
+
+msgid "5"
+msgstr "5"
+
+#, python-brace-format
+msgid ":math:`1{,}85\\,10^{-5}`"
+msgstr ":math:`1.85 \\times 10^{-5}`"
+
+msgid "1,43"
+msgstr "1.43"
+
+msgid "Eau de mer, 37 km/h"
+msgstr "Sea water, 37 km/h"
+
+msgid "10,3"
+msgstr "10.3"
+
+msgid "70"
+msgstr "70"
+
+msgid "1025"
+msgstr "1025"
+
+#, python-brace-format
+msgid ":math:`1{,}05\\,10^{-3}`"
+msgstr ":math:`1.05 \\times 10^{-3}`"
+
+msgid "2,64"
+msgstr "2.64"
+
+msgid "Air au sol, 300 km/h"
+msgstr "Air at ground level, 300 km/h"
+
+msgid "83"
+msgstr "83"
+
+msgid "200"
+msgstr "200"
+
+msgid "5,97"
+msgstr "5.97"
+
+msgid ""
+"À ces nombres de Reynolds, la couche limite réelle est turbulente sur presque toute la longueur, "
+"et bien plus épaisse : voir :doc:`turbulente`."
+msgstr ""
+"At these Reynolds numbers, the actual boundary layer is turbulent over almost the whole length, "
+"and much thicker: see :doc:`turbulente`."
+
+msgid "Ordre de grandeur de la vitesse verticale"
+msgstr "Order of magnitude of the vertical velocity"
+
+msgid "On pose des variables adimensionnées, toutes d'ordre 1 :"
+msgstr "We introduce dimensionless variables, all of order 1:"
+
+#, python-brace-format
+msgid ""
+"&\\overline{x} = \\frac{x}{L}, \\quad\n"
+"\\overline{y} = \\frac{y}{\\delta} = \\frac{y}{L}\\sqrt{Re_L}, \\quad\n"
+"\\overline{u} = \\frac{u}{U_\\infty} \\\\\n"
+"&\\overline{v} = \\frac{v}{v_\\infty}, \\quad\n"
+"\\overline{t} = t\\,\\frac{U_\\infty}{L}, \\quad\n"
+"\\overline{\\rho} = \\frac{\\rho}{\\rho_\\infty}"
+msgstr ""
+"&\\overline{x} = \\frac{x}{L}, \\quad\n"
+"\\overline{y} = \\frac{y}{\\delta} = \\frac{y}{L}\\sqrt{Re_L}, \\quad\n"
+"\\overline{u} = \\frac{u}{U_\\infty} \\\\\n"
+"&\\overline{v} = \\frac{v}{v_\\infty}, \\quad\n"
+"\\overline{t} = t\\,\\frac{U_\\infty}{L}, \\quad\n"
+"\\overline{\\rho} = \\frac{\\rho}{\\rho_\\infty}"
+
+msgid "L'équation de continuité devient, après simplification par :math:`\\rho_\\infty U_\\infty / L` :"
+msgstr "After division by :math:`\\rho_\\infty U_\\infty / L`, the continuity equation becomes:"
+
+msgid ""
+"\\frac{\\partial \\overline{\\rho}}{\\partial \\overline{t}} + \\frac{\\partial "
+"\\overline{\\rho}\\,\\overline{u}}{\\partial \\overline{x}}\n"
+"  + \\sqrt{Re_L}\\,\\frac{v_\\infty}{U_\\infty}\\,\\frac{\\partial "
+"\\overline{\\rho}\\,\\overline{v}}{\\partial \\overline{y}} = 0"
+msgstr ""
+"\\frac{\\partial \\overline{\\rho}}{\\partial \\overline{t}} + \\frac{\\partial "
+"\\overline{\\rho}\\,\\overline{u}}{\\partial \\overline{x}}\n"
+"  + \\sqrt{Re_L}\\,\\frac{v_\\infty}{U_\\infty}\\,\\frac{\\partial "
+"\\overline{\\rho}\\,\\overline{v}}{\\partial \\overline{y}} = 0"
+
+#, python-brace-format
+msgid ""
+"Pour que cette équation ne soit pas triviale, il faut conserver tous les termes, donc "
+":math:`\\sqrt{Re_L}\\, v_\\infty / U_\\infty \\simeq 1` :"
+msgstr ""
+"For this equation not to be trivial, all the terms must be kept, hence :math:`\\sqrt{Re_L}\\, "
+"v_\\infty / U_\\infty \\simeq 1`:"
+
+msgid "v \\propto \\frac{U_\\infty}{\\sqrt{Re_L}}"
+msgstr "v \\propto \\frac{U_\\infty}{\\sqrt{Re_L}}"
+
+#, python-brace-format
+msgid ""
+"La vitesse verticale est :math:`\\sqrt{Re_L}` fois plus petite que la vitesse longitudinale : "
+"c'est la **distorsion cinématique**."
+msgstr ""
+"The vertical velocity is :math:`\\sqrt{Re_L}` times smaller than the streamwise velocity: this is"
+" the **kinematic distortion**."
+
+msgid "Analogie dynamique et thermique"
+msgstr "Analogy between momentum and heat"
+
+#, python-brace-format
+msgid ""
+"Considérons un fluide entre deux plaques distantes de :math:`\\Delta`, en régime permanent, "
+"incompressible, non pesant et invariant selon :math:`\\vec{e}_x` et :math:`\\vec{e}_z`. Dans un "
+"cas les plaques glissent aux vitesses :math:`U_1` et :math:`U_2` ; dans l'autre le fluide est au "
+"repos et les plaques sont aux températures :math:`T_1` et :math:`T_2`."
+msgstr ""
+"Consider a fluid between two plates a distance :math:`\\Delta` apart, steady, incompressible, "
+"without gravity and invariant along :math:`\\vec{e}_x` and :math:`\\vec{e}_z`. In one case the "
+"plates slide at the velocities :math:`U_1` and :math:`U_2`; in the other the fluid is at rest and"
+" the plates are at the temperatures :math:`T_1` and :math:`T_2`."
+
+msgid "Dynamique"
+msgstr "Momentum"
+
+msgid "Thermique"
+msgstr "Heat"
+
+msgid "Équation"
+msgstr "Equation"
+
+#, python-brace-format
+msgid ":math:`\\mu\\, \\dfrac{\\partial^2 u}{\\partial y^2} = 0`"
+msgstr ":math:`\\mu\\, \\dfrac{\\partial^2 u}{\\partial y^2} = 0`"
+
+#, python-brace-format
+msgid ":math:`\\lambda_c\\, \\dfrac{\\partial^2 T}{\\partial y^2} = 0`"
+msgstr ":math:`\\lambda_c\\, \\dfrac{\\partial^2 T}{\\partial y^2} = 0`"
+
+msgid "Solution"
+msgstr "Solution"
+
+#, python-brace-format
+msgid ":math:`u = U_1 + (U_2 - U_1)\\dfrac{y}{\\Delta}`"
+msgstr ":math:`u = U_1 + (U_2 - U_1)\\dfrac{y}{\\Delta}`"
+
+#, python-brace-format
+msgid ":math:`T = T_1 + (T_2 - T_1)\\dfrac{y}{\\Delta}`"
+msgstr ":math:`T = T_1 + (T_2 - T_1)\\dfrac{y}{\\Delta}`"
+
+msgid "Grandeur à la paroi"
+msgstr "Wall quantity"
+
+#, python-brace-format
+msgid ""
+":math:`\\tau_p = \\mu \\dfrac{U_2 - U_1}{\\Delta} = \\nu\\, \\dfrac{\\rho U_2 - \\rho "
+"U_1}{\\Delta}`"
+msgstr ""
+":math:`\\tau_p = \\mu \\dfrac{U_2 - U_1}{\\Delta} = \\nu\\, \\dfrac{\\rho U_2 - \\rho "
+"U_1}{\\Delta}`"
+
+#, python-brace-format
+msgid ""
+":math:`\\Phi_p = -\\lambda_c \\dfrac{T_2 - T_1}{\\Delta} = -a\\, \\dfrac{\\rho h_2 - \\rho "
+"h_1}{\\Delta}`"
+msgstr ""
+":math:`\\Phi_p = -\\lambda_c \\dfrac{T_2 - T_1}{\\Delta} = -a\\, \\dfrac{\\rho h_2 - \\rho "
+"h_1}{\\Delta}`"
+
+msgid "Quantité transportée"
+msgstr "Transported quantity"
+
+msgid "quantité de mouvement :math:`\\rho u`"
+msgstr "momentum :math:`\\rho u`"
+
+msgid "énergie :math:`\\rho h`"
+msgstr "energy :math:`\\rho h`"
+
+msgid "Diffusivité"
+msgstr "Diffusivity"
+
+#, python-brace-format
+msgid ":math:`\\nu = \\dfrac{\\mu}{\\rho}`"
+msgstr ":math:`\\nu = \\dfrac{\\mu}{\\rho}`"
+
+#, python-brace-format
+msgid ":math:`a = \\dfrac{\\lambda_c}{\\rho C_p}`"
+msgstr ":math:`a = \\dfrac{\\lambda_c}{\\rho C_p}`"
+
+msgid "Nombre de Prandtl"
+msgstr "Prandtl number"
+
+msgid ""
+"Il quantifie la capacité d'un fluide à diffuser la quantité de mouvement par rapport à sa "
+"capacité à diffuser la chaleur :"
+msgstr "It compares the ability of a fluid to diffuse momentum with its ability to diffuse heat:"
+
+#, python-brace-format
+msgid "P_r = \\frac{\\nu}{a} = \\frac{\\mu C_p}{\\lambda_c}"
+msgstr "P_r = \\frac{\\nu}{a} = \\frac{\\mu C_p}{\\lambda_c}"
+
+#, python-brace-format
+msgid "Pour l'air, :math:`P_r = 0{,}725 \\simeq 1`."
+msgstr "For air, :math:`P_r = 0.725 \\simeq 1`."
+
+msgid "Couche limite thermique"
+msgstr "Thermal boundary layer"
+
+msgid ""
+"La couche limite thermique est la région proche de la paroi dans laquelle les effets d'inertie et"
+" de diffusion **thermique** sont du même ordre de grandeur. Le même raisonnement donne"
+msgstr ""
+"The thermal boundary layer is the region close to the wall in which inertia and **thermal** "
+"diffusion are of the same order of magnitude. The same reasoning gives"
+
+msgid ""
+"\\delta_T \\simeq \\frac{L}{\\sqrt{Pe_L}}, \\qquad\n"
+"Pe_L = \\frac{U_\\infty L}{a}\n"
+"\\qquad\\Rightarrow\\qquad\n"
+"\\frac{\\delta_T}{\\delta} \\simeq \\frac{1}{\\sqrt{P_r}}"
+msgstr ""
+"\\delta_T \\simeq \\frac{L}{\\sqrt{Pe_L}}, \\qquad\n"
+"Pe_L = \\frac{U_\\infty L}{a}\n"
+"\\qquad\\Rightarrow\\qquad\n"
+"\\frac{\\delta_T}{\\delta} \\simeq \\frac{1}{\\sqrt{P_r}}"
+
+msgid ""
+"où :math:`Pe_L` est le nombre de Péclet. Pour l'air, les deux couches limites ont donc des "
+"hauteurs voisines."
+msgstr ""
+"where :math:`Pe_L` is the Péclet number. For air, the two boundary layers therefore have similar "
+"thicknesses."
+

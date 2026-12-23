@@ -29,7 +29,14 @@ extensions = [
 templates_path = ['_templates']
 exclude_patterns = []
 
-language = 'en'
+# Two sites are built from the same pages: this one, and the English one with
+# `sphinx-build -D language=en docs/source <output>/en`. The courses are written
+# in French and the other pages in English; see docs/update_translations.py.
+language = 'fr'
+locale_dirs = ['../locales']
+gettext_compact = False
+gettext_location = False
+gettext_uuid = False
 
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
@@ -44,6 +51,7 @@ html_theme_options = {
     "navbar_start": ["navbar-logo"],
     "navbar_center": ["navbar-nav"],
     "navbar_end": ["navbar-icon-links"],
+    "navbar_persistent": ["language-switch", "search-button"],
     "footer_start": ["copyright", "sphinx-version"],
     "show_prev_next": True,
     "logo": {

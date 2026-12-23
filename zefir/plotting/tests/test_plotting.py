@@ -1,7 +1,9 @@
 import matplotlib.pyplot as plt
 import pytest
 
-from zefir.plotting import Animation, canvas_cm, course_style, figure_cm, find_ffmpeg
+from zefir.plotting import (
+    Animation, canvas_cm, course_style, decimal, figure_cm, figure_language, find_ffmpeg, tr,
+)
 
 
 def test_course_style_is_temporary():
@@ -44,3 +46,10 @@ def test_animation_writes_video_and_final_image(tmp_path):
     assert (tmp_path / "test.mp4").stat().st_size > 0
     assert (tmp_path / "test.png").stat().st_size > 0
     plt.close(fig)
+
+
+def test_figure_language():
+    assert (tr("choc", "shock"), decimal("0.5")) == ("choc", "0,5")
+    with figure_language("en"):
+        assert (tr("choc", "shock"), decimal("0.5")) == ("shock", "0.5")
+    assert tr("choc", "shock") == "choc"

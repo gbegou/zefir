@@ -1,0 +1,88 @@
+msgid "Contents:"
+msgstr "Sommaire :"
+
+msgid "ZEFIR - Potential Flow Visualizer"
+msgstr "ZEFIR - Écoulements potentiels"
+
+msgid "**ZEFIR provides Engineering students with Fluid mechanics Instructional Resources and tools.**"
+msgstr ""
+"**ZEFIR fournit aux élèves ingénieurs des ressources et des outils pour la mécanique des "
+"fluides.**"
+
+msgid ""
+"Welcome to the ZEFIR project — a collection of educational materials, Python scripts, and "
+"practical tools designed to support learning and teaching in fluid mechanics and aerodynamics."
+msgstr ""
+"ZEFIR rassemble des supports de cours, des scripts Python et des outils pour apprendre et "
+"enseigner la mécanique des fluides et l'aérodynamique."
+
+msgid ""
+"Whether you are an engineering student exploring fundamental concepts or an instructor preparing "
+"classroom demonstrations, ZEFIR aims to offer accessible resources to deepen your understanding "
+"of fluid mechanics and aerodynamics."
+msgstr ""
+"Il s'adresse aux élèves ingénieurs qui découvrent les notions fondamentales comme aux enseignants"
+" qui préparent des démonstrations."
+
+msgid "ZEFIR — turning flow into insight."
+msgstr "Présentation"
+
+msgid "Key Features"
+msgstr "Fonctionnalités"
+
+msgid ""
+"**Interactive CLI**: Launch GUIs via ``python -m zefir <command>`` with dynamic subcommand "
+"discovery"
+msgstr "**Ligne de commande** : ouverture des fenêtres avec ``python -m zefir <command>``"
+
+msgid "**Interactive GUI**: PySide6-based interface for creating and visualizing potential flows"
+msgstr "**Fenêtre interactive** : création et visualisation d'écoulements potentiels, avec PySide6"
+
+msgid "**Elementary Flows**: Uniform flow, sources, sinks, doublets, vortices, and power law flows"
+msgstr ""
+"**Écoulements élémentaires** : écoulement uniforme, source, puits, doublet, tourbillon et loi de "
+"puissance"
+
+msgid ""
+"**Multiple Visualization Modes**: Streamlines, potential lines, velocity magnitude, and pressure "
+"coefficient"
+msgstr ""
+"**Modes d'affichage** : lignes de courant, équipotentielles, norme de la vitesse et coefficient "
+"de pression"
+
+msgid "**Integrated Logging**: Real-time log console with level filtering (DEBUG to CRITICAL)"
+msgstr "**Journal intégré** : messages en temps réel, filtrés par niveau (DEBUG à CRITICAL)"
+
+msgid "**Educational Focus**: Designed for engineering students and instructors"
+msgstr "**Usage pédagogique** : conçu pour les élèves ingénieurs et les enseignants"
+
+msgid "**Extensible Architecture**: Easy to add new flow types, GUIs, and visualization options"
+msgstr "**Architecture extensible** : ajout facile de nouveaux écoulements, fenêtres et affichages"
+
+msgid "Quick Start"
+msgstr "Démarrage rapide"
+
+msgid "**Method 1: Using the CLI (Recommended)**"
+msgstr "**Méthode 1 : en ligne de commande (recommandée)**"
+
+msgid "**Method 2: Direct Python Import**"
+msgstr "**Méthode 2 : depuis Python**"
+
+msgid "**Method 3: Programmatic GUI Creation**"
+msgstr "**Méthode 3 : création de la fenêtre dans un programme**"
+
+msgid "For more detailed information, see the sections below."
+msgstr "Les pages ci-dessous donnent plus de détails."
+
+msgid "Indices and tables"
+msgstr "Index et tables"
+
+msgid ":ref:`genindex`"
+msgstr ":ref:`genindex`"
+
+msgid ":ref:`modindex`"
+msgstr ":ref:`modindex`"
+
+msgid ":ref:`search`"
+msgstr ":ref:`search`"
+

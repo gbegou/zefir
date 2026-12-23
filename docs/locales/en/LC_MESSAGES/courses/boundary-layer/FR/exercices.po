@@ -1,0 +1,445 @@
+msgid "Exercices"
+msgstr "Exercises"
+
+msgid "Les énoncés viennent de partiels. Les corrigés sont repliés."
+msgstr "The problems come from mid-term exams. The solutions are folded."
+
+msgid "Veine de soufflerie (partiel 2023)"
+msgstr "Wind tunnel test section (2023 mid-term)"
+
+#, python-brace-format
+msgid ""
+"Un écoulement bidimensionnel, incompressible et turbulent se développe entre deux plaques de "
+"longueur :math:`L = 5` m, distantes de :math:`h_0 = 0{,}7` m à l'entrée. L'écoulement amont est "
+"uniforme (:math:`U_0`, :math:`\\rho`) et :math:`\\nu = 1{,}5\\,10^{-5}` m²/s. On donne"
+msgstr ""
+"A two-dimensional, incompressible and turbulent flow develops between two plates of length "
+":math:`L = 5` m, :math:`h_0 = 0.7` m apart at the inlet. The upstream flow is uniform "
+"(:math:`U_0`, :math:`\\rho`) and :math:`\\nu = 1.5 \\times 10^{-5}` m²/s. We give"
+
+msgid "\\delta_1(x) = 0{,}0475\\,\\frac{x}{Re_x^{1/5}}"
+msgstr "\\delta_1(x) = 0.0475\\,\\frac{x}{Re_x^{1/5}}"
+
+msgid "et on prend :math:`u_e = U_0` pour calculer :math:`\\delta_1`."
+msgstr "and take :math:`u_e = U_0` to compute :math:`\\delta_1`."
+
+#, python-brace-format
+msgid ""
+"Montrer par conservation du débit que :math:`u_e(x) = U_0\\,\\dfrac{h_0}{h(x) - 2\\delta_1(x)}`. "
+"On pourra exploiter la symétrie par rapport à l'axe."
+msgstr ""
+"Show by conservation of the flow rate that :math:`u_e(x) = U_0\\,\\dfrac{h_0}{h(x) - "
+"2\\delta_1(x)}`. The symmetry about the centreline can be used."
+
+msgid "Calculer :math:`u_e(L)` pour deux plaques parallèles et :math:`U_0 = 40` m/s. Commenter."
+msgstr "Compute :math:`u_e(L)` for two parallel plates and :math:`U_0 = 40` m/s. Comment."
+
+msgid ""
+"On incline les deux plaques pour assurer :math:`u_e(L) = U_0`. Calculer l'angle :math:`\\alpha` "
+"de chaque plaque, en supposant que les relations de plaque plane restent valides."
+msgstr ""
+"Both plates are tilted to ensure :math:`u_e(L) = U_0`. Compute the angle :math:`\\alpha` of each "
+"plate, assuming that the flat plate relations remain valid."
+
+msgid ""
+"Avec cette inclinaison, calculer :math:`u_e(L)` pour :math:`U_1 = 10` m/s et :math:`U_2 = 60` "
+"m/s. Commenter."
+msgstr "With this tilt, compute :math:`u_e(L)` for :math:`U_1 = 10` m/s and :math:`U_2 = 60` m/s. Comment."
+
+msgid "Corrigé"
+msgstr "Solution"
+
+msgid "Sur une demi-hauteur, le déficit de débit de la couche limite est :math:`\\rho u_e\\delta_1` :"
+msgstr "Over half the height, the flow rate deficit of the boundary layer is :math:`\\rho u_e\\delta_1`:"
+
+#, python-brace-format
+msgid "U_0\\frac{h_0}{2} = u_e(x)\\left( \\frac{h(x)}{2} - \\delta_1(x) \\right)"
+msgstr "U_0\\frac{h_0}{2} = u_e(x)\\left( \\frac{h(x)}{2} - \\delta_1(x) \\right)"
+
+#, python-brace-format
+msgid ""
+":math:`Re_L = 1{,}33\\,10^7`, :math:`\\delta_1(L) = 8{,}9` mm et :math:`u_e(L) = 41{,}0` m/s. La "
+"section effective diminue, l'écoulement accélère (+2,6 %) et la pression baisse."
+msgstr ""
+":math:`Re_L = 1.33 \\times 10^7`, :math:`\\delta_1(L) = 8.9` mm and :math:`u_e(L) = 41.0` m/s. "
+"The effective section decreases, the flow accelerates (+2.6%) and the pressure drops."
+
+#, python-brace-format
+msgid ""
+"Il faut :math:`h(L) = h_0 + 2\\delta_1(L)`, or :math:`h(L) = h_0 + 2L\\tan\\alpha`, donc "
+":math:`\\tan\\alpha = \\delta_1(L)/L` et :math:`\\alpha \\simeq 0{,}10°`."
+msgstr ""
+"We need :math:`h(L) = h_0 + 2\\delta_1(L)`, and :math:`h(L) = h_0 + 2L\\tan\\alpha`, hence "
+":math:`\\tan\\alpha = \\delta_1(L)/L` and :math:`\\alpha \\simeq 0.10°`."
+
+#, python-brace-format
+msgid ""
+"Avec :math:`h(L) = 0{,}718` m : pour :math:`U_1`, :math:`\\delta_1(L) = 11{,}8` mm et "
+":math:`u_e(L) = 10{,}08` m/s (+0,8 %) ; pour :math:`U_2`, :math:`\\delta_1(L) = 8{,}2` mm et "
+":math:`u_e(L) = 59{,}9` m/s (−0,2 %). L'angle n'est exact que pour une vitesse, mais "
+":math:`\\delta_1 \\propto U_0^{-1/5}` varie peu."
+msgstr ""
+"With :math:`h(L) = 0.718` m: for :math:`U_1`, :math:`\\delta_1(L) = 11.8` mm and :math:`u_e(L) = "
+"10.08` m/s (+0.8%); for :math:`U_2`, :math:`\\delta_1(L) = 8.2` mm and :math:`u_e(L) = 59.9` m/s "
+"(−0.2%). The angle is exact for one velocity only, but :math:`\\delta_1 \\propto U_0^{-1/5}` "
+"varies little."
+
+msgid "Effet de sol d'une voiture de F1 (partiel 2024-2025)"
+msgstr "Ground effect of a Formula 1 car (2024-2025 mid-term)"
+
+#, python-brace-format
+msgid ""
+"Le fond plat d'une voiture est assimilé à une plaque de longueur :math:`L = 3{,}5` m et de "
+"largeur :math:`l_s`, à une hauteur :math:`h_g = 25` mm de la route. La voiture roule à :math:`u_0"
+" = 370` km/h. En vitesse relative, la route est assimilée à une ligne de glissement. L'écoulement"
+" est turbulent, avec :math:`\\delta_1 = 0{,}0475\\,x/Re_x^{1/5}` et :math:`\\nu = "
+"1{,}5\\,10^{-5}` m²/s."
+msgstr ""
+"The flat floor of a car is treated as a plate of length :math:`L = 3.5` m and width :math:`l_s`, "
+"at a height :math:`h_g = 25` mm above the road. The car drives at :math:`u_0 = 370` km/h. In "
+"relative velocity, the road is treated as a slip line. The flow is turbulent, with "
+":math:`\\delta_1 = 0.0475\\,x/Re_x^{1/5}` and :math:`\\nu = 1.5 \\times 10^{-5}` m²/s."
+
+#, python-brace-format
+msgid "Montrer que :math:`u_e(x) = u_0\\,\\dfrac{h_g}{h_g - \\delta_1(x)}`."
+msgstr "Show that :math:`u_e(x) = u_0\\,\\dfrac{h_g}{h_g - \\delta_1(x)}`."
+
+msgid "Donner l'expression de :math:`P(x)`."
+msgstr "Give the expression of :math:`P(x)`."
+
+msgid ""
+"La pression sur l'autre face de la plaque est :math:`P_0`. Donner l'expression de la résultante "
+":math:`F_p` des efforts de pression. Dans quel sens s'applique-t-elle ?"
+msgstr ""
+"The pressure on the other face of the plate is :math:`P_0`. Give the expression of the resultant "
+":math:`F_p` of the pressure forces. In which direction does it act?"
+
+msgid ""
+"On remplace :math:`P(x)` par :math:`P_m = \\dfrac{P_0 + P(L)}{2}`. En déduire :math:`C_L = "
+"\\dfrac{F_p}{\\frac{1}{2}\\rho u_0^2 S}`."
+msgstr ""
+":math:`P(x)` is replaced by :math:`P_m = \\dfrac{P_0 + P(L)}{2}`. Deduce :math:`C_L = "
+"\\dfrac{F_p}{\\frac{1}{2}\\rho u_0^2 S}`."
+
+msgid "Seule la plaque porte une couche limite : :math:`u_0 h_g = u_e(x)\\,(h_g - \\delta_1(x))`."
+msgstr "Only the plate carries a boundary layer: :math:`u_0 h_g = u_e(x)\\,(h_g - \\delta_1(x))`."
+
+msgid ""
+"On applique Bernoulli hors de la couche limite, puis :math:`\\partial P/\\partial y = 0` dans la "
+"couche limite :"
+msgstr ""
+"Bernoulli's equation applies outside the boundary layer, then :math:`\\partial P/\\partial y = 0`"
+" inside it:"
+
+#, python-brace-format
+msgid ""
+"P(x) = P_0 + \\frac{1}{2}\\rho u_0^2\n"
+"  \\left[ 1 - \\left( \\frac{h_g}{h_g - \\delta_1(x)} \\right)^2 \\right]"
+msgstr ""
+"P(x) = P_0 + \\frac{1}{2}\\rho u_0^2\n"
+"  \\left[ 1 - \\left( \\frac{h_g}{h_g - \\delta_1(x)} \\right)^2 \\right]"
+
+msgid ""
+":math:`F_p = l_s\\displaystyle\\int_0^L (P_0 - P(x))\\,dx`. Comme :math:`P(x) < P_0`, l'effort "
+"est dirigé vers le sol (déportance)."
+msgstr ""
+":math:`F_p = l_s\\displaystyle\\int_0^L (P_0 - P(x))\\,dx`. Since :math:`P(x) < P_0`, the force "
+"is directed towards the ground (downforce)."
+
+msgid ""
+"C_L = \\frac{P_0 - P_m}{\\frac{1}{2}\\rho u_0^2}\n"
+"  = \\frac{1}{2}\\left[ \\left( \\frac{h_g}{h_g - \\delta_1(L)} \\right)^2\n"
+"    - 1 \\right]"
+msgstr ""
+"C_L = \\frac{P_0 - P_m}{\\frac{1}{2}\\rho u_0^2}\n"
+"  = \\frac{1}{2}\\left[ \\left( \\frac{h_g}{h_g - \\delta_1(L)} \\right)^2\n"
+"    - 1 \\right]"
+
+#, python-brace-format
+msgid ""
+"Avec :math:`Re_L = 2{,}4\\,10^7`, :math:`\\delta_1(L) = 5{,}6` mm et :math:`u_e(L) = 132` m/s, "
+":math:`C_L \\simeq 0{,}33`."
+msgstr ""
+"With :math:`Re_L = 2.4 \\times 10^7`, :math:`\\delta_1(L) = 5.6` mm and :math:`u_e(L) = 132` m/s,"
+" :math:`C_L \\simeq 0.33`."
+
+msgid "Spoiler de dragster (partiel 2021-2022)"
+msgstr "Dragster spoiler (2021-2022 mid-term)"
+
+#, python-brace-format
+msgid ""
+"Un spoiler est assimilé à une plaque plane turbulente de longueur :math:`L = 80` cm. La vitesse "
+"est :math:`u_e = 500` km/h, la paroi est à la température ambiante :math:`T_p = T_e = 300` K et "
+"la pression est :math:`P = 10^5` Pa. On donne :math:`r_g = 287{,}05` J/K/kg, :math:`\\gamma = "
+"1{,}4`, :math:`C_p = 1004{,}6` J/K/kg et :math:`\\nu = 1{,}5\\,10^{-5}` m²/s."
+msgstr ""
+"A spoiler is treated as a turbulent flat plate of length :math:`L = 80` cm. The velocity is "
+":math:`u_e = 500` km/h, the wall is at the ambient temperature :math:`T_p = T_e = 300` K and the "
+"pressure is :math:`P = 10^5` Pa. We give :math:`r_g = 287.05` J/K/kg, :math:`\\gamma = 1.4`, "
+":math:`C_p = 1004.6` J/K/kg and :math:`\\nu = 1.5 \\times 10^{-5}` m²/s."
+
+msgid "Calculer :math:`M_e` et :math:`\\rho_e`."
+msgstr "Compute :math:`M_e` and :math:`\\rho_e`."
+
+#, python-brace-format
+msgid "Calculer :math:`T_f` (:math:`r = 0{,}9`)."
+msgstr "Compute :math:`T_f` (:math:`r = 0.9`)."
+
+#, python-brace-format
+msgid "Calculer :math:`C_f(L)` (:math:`f_c = 0{,}998`)."
+msgstr "Compute :math:`C_f(L)` (:math:`f_c = 0.998`)."
+
+#, python-brace-format
+msgid "En déduire :math:`\\Phi_p(L)` (:math:`s = 1{,}24`)."
+msgstr "Deduce :math:`\\Phi_p(L)` (:math:`s = 1.24`)."
+
+msgid "Calculer la traînée d'une face par unité d'envergure."
+msgstr "Compute the drag of one face per unit span."
+
+#, python-brace-format
+msgid ":math:`M_e = 0{,}4` et :math:`\\rho_e = P/(r_g T_e) = 1{,}16` kg/m³."
+msgstr ":math:`M_e = 0.4` and :math:`\\rho_e = P/(r_g T_e) = 1.16` kg/m³."
+
+#, python-brace-format
+msgid ":math:`T_f = 308{,}6` K."
+msgstr ":math:`T_f = 308.6` K."
+
+#, python-brace-format
+msgid ":math:`Re_L = 7{,}41\\,10^6` et :math:`C_f = 2{,}50\\,10^{-3}`."
+msgstr ":math:`Re_L = 7.41 \\times 10^6` and :math:`C_f = 2.50 \\times 10^{-3}`."
+
+#, python-brace-format
+msgid ""
+":math:`\\Phi_p = s\\dfrac{C_f}{2}\\rho_e u_e C_p (T_p - T_f) = -2{,}16` kW/m² : le fluide chauffe"
+" la paroi, alors que :math:`T_p = T_e`."
+msgstr ""
+":math:`\\Phi_p = s\\dfrac{C_f}{2}\\rho_e u_e C_p (T_p - T_f) = -2.16` kW/m²: the fluid heats the "
+"wall, although :math:`T_p = T_e`."
+
+msgid ""
+"Avec :math:`C_f/2 = f_c\\,d\\theta_i/dx`, la traînée vaut :math:`f_c\\rho_e u_e^2\\theta_i(L) = "
+"28` N/m."
+msgstr ""
+"With :math:`C_f/2 = f_c\\,d\\theta_i/dx`, the drag is :math:`f_c\\rho_e u_e^2\\theta_i(L) = 28` "
+"N/m."
+
+msgid "Plaque refroidie en soufflerie hypersonique (partiel 2023-2024)"
+msgstr "Cooled plate in a hypersonic wind tunnel (2023-2024 mid-term)"
+
+#, python-brace-format
+msgid ""
+"Une soufflerie fonctionne à :math:`M_e = 6`, :math:`T_i = 700` K et :math:`P_i = 20` bar. Une "
+"plaque plane laminaire est refroidie à l'azote, avec :math:`\\Phi_p = -10` kW/m² en :math:`x = "
+"0{,}1` m. On donne :math:`\\nu = 1{,}13\\,10^{-4}` m²/s, :math:`r = 0{,}85`, :math:`f_c = "
+"0{,}975`, :math:`s = 1{,}24` et les mêmes propriétés de l'air que dans l'exercice précédent."
+msgstr ""
+"A wind tunnel runs at :math:`M_e = 6`, :math:`T_i = 700` K and :math:`P_i = 20` bar. A laminar "
+"flat plate is cooled with nitrogen, with :math:`\\Phi_p = -10` kW/m² at :math:`x = 0.1` m. We "
+"give :math:`\\nu = 1.13 \\times 10^{-4}` m²/s, :math:`r = 0.85`, :math:`f_c = 0.975`, :math:`s = "
+"1.24` and the same air properties as in the previous exercise."
+
+msgid "Déterminer la température statique, la pression statique et la masse volumique."
+msgstr "Determine the static temperature, the static pressure and the density."
+
+#, python-brace-format
+msgid "Calculer :math:`u_e` et :math:`Re_x` en :math:`x = 0{,}1` m."
+msgstr "Compute :math:`u_e` and :math:`Re_x` at :math:`x = 0.1` m."
+
+msgid "Calculer :math:`T_f`, puis :math:`C_h`."
+msgstr "Compute :math:`T_f`, then :math:`C_h`."
+
+msgid "En déduire :math:`T_p` et :math:`T_p/T_f`."
+msgstr "Deduce :math:`T_p` and :math:`T_p/T_f`."
+
+#, python-brace-format
+msgid ""
+":math:`T_e = T_i\\left(1 + \\frac{\\gamma-1}{2}M_e^2\\right)^{-1} = 85{,}4` K, :math:`P = 1267` "
+"Pa et :math:`\\rho_e = 0{,}052` kg/m³."
+msgstr ""
+":math:`T_e = T_i\\left(1 + \\frac{\\gamma-1}{2}M_e^2\\right)^{-1} = 85.4` K, :math:`P = 1267` Pa "
+"and :math:`\\rho_e = 0.052` kg/m³."
+
+#, python-brace-format
+msgid ":math:`u_e = 1111` m/s et :math:`Re_x = 9{,}83\\,10^5`."
+msgstr ":math:`u_e = 1111` m/s and :math:`Re_x = 9.83 \\times 10^5`."
+
+#, python-brace-format
+msgid ":math:`T_f = 608` K, :math:`C_f = 6{,}53\\,10^{-4}` et :math:`C_h = 4{,}05\\,10^{-4}`."
+msgstr ":math:`T_f = 608` K, :math:`C_f = 6.53 \\times 10^{-4}` and :math:`C_h = 4.05 \\times 10^{-4}`."
+
+#, python-brace-format
+msgid ""
+":math:`T_p - T_f = \\dfrac{\\Phi_p}{\\rho_e u_e C_p C_h} = -428` K, donc :math:`T_p = 180` K et "
+":math:`T_p/T_f = 0{,}3`."
+msgstr ""
+":math:`T_p - T_f = \\dfrac{\\Phi_p}{\\rho_e u_e C_p C_h} = -428` K, hence :math:`T_p = 180` K and"
+" :math:`T_p/T_f = 0.3`."
+
+msgid "Missile hypersonique : préparation d'un calcul CFD (partiel 2024-2025)"
+msgstr "Hypersonic missile: preparing a CFD computation (2024-2025 mid-term)"
+
+msgid "Missile de longueur 4 m à Mach 4"
+msgstr "Missile of length 4 m at Mach 4"
+
+#, python-brace-format
+msgid ""
+"Le missile est assimilé à une plaque plane turbulente de longueur :math:`L = 4` m, avec :math:`M "
+"= 4`, :math:`T_e = 200` K, :math:`\\rho = 0{,}41` kg/m³ et :math:`\\nu = 3{,}4\\,10^{-5}` m²/s."
+msgstr ""
+"The missile is treated as a turbulent flat plate of length :math:`L = 4` m, with :math:`M = 4`, "
+":math:`T_e = 200` K, :math:`\\rho = 0.41` kg/m³ and :math:`\\nu = 3.4 \\times 10^{-5}` m²/s."
+
+msgid ""
+"Calculer la température de la paroi sans système de régulation. Conclure sur le besoin de "
+"refroidir ou de chauffer, et proposer une solution."
+msgstr ""
+"Compute the wall temperature without a regulation system. Conclude on the need for cooling or "
+"heating, and suggest a solution."
+
+#, python-brace-format
+msgid "Calculer :math:`C_f(L)` avec :math:`f_c = 0{,}64` (paroi à 400 K)."
+msgstr "Compute :math:`C_f(L)` with :math:`f_c = 0.64` (wall at 400 K)."
+
+msgid "On impose :math:`T_p = 400` K. Calculer :math:`C_h` puis :math:`\\Phi_p(L)`."
+msgstr "We impose :math:`T_p = 400` K. Compute :math:`C_h`, then :math:`\\Phi_p(L)`."
+
+#, python-brace-format
+msgid "Déterminer la hauteur :math:`y_1` de première maille pour :math:`y^+ = 0{,}2`."
+msgstr "Determine the height :math:`y_1` of the first cell for :math:`y^+ = 0.2`."
+
+#, python-brace-format
+msgid ""
+"Sans flux, la paroi est à :math:`T_f = 776` K (:math:`r = 0{,}9`). Il faut la refroidir, par "
+"exemple en faisant circuler le carburant derrière la paroi."
+msgstr ""
+"Without heat flux, the wall is at :math:`T_f = 776` K (:math:`r = 0.9`). It must be cooled, for "
+"example by circulating the fuel behind the wall."
+
+#, python-brace-format
+msgid ":math:`u_e = 1134` m/s, :math:`Re_L = 1{,}33\\,10^8` et :math:`C_f(L) = 0{,}90\\,10^{-3}`."
+msgstr ""
+":math:`u_e = 1134` m/s, :math:`Re_L = 1.33 \\times 10^8` and :math:`C_f(L) = 0.90 \\times "
+"10^{-3}`."
+
+#, python-brace-format
+msgid ""
+"Avec :math:`s = 1{,}24`, :math:`C_h = 5{,}6\\,10^{-4}` et :math:`\\Phi_p = -98` kW/m². La paroi "
+"reçoit de la chaleur du fluide, il faut l'évacuer."
+msgstr ""
+"With :math:`s = 1.24`, :math:`C_h = 5.6 \\times 10^{-4}` and :math:`\\Phi_p = -98` kW/m². The "
+"wall receives heat from the fluid, which must be removed."
+
+#, python-brace-format
+msgid ":math:`u_\\tau = u_e\\sqrt{C_f/2} = 24{,}0` m/s et :math:`y_1 = y^+\\nu/u_\\tau = 0{,}28` µm."
+msgstr ":math:`u_\\tau = u_e\\sqrt{C_f/2} = 24.0` m/s and :math:`y_1 = y^+\\nu/u_\\tau = 0.28` µm."
+
+msgid "Traînée d'un hydrofoil (partiel 2024-2025)"
+msgstr "Drag of a hydrofoil (2024-2025 mid-term)"
+
+#, python-brace-format
+msgid ""
+"Une plaque de longueur :math:`L = 20` cm et de largeur :math:`H = 6` m se déplace dans l'eau à "
+":math:`u_e = 30` nœuds (1 nœud = 1,85 km/h), avec :math:`\\rho = 1030` kg/m³ et :math:`\\nu = "
+"1{,}3\\,10^{-6}` m²/s. La couche limite est laminaire jusqu'à :math:`x_{tr}`, puis turbulente. La"
+" partie turbulente est décrite par une couche limite qui commencerait en un point fictif ; on "
+"note :math:`\\overline{x}` la distance à ce point, et"
+msgstr ""
+"A plate of length :math:`L = 20` cm and width :math:`H = 6` m moves in water at :math:`u_e = 30` "
+"knots (1 knot = 1.85 km/h), with :math:`\\rho = 1030` kg/m³ and :math:`\\nu = 1.3 \\times "
+"10^{-6}` m²/s. The boundary layer is laminar up to :math:`x_{tr}`, then turbulent. The turbulent "
+"part is described by a boundary layer that would start at a virtual origin; :math:`\\overline{x}`"
+" denotes the distance to this point, and"
+
+msgid ""
+"\\theta_{tur}(\\overline{x}) = k_{3}\\,\\frac{\\overline{x}}{Re_{\\overline{x}}^{s_0}}, \\qquad\n"
+"k_3 = 0{,}037, \\quad s_0 = 1/5"
+msgstr ""
+"\\theta_{tur}(\\overline{x}) = k_{3}\\,\\frac{\\overline{x}}{Re_{\\overline{x}}^{s_0}}, \\qquad\n"
+"k_3 = 0.037, \\quad s_0 = 1/5"
+
+msgid ""
+"Simplifier l'équation de von Kármán, puis justifier la continuité de :math:`\\theta` au point de "
+"transition."
+msgstr ""
+"Simplify the von Kármán equation, then justify the continuity of :math:`\\theta` at the "
+"transition point."
+
+msgid ""
+"La transition a lieu à :math:`Re_{x_{tr}} = 500\\,000`. En déduire :math:`x_{tr}` puis "
+":math:`\\theta_{tr}`."
+msgstr ""
+"Transition occurs at :math:`Re_{x_{tr}} = 500\\,000`. Deduce :math:`x_{tr}`, then "
+":math:`\\theta_{tr}`."
+
+msgid "Calculer la traînée :math:`T_1` de la partie laminaire."
+msgstr "Compute the drag :math:`T_1` of the laminar part."
+
+msgid ""
+"Montrer que :math:`\\overline{x}_{tr} = \\left( "
+"\\dfrac{\\theta_{tr}}{k_3}\\left(\\dfrac{u_e}{\\nu}\\right)^{s_0} \\right)^{\\frac{1}{1 - s_0}}`."
+msgstr ""
+"Show that :math:`\\overline{x}_{tr} = \\left( "
+"\\dfrac{\\theta_{tr}}{k_3}\\left(\\dfrac{u_e}{\\nu}\\right)^{s_0} \\right)^{\\frac{1}{1 - s_0}}`."
+
+#, python-brace-format
+msgid "Calculer :math:`\\overline{x}_{tr}` et la position :math:`\\overline{x}_L` de la fin de la plaque."
+msgstr ""
+"Compute :math:`\\overline{x}_{tr}` and the position :math:`\\overline{x}_L` of the end of the "
+"plate."
+
+#, python-brace-format
+msgid ""
+"Montrer que la traînée de la partie turbulente est :math:`T_2 = 2\\rho u_e^2 "
+"H\\,(\\theta(\\overline{x}_L) - \\theta_{tr})` et la calculer."
+msgstr ""
+"Show that the drag of the turbulent part is :math:`T_2 = 2\\rho u_e^2 "
+"H\\,(\\theta(\\overline{x}_L) - \\theta_{tr})` and compute it."
+
+msgid "Comparer la traînée totale au cas entièrement turbulent."
+msgstr "Compare the total drag with the fully turbulent case."
+
+#, python-brace-format
+msgid ""
+":math:`d\\theta/dx = C_f/2`. Un saut de :math:`\\theta` donnerait un frottement infini en "
+":math:`x_{tr}`."
+msgstr ""
+":math:`d\\theta/dx = C_f/2`. A jump in :math:`\\theta` would give an infinite friction at "
+":math:`x_{tr}`."
+
+msgid ""
+":math:`u_e = 15{,}4` m/s, :math:`x_{tr} = 4{,}2` cm et :math:`\\theta_{tr} = "
+"0{,}664\\,x_{tr}/\\sqrt{Re_{x_{tr}}} = 3{,}96\\,10^{-5}` m."
+msgstr ""
+":math:`u_e = 15.4` m/s, :math:`x_{tr} = 4.2` cm and :math:`\\theta_{tr} = "
+"0.664\\,x_{tr}/\\sqrt{Re_{x_{tr}}} = 3.96 \\times 10^{-5}` m."
+
+#, python-brace-format
+msgid "Sur deux faces, :math:`T_1 = 2\\rho u_e^2 H\\theta_{tr} = 116` N."
+msgstr "On both faces, :math:`T_1 = 2\\rho u_e^2 H\\theta_{tr} = 116` N."
+
+#, python-brace-format
+msgid "On inverse :math:`\\theta_{tr} = k_3\\,\\overline{x}_{tr}\\,(u_e\\overline{x}_{tr}/\\nu)^{-s_0}`."
+msgstr "We invert :math:`\\theta_{tr} = k_3\\,\\overline{x}_{tr}\\,(u_e\\overline{x}_{tr}/\\nu)^{-s_0}`."
+
+#, python-brace-format
+msgid ""
+":math:`\\overline{x}_{tr} = 1{,}14` cm et :math:`\\overline{x}_L = \\overline{x}_{tr} + L - "
+"x_{tr} = 16{,}9` cm."
+msgstr ""
+":math:`\\overline{x}_{tr} = 1.14` cm and :math:`\\overline{x}_L = \\overline{x}_{tr} + L - x_{tr}"
+" = 16.9` cm."
+
+#, python-brace-format
+msgid ""
+"On intègre :math:`\\tau_p = \\rho u_e^2\\,d\\theta/dx` entre :math:`\\overline{x}_{tr}` et "
+":math:`\\overline{x}_L`, sur deux faces. Avec :math:`\\theta(\\overline{x}_L) = 3{,}44\\,10^{-4}`"
+" m, :math:`T_2 = 893` N."
+msgstr ""
+"We integrate :math:`\\tau_p = \\rho u_e^2\\,d\\theta/dx` between :math:`\\overline{x}_{tr}` and "
+":math:`\\overline{x}_L`, on both faces. With :math:`\\theta(\\overline{x}_L) = 3.44 \\times "
+"10^{-4}` m, :math:`T_2 = 893` N."
+
+#, python-format
+msgid ":math:`T_1 + T_2 = 1009` N, contre 1154 N en entièrement turbulent, soit 14 % de plus."
+msgstr ":math:`T_1 + T_2 = 1009` N, against 1154 N when fully turbulent, which is 14% more."
+

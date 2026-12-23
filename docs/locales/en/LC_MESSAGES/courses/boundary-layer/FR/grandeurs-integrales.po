@@ -1,0 +1,337 @@
+msgid "Grandeurs et équations intégrales"
+msgstr "Integral quantities and equations"
+
+msgid "Épaisseur de déplacement"
+msgstr "Displacement thickness"
+
+msgid ""
+"Dans la couche limite, le débit massique est plus faible que celui d'un fluide parfait qui "
+"occuperait la même hauteur :math:`\\delta` à la vitesse :math:`u_e`. On exprime ce déficit par "
+"une hauteur :math:`\\delta_1` :"
+msgstr ""
+"In the boundary layer, the mass flow rate is lower than that of an ideal fluid filling the same "
+"thickness :math:`\\delta` at the velocity :math:`u_e`. This deficit is expressed as a height "
+":math:`\\delta_1`:"
+
+msgid "\\dot m = \\int_0^\\delta \\rho u\\,dy = \\rho_e u_e (\\delta - \\delta_1)"
+msgstr "\\dot m = \\int_0^\\delta \\rho u\\,dy = \\rho_e u_e (\\delta - \\delta_1)"
+
+#, python-brace-format
+msgid "\\delta_1 = \\int_0^\\delta \\left( 1 - \\frac{\\rho u}{\\rho_e u_e} \\right) dy"
+msgstr "\\delta_1 = \\int_0^\\delta \\left( 1 - \\frac{\\rho u}{\\rho_e u_e} \\right) dy"
+
+msgid ""
+"C'est la hauteur dont il faut déplacer la paroi, en fluide parfait, pour avoir le même débit "
+"massique que dans la couche limite."
+msgstr ""
+"This is the height by which the wall must be moved, for an ideal fluid, to obtain the same mass "
+"flow rate as in the boundary layer."
+
+msgid "Épaisseur de quantité de mouvement"
+msgstr "Momentum thickness"
+
+msgid ""
+"De la même façon, à débit massique égal, le débit de quantité de mouvement est plus faible que "
+"celui d'un fluide parfait :"
+msgstr ""
+"Likewise, for the same mass flow rate, the momentum flow rate is lower than that of an ideal "
+"fluid:"
+
+msgid ""
+"\\dot q = \\int_0^\\delta (\\rho u)\\,u\\,dy\n"
+"  = \\rho_e u_e^2 (\\delta - \\delta_1 - \\theta)"
+msgstr ""
+"\\dot q = \\int_0^\\delta (\\rho u)\\,u\\,dy\n"
+"  = \\rho_e u_e^2 (\\delta - \\delta_1 - \\theta)"
+
+#, python-brace-format
+msgid ""
+"\\theta = \\int_0^\\delta \\frac{\\rho u}{\\rho_e u_e}\n"
+"  \\left( 1 - \\frac{u}{u_e} \\right) dy"
+msgstr ""
+"\\theta = \\int_0^\\delta \\frac{\\rho u}{\\rho_e u_e}\n"
+"  \\left( 1 - \\frac{u}{u_e} \\right) dy"
+
+msgid ""
+":math:`\\delta_1 + \\theta` est la hauteur dont il faut déplacer la paroi, en fluide parfait, "
+"pour avoir le même débit de quantité de mouvement que dans la couche limite."
+msgstr ""
+":math:`\\delta_1 + \\theta` is the height by which the wall must be moved, for an ideal fluid, to"
+" obtain the same momentum flow rate as in the boundary layer."
+
+msgid "Démonstration"
+msgstr "Proof"
+
+#, python-brace-format
+msgid ""
+"\\theta = \\int_0^\\delta \\frac{\\rho u}{\\rho_e u_e}\\,dy\n"
+"       - \\int_0^\\delta \\frac{\\rho u^2}{\\rho_e u_e^2}\\,dy\n"
+"  = (\\delta - \\delta_1)\n"
+"    - \\frac{1}{\\rho_e u_e^2}\\int_0^\\delta \\rho u^2\\,dy"
+msgstr ""
+"\\theta = \\int_0^\\delta \\frac{\\rho u}{\\rho_e u_e}\\,dy\n"
+"       - \\int_0^\\delta \\frac{\\rho u^2}{\\rho_e u_e^2}\\,dy\n"
+"  = (\\delta - \\delta_1)\n"
+"    - \\frac{1}{\\rho_e u_e^2}\\int_0^\\delta \\rho u^2\\,dy"
+
+msgid "d'où :math:`\\int_0^\\delta \\rho u^2\\,dy = \\rho_e u_e^2(\\delta - \\delta_1 - \\theta)`."
+msgstr "hence :math:`\\int_0^\\delta \\rho u^2\\,dy = \\rho_e u_e^2(\\delta - \\delta_1 - \\theta)`."
+
+msgid "Autres épaisseurs et facteur de forme"
+msgstr "Other thicknesses and shape factor"
+
+msgid "Grandeur"
+msgstr "Quantity"
+
+msgid "Définition"
+msgstr "Definition"
+
+msgid "Signification"
+msgstr "Meaning"
+
+msgid "Facteur de forme"
+msgstr "Shape factor"
+
+#, python-brace-format
+msgid ":math:`H = \\dfrac{\\delta_1}{\\theta}`"
+msgstr ":math:`H = \\dfrac{\\delta_1}{\\theta}`"
+
+msgid "forme du profil de vitesse"
+msgstr "shape of the velocity profile"
+
+msgid "Épaisseur d'énergie cinétique"
+msgstr "Kinetic energy thickness"
+
+#, python-brace-format
+msgid ""
+":math:`\\delta_3 = \\displaystyle\\int_0^\\delta \\frac{\\rho u}{\\rho_e u_e}\\left(1 - "
+"\\frac{u^2}{u_e^2}\\right)dy`"
+msgstr ""
+":math:`\\delta_3 = \\displaystyle\\int_0^\\delta \\frac{\\rho u}{\\rho_e u_e}\\left(1 - "
+"\\frac{u^2}{u_e^2}\\right)dy`"
+
+msgid "perte d'énergie cinétique :math:`\\rho_e u_e^3\\delta_3` (utile pour les moteurs enterrés)"
+msgstr "loss of kinetic energy :math:`\\rho_e u_e^3\\delta_3` (useful for buried engines)"
+
+msgid "Épaisseur d'enthalpie totale"
+msgstr "Total enthalpy thickness"
+
+msgid ""
+":math:`\\Delta = \\displaystyle\\int_0^\\delta \\frac{\\rho u}{\\rho_e "
+"u_e}\\left(\\frac{h_i}{h_{ie}} - 1\\right)dy`"
+msgstr ""
+":math:`\\Delta = \\displaystyle\\int_0^\\delta \\frac{\\rho u}{\\rho_e "
+"u_e}\\left(\\frac{h_i}{h_{ie}} - 1\\right)dy`"
+
+#, python-brace-format
+msgid "excès d'enthalpie totale :math:`\\rho_e u_e h_{ie}\\Delta`"
+msgstr "excess of total enthalpy :math:`\\rho_e u_e h_{ie}\\Delta`"
+
+#, python-brace-format
+msgid ""
+"Les versions **incompressibles** :math:`\\delta_{1i}`, :math:`\\theta_i`, :math:`H_i`, "
+":math:`\\delta_{3i}` et :math:`\\Delta_i` s'obtiennent en remplaçant :math:`\\rho u/(\\rho_e "
+"u_e)` par :math:`u/u_e`."
+msgstr ""
+"The **incompressible** versions :math:`\\delta_{1i}`, :math:`\\theta_i`, :math:`H_i`, "
+":math:`\\delta_{3i}` and :math:`\\Delta_i` are obtained by replacing :math:`\\rho u/(\\rho_e "
+"u_e)` with :math:`u/u_e`."
+
+msgid "Équation de continuité intégrale"
+msgstr "Integral continuity equation"
+
+msgid ""
+"On intègre l'équation de continuité stationnaire entre 0 et :math:`\\delta(x)`, avec le théorème "
+"de Leibniz :"
+msgstr ""
+"The steady continuity equation is integrated between 0 and :math:`\\delta(x)`, using Leibniz's "
+"theorem:"
+
+#, python-brace-format
+msgid ""
+"\\int_0^{\\delta(x)} \\frac{\\partial f}{\\partial x}\\,dy\n"
+"  = \\frac{d}{dx}\\left( \\int_0^{\\delta(x)} f\\,dy \\right)\n"
+"    - \\frac{d\\delta}{dx}\\,f(x, y = \\delta(x))"
+msgstr ""
+"\\int_0^{\\delta(x)} \\frac{\\partial f}{\\partial x}\\,dy\n"
+"  = \\frac{d}{dx}\\left( \\int_0^{\\delta(x)} f\\,dy \\right)\n"
+"    - \\frac{d\\delta}{dx}\\,f(x, y = \\delta(x))"
+
+msgid "Il vient"
+msgstr "This gives"
+
+#, python-brace-format
+msgid ""
+"\\frac{d\\dot m}{dx} = \\frac{d}{dx}\\Big( \\rho_e u_e(\\delta - \\delta_1) \\Big)\n"
+"  = \\rho_e u_e \\left( \\frac{d\\delta}{dx} - \\frac{v_\\delta}{u_e} \\right)\n"
+"  = \\rho_e u_e\\,C_E"
+msgstr ""
+"\\frac{d\\dot m}{dx} = \\frac{d}{dx}\\Big( \\rho_e u_e(\\delta - \\delta_1) \\Big)\n"
+"  = \\rho_e u_e \\left( \\frac{d\\delta}{dx} - \\frac{v_\\delta}{u_e} \\right)\n"
+"  = \\rho_e u_e\\,C_E"
+
+msgid ""
+"où :math:`C_E` est le coefficient d'entraînement. La variation du débit dans la couche limite est"
+" la différence entre le débit qui entre parce que la frontière s'élève (:math:`\\rho_e "
+"u_e\\,d\\delta`) et celui qui sort par la vitesse verticale (:math:`\\rho_e v_\\delta\\,dx`)."
+msgstr ""
+"where :math:`C_E` is the entrainment coefficient. The variation of the flow rate in the boundary "
+"layer is the difference between the flow that enters because the edge rises (:math:`\\rho_e "
+"u_e\\,d\\delta`) and the flow that leaves with the vertical velocity (:math:`\\rho_e "
+"v_\\delta\\,dx`)."
+
+msgid "Équation de von Kármán"
+msgstr "Von Kármán equation"
+
+#, python-brace-format
+msgid ""
+"À la frontière de la couche limite, :math:`\\rho \\to \\rho_e` et :math:`\\frac{\\partial "
+"u}{\\partial y} \\to 0`, donc l'équation de quantité de mouvement devient"
+msgstr ""
+"At the edge of the boundary layer, :math:`\\rho \\to \\rho_e` and :math:`\\frac{\\partial "
+"u}{\\partial y} \\to 0`, so the momentum equation becomes"
+
+#, python-brace-format
+msgid "\\rho_e u_e \\frac{du_e}{dx} = -\\frac{dP}{dx}"
+msgstr "\\rho_e u_e \\frac{du_e}{dx} = -\\frac{dP}{dx}"
+
+msgid ""
+"En remplaçant :math:`dP/dx` et en intégrant l'équation de quantité de mouvement sur la hauteur de"
+" la couche limite, on obtient :"
+msgstr ""
+"Replacing :math:`dP/dx` and integrating the momentum equation over the thickness of the boundary "
+"layer gives:"
+
+#, python-brace-format
+msgid ""
+"\\frac{d\\theta}{dx} + \\theta\\left( \\frac{H + 2}{u_e}\\frac{du_e}{dx}\n"
+"  + \\frac{1}{\\rho_e}\\frac{d\\rho_e}{dx} \\right) = \\frac{C_f}{2}"
+msgstr ""
+"\\frac{d\\theta}{dx} + \\theta\\left( \\frac{H + 2}{u_e}\\frac{du_e}{dx}\n"
+"  + \\frac{1}{\\rho_e}\\frac{d\\rho_e}{dx} \\right) = \\frac{C_f}{2}"
+
+msgid "Couplage Euler et couche limite"
+msgstr "Coupling Euler and boundary layer"
+
+msgid ""
+"Si on connaît :math:`u_e(x)` et :math:`\\rho_e(x)` à la paroi par un calcul non visqueux, et "
+":math:`\\theta` et :math:`H` par des corrélations (Drela, 2014), on en déduit :math:`C_f`, donc "
+":math:`\\tau_p` puis l'effort visqueux."
+msgstr ""
+"If :math:`u_e(x)` and :math:`\\rho_e(x)` at the wall are known from an inviscid computation, and "
+":math:`\\theta` and :math:`H` from correlations (Drela, 2014), then :math:`C_f`, hence "
+":math:`\\tau_p` and the viscous force, can be deduced."
+
+msgid ""
+"L'écoulement non visqueux peut venir d'un calcul des équations d'Euler, d'une méthode de "
+"panneaux, de la méthode VLM (*Vortex Lattice Method*), de la ligne portante de Prandtl, de la "
+"théorie des profils minces, de la méthode des caractéristiques ou de la théorie choc-détente."
+msgstr ""
+"The inviscid flow can come from a computation of the Euler equations, a panel method, the VLM "
+"(*Vortex Lattice Method*), Prandtl's lifting line, thin airfoil theory, the method of "
+"characteristics or shock-expansion theory."
+
+msgid ""
+"Dans un **couplage fort**, on calcule :math:`\\delta_1 = H\\theta`, on l'ajoute aux parois et on "
+"recommence jusqu'à convergence. C'est le principe de Xfoil (M. Drela) : méthode des panneaux 2D "
+"et équation de von Kármán."
+msgstr ""
+"In a **strong coupling**, :math:`\\delta_1 = H\\theta` is computed, added to the walls, and the "
+"process is repeated until convergence. This is the principle of Xfoil (M. Drela): 2D panel method"
+" and von Kármán equation."
+
+msgid "Application à une plaque plane"
+msgstr "Application to a flat plate"
+
+msgid "Avec :math:`u_e` et :math:`\\rho_e` constantes, :eq:`cl-von-karman` se réduit à"
+msgstr "With constant :math:`u_e` and :math:`\\rho_e`, :eq:`cl-von-karman` reduces to"
+
+#, python-brace-format
+msgid "\\frac{d\\theta}{dx} = \\frac{C_f}{2}"
+msgstr "\\frac{d\\theta}{dx} = \\frac{C_f}{2}"
+
+msgid "La traînée visqueuse d'une face de longueur :math:`L` et de profondeur :math:`l` est donc"
+msgstr "The viscous drag of a face of length :math:`L` and depth :math:`l` is therefore"
+
+msgid ""
+"F_{x,v} = \\int_0^L \\rho_\\infty U_\\infty^2 \\frac{d\\theta}{dx}\\,l\\,dx\n"
+"  = \\rho_\\infty U_\\infty^2\\,\\theta(L)\\,l\n"
+"\\qquad\\Rightarrow\\qquad\n"
+"C_x = \\frac{F_{x,v}}{\\frac{1}{2}\\rho_\\infty U_\\infty^2\\,l L}\n"
+"  = \\frac{2\\,\\theta(L)}{L}"
+msgstr ""
+"F_{x,v} = \\int_0^L \\rho_\\infty U_\\infty^2 \\frac{d\\theta}{dx}\\,l\\,dx\n"
+"  = \\rho_\\infty U_\\infty^2\\,\\theta(L)\\,l\n"
+"\\qquad\\Rightarrow\\qquad\n"
+"C_x = \\frac{F_{x,v}}{\\frac{1}{2}\\rho_\\infty U_\\infty^2\\,l L}\n"
+"  = \\frac{2\\,\\theta(L)}{L}"
+
+msgid "Exemple : traînée d'un profil NACA 0012"
+msgstr "Example: drag of a NACA 0012 airfoil"
+
+#, python-brace-format
+msgid ""
+"On assimile un profil NACA 0012 de corde :math:`L = 1` m à une plaque plane, avec :math:`Re_L = "
+"0{,}7\\,10^6`. Le profil a **deux faces**, donc :math:`C_x = 4\\,\\theta(L)/L` :"
+msgstr ""
+"A NACA 0012 airfoil of chord :math:`L = 1` m is treated as a flat plate, with :math:`Re_L = 0.7 "
+"\\times 10^6`. The airfoil has **two faces**, hence :math:`C_x = 4\\,\\theta(L)/L`:"
+
+#, python-brace-format
+msgid "laminaire, :math:`\\theta = 0{,}664\\,x/\\sqrt{Re_x}` : :math:`C_x = 0{,}0032` ;"
+msgstr "laminar, :math:`\\theta = 0.664\\,x/\\sqrt{Re_x}`: :math:`C_x = 0.0032`;"
+
+#, python-brace-format
+msgid "turbulent, :math:`\\theta = 0{,}037\\,x/Re_x^{1/5}` : :math:`C_x = 0{,}0100`."
+msgstr "turbulent, :math:`\\theta = 0.037\\,x/Re_x^{1/5}`: :math:`C_x = 0.0100`."
+
+msgid "La valeur expérimentale, 0,009, est comprise entre les deux."
+msgstr "The experimental value, 0.009, lies between the two."
+
+msgid "Résumé des relations de plaque plane incompressible"
+msgstr "Summary of the incompressible flat plate relations"
+
+msgid "Laminaire (:doc:`plaque-plane`)"
+msgstr "Laminar (:doc:`plaque-plane`)"
+
+msgid "Turbulent (:doc:`turbulente`)"
+msgstr "Turbulent (:doc:`turbulente`)"
+
+msgid "Hauteur"
+msgstr "Thickness"
+
+#, python-brace-format
+msgid ":math:`\\delta = 5{,}2\\,x\\,Re_x^{-1/2}`"
+msgstr ":math:`\\delta = 5.2\\,x\\,Re_x^{-1/2}`"
+
+#, python-brace-format
+msgid ":math:`\\delta = 0{,}38\\,x\\,Re_x^{-1/5}`"
+msgstr ":math:`\\delta = 0.38\\,x\\,Re_x^{-1/5}`"
+
+#, python-brace-format
+msgid ":math:`\\delta_1 = 1{,}72\\,x\\,Re_x^{-1/2}`"
+msgstr ":math:`\\delta_1 = 1.72\\,x\\,Re_x^{-1/2}`"
+
+#, python-brace-format
+msgid ":math:`\\delta_1 = 0{,}0475\\,x\\,Re_x^{-1/5}`"
+msgstr ":math:`\\delta_1 = 0.0475\\,x\\,Re_x^{-1/5}`"
+
+#, python-brace-format
+msgid ":math:`\\theta = 0{,}664\\,x\\,Re_x^{-1/2}`"
+msgstr ":math:`\\theta = 0.664\\,x\\,Re_x^{-1/2}`"
+
+#, python-brace-format
+msgid ":math:`\\theta = 0{,}037\\,x\\,Re_x^{-1/5}`"
+msgstr ":math:`\\theta = 0.037\\,x\\,Re_x^{-1/5}`"
+
+msgid "Coefficient de frottement"
+msgstr "Friction coefficient"
+
+#, python-brace-format
+msgid ":math:`C_f = 0{,}664\\,Re_x^{-1/2}`"
+msgstr ":math:`C_f = 0.664\\,Re_x^{-1/2}`"
+
+#, python-brace-format
+msgid ":math:`C_f = 0{,}0592\\,Re_x^{-1/5}`"
+msgstr ":math:`C_f = 0.0592\\,Re_x^{-1/5}`"
+

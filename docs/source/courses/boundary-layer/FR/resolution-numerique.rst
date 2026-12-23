@@ -90,12 +90,12 @@ Les profils du cours se recalculent avec ``zefir.boundary_layer`` :
 
    from zefir.boundary_layer import falkner_skan, flat_plate, turbulent_profile
 
-   plaque = flat_plate()
-   plaque.wall_shear          # f''(0) = 0,4696
-   plaque.velocity([1, 2, 3]) # u/u_e pour trois valeurs de eta
+   plate = flat_plate()
+   plate.wall_shear          # f''(0) = 0.4696
+   plate.velocity([1, 2, 3]) # u/u_e for three values of eta
 
-   profils = falkner_skan(attached=[0.5, 0, -0.16], reversed_flow=[-0.16])
-   profils["attached", -0.16].velocity(2.0)
+   profiles = falkner_skan(attached=[0.5, 0, -0.16], reversed_flow=[-0.16])
+   profiles["attached", -0.16].velocity(2.0)
 
    turbulent = turbulent_profile(re_theta=1e4)
-   turbulent.y, turbulent.u   # y+ et u+
+   turbulent.y, turbulent.u   # y+ and u+

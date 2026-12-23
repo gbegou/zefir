@@ -3,8 +3,9 @@ Style of the course figures: colours, fonts, sizes in centimetres, videos.
 """
 
 import shutil
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Callable, ContextManager, Dict, NamedTuple, Tuple, Union
+from typing import Any, Callable, ContextManager, Dict, Iterator, NamedTuple, Tuple, Union
 
 import matplotlib
 import matplotlib.pyplot as plt
@@ -42,6 +43,30 @@ def course_style(**overrides: Any) -> ContextManager:
         for name, value in overrides.items()
     }
     return plt.rc_context({**COURSE_STYLE, **settings})
+
+
+_language = "fr"
+
+
+@contextmanager
+def figure_language(language: str) -> Iterator[None]:
+    """Language of the figures drawn in the ``with`` block: ``fr`` or ``en``."""
+    global _language
+    previous, _language = _language, language
+    try:
+        yield
+    finally:
+        _language = previous
+
+
+def tr(french: str, english: str) -> str:
+    """Text of a figure, in the current language."""
+    return french if _language == "fr" else english
+
+
+def decimal(text: str) -> str:
+    """Number written with a point, with the decimal sign of the language."""
+    return text.replace(".", ",") if _language == "fr" else text
 
 
 def figure_cm(width: float, height: float, **kwargs: Any) -> Figure:
@@ -125,5 +150,6 @@ def find_ffmpeg() -> str:
 
 __all__ = [
     "Animation", "BLUE", "CM", "COURSE_STYLE", "GREEN", "GREY", "RED",
-    "canvas_cm", "course_style", "draw_mesh", "figure_cm", "find_ffmpeg",
+    "canvas_cm", "course_style", "decimal", "draw_mesh", "figure_cm", "figure_language",
+    "find_ffmpeg", "tr",
 ]
