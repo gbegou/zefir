@@ -52,9 +52,11 @@ draws what is missing.
 - `zefir/mesh`: structured, unstructured and Cartesian meshes, skewness
 - `zefir/numerics`: 1D advection, time schemes, steady residual
 - `zefir/boundary_layer`: Falkner-Skan, Levy-Lees, turbulent profile, compressibility
+- `zefir/viscous`: first Stokes problem, annular Poiseuille flow and its limits
 - `zefir/plotting`: style of the course figures, videos
 - `zefir/gui`: interactive windows
 - `docs/figures`, `docs/animations`: scripts of the course figures and videos
+- `docs/source/_static/interactive`: interactive pages (JavaScript), readable without Internet
 - `docs/source`: documentation and courses
 
 ---

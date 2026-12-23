@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Premier problème de Stokes</title>
+<style>
+:root{--k1:light-dark(#c0267a,#f06aa8);--k2:light-dark(#d06a0a,#ffa04d);--k3:light-dark(#2f8a3b,#6fd17b);--k4:light-dark(#6b3fb5,#b08cff);--k5:light-dark(#0f8086,#4fd1d3)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1520);--ink:light-dark(#0f1e2a,#e4edf3);--mute:light-dark(#526474,#93a7b6);--line:light-dark(#d6e0e7,#233647);--panel:light-dark(#f2f6f9,#101e2b);--fluid:light-dark(#e8f2fb,#0f2335);--water:light-dark(#0a5bd8,#5ea6ff);--hot:light-dark(#dc3f14,#ff6c40);--plate:light-dark(#22313d,#a9bccb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+h1,h2,h3{font-family:Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+.fig{position:relative;min-height:300px}.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--water);outline-offset:2px}
+.note{font-size:13px;color:var(--mute);margin:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<span id="probe" hidden></span>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;padding-bottom:6px}
+.top h1{font-size:clamp(32px,4vw,46px)}
+.top p{margin:8px 0 0;color:var(--mute);max-width:62ch}
+</style>
+<header class="band top">
+  <div>
+    <h1>Premier problème de Stokes</h1>
+    <p>À t = 0, une plaque plane sous un fluide au repos est mise en mouvement dans son plan, à la vitesse constante U<sub>p</sub>. La quantité de mouvement diffuse dans le fluide selon ∂v<sub>x</sub>/∂t = ν ∂²v<sub>x</sub>/∂y².</p>
+  </div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-top:10px}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.stage{display:flex;flex-direction:column;gap:12px}
+#fmain{height:clamp(400px,64vh,660px);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--water);border-color:var(--water);color:#fff;min-width:96px}
+input[type=range]{width:100%;height:28px;accent-color:var(--water);cursor:pointer}
+#scrub{flex:1 1 160px;width:auto}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px 16px;margin:0}
+.read div{border-top:1px solid var(--line);padding-top:6px}
+.read dt{font-size:13px;color:var(--mute)}
+.read dd{margin:0;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-size:15px;cursor:pointer}
+.chip input{width:18px;height:18px;accent-color:var(--water);margin:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:18px;align-self:start}
+.panel h2{font-size:22px;margin-bottom:10px}
+.eq{display:grid;gap:9px}
+.eqr{display:grid;grid-template-columns:5.8em minmax(0,1fr);gap:8px;align-items:center}
+.eqr span{font-size:13px;color:var(--mute)}
+.eqr div{overflow-x:auto;font-size:17px}
+.ctl{display:grid;gap:12px}
+.rg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center}
+.rg>input[type=range]{grid-column:1/-1}
+.rg output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+select,input[type=number]{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 8px;font-size:16px}
+input[type=number]{width:7em}
+.ck{display:flex;gap:10px;align-items:center;font-size:15px;cursor:pointer}
+.ck input{width:18px;height:18px;accent-color:var(--water);margin:0}
+.stage:fullscreen{background:var(--bg);padding:20px;overflow:auto}
+.stage:fullscreen #fmain{flex:1 1 auto;height:auto;min-height:60vh}
+@media(max-width:820px){.side{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){#fmain{height:760px}}
+.pts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;font-size:15px;font-variant-numeric:tabular-nums}
+.pts li{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.pts i{width:12px;height:12px;border-radius:50%;flex:none}
+@media(max-width:600px){.eqr{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+<main class="band main">
+  <section class="stage" aria-label="Animation de l’écoulement">
+    <div class="fig" id="fmain"><canvas id="cv" aria-label="Profil de vitesse au-dessus de la plaque, reporté sur la courbe F de eta"></canvas></div>
+    <div class="bar">
+      <button class="btn pri" id="play" aria-pressed="false">Lecture</button>
+      <button class="btn" id="reset">Recommencer</button>
+      <button class="btn" id="step">Pas à pas</button>
+      <input type="range" id="scrub" min="0" max="1000" step="1" value="0" aria-label="Temps">
+      <button class="btn" id="fs">Plein écran</button>
+    </div>
+    <dl class="read" id="read"></dl>
+    <p class="note" id="mapnote" hidden>Les points colorés sont à des hauteurs y fixes. Quand la couche s’épaissit, η = y/2√(νt) diminue : chaque point descend le long de la courbe unique F = erfc η et sa vitesse augmente.</p>
+    <ul class="pts" id="pts" hidden></ul>
+    <div class="chips">
+      <label class="chip"><input type="checkbox" id="o_map">Lien avec F(η)</label>
+      <label class="chip"><input type="checkbox" id="o_arrows">Vecteurs vitesse</label>
+      <label class="chip"><input type="checkbox" id="o_delta">Épaisseur δ₉₉</label>
+      <label class="chip"><input type="checkbox" id="o_tracers" checked>Traceurs</label>
+      <label class="chip"><input type="checkbox" id="o_trail">Profils précédents</label>
+      <label class="chip"><input type="checkbox" id="o_fd">Comparaison aux différences finies</label>
+    </div>
+    <p class="note" id="fdn"></p>
+  </section>
+
+  <div class="side">
+    <section class="panel"><h2>Modèle</h2><div class="eq" id="eq"></div></section>
+    <section class="panel ctl">
+      <h2>Paramètres</h2>
+      <div class="rg"><label for="fluid">Fluide</label>
+        <select id="fluid">
+          <option value="water">Eau</option><option value="air">Air</option><option value="olive">Huile d’olive</option><option value="glycerol">Glycérol</option><option value="custom">Autre</option>
+        </select></div>
+      <div class="rg"><label for="nu">Viscosité cinématique ν</label><output id="onu"></output><input type="range" id="nu" min="-1" max="3.5" step="0.01"></div>
+      <div class="rg"><label for="rho">Masse volumique ρ, kg/m³</label><input type="number" id="rho" min="0.01" step="any"></div>
+      <div class="rg"><label for="U">Vitesse de la plaque U<sub>p</sub></label><output id="oU"></output><input type="range" id="U" min="0.01" max="2" step="0.01"></div>
+      <div class="rg"><label for="V">Hauteur affichée</label><output id="oV"></output><input type="range" id="V" min="-1" max="3" step="0.01"></div>
+      <div class="rg"><label for="speed">Lecture, 1 s à l’écran =</label><output id="ospeed"></output><input type="range" id="speed" min="-4" max="4" step="0.01"></div>
+      <label class="ck"><input type="checkbox" id="auto" checked>Adapter la vitesse de lecture à ν et à la hauteur</label>
+      <p class="note">Valeurs approchées pour les fluides, à 20 °C. Changer un paramètre physique relance l’écoulement à t = 0.</p>
+    </section>
+  </div>
+</main>
+
+<style>
+.cv h2,.drag h2{font-size:clamp(28px,3vw,36px)}
+.lead{margin:10px 0 20px;max-width:72ch}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.qc{display:flex;flex-direction:column;gap:6px}
+.qc h3{font-size:19px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qc h3 i{width:12px;height:12px;border-radius:50%;flex:none}
+.qc .fig{height:clamp(240px,30vh,300px);min-height:240px}
+.qc.sup .fig{background:var(--panel);border-radius:10px}
+.qc output{font-size:15px;font-variant-numeric:tabular-nums;color:var(--mute);min-height:1.5em}
+.qc output b{color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:30px 0 0;padding:0;list-style:none}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.steps h4{margin:0 0 4px;font-size:17px;font-family:Georgia,serif}
+.steps p{margin:0 0 6px;font-size:15px;color:var(--mute)}
+.steps .m{overflow-x:auto;font-size:17px;margin:8px 0 0}
+.drag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px;align-items:center;padding-top:8px}
+.drag .fig{height:clamp(260px,32vh,340px)}
+.drag p{max-width:52ch}
+@media(max-width:1100px){.quad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.quad{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.drag{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cv">
+  <h2>Le changement de variables</h2>
+  <p class="lead">Deux changements de variables transforment l’équation aux dérivées partielles en équation différentielle ordinaire. F = v<sub>x</sub>/U<sub>p</sub> élimine la vitesse de la plaque. η = y/2√(νt) rapporte la distance à la plaque à la longueur de diffusion ℓ = 2√(νt), ce qui élimine le temps. Chaque graphe ci-dessous montre un instant, tracé en fonction de y/ℓ. Régler ℓ jusqu’à superposer les trois profils dans le quatrième graphe.</p>
+  <div class="cbar">
+    <button class="btn pri" id="snapAll">Prendre ℓ = 2√(νt) partout</button>
+    <button class="btn" id="physAll">Revenir à un ℓ commun</button>
+    <button class="btn" id="animAll">Animer</button>
+    <label class="chip"><input type="checkbox" id="o_ref">Afficher erfc η et la valeur visée de ℓ</label>
+  </div>
+  <div class="quad" id="quad"></div>
+  <ol class="steps" id="steps"></ol>
+</section>
+
+<section class="band drag">
+  <div><h2>Traînée de la plaque</h2>
+    <p>Le frottement pariétal vient de la pente de F en η = 0 : τ<sub>w</sub> = μU<sub>p</sub>F′(0)/2√(νt) = −μU<sub>p</sub>/√(πνt). La traînée par unité de surface D = −τ<sub>w</sub> est infinie à l’instant initial, puis décroît en t<sup>−1/2</sup> quand la couche s’épaissit.</p></div>
+  <div class="fig"><canvas id="cvB" aria-label="Traînée de la plaque en fonction du temps"></canvas></div>
+</section>
+<footer class="band foot">
+  <p class="note">Clavier : Espace pour lecture ou pause, R pour recommencer, flèche droite pour avancer d’un pas, M pour animer la superposition, F pour le plein écran. La vitesse des traceurs est proportionnelle à v<sub>x</sub> ; leur échelle horizontale n’est pas celle de y.</p>
+</footer>
+
+<script src="katex.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const PI=Math.PI;
+const erfc=x=>{if(x<0)return 2-erfc(-x);const t=1/(1+0.3275911*x);return t*(0.254829592+t*(-0.284496736+t*(1.421413741+t*(-1.453152027+t*1.061405429))))*Math.exp(-x*x);};
+const FLUIDS={water:[1.0,998],air:[15.1,1.2],olive:[89,910],glycerol:[1120,1260]};
+const S={nu:1,rho:998,U:0.1,H:20,speed:1,t:0,playing:false,auto:true,o:{map:false,ref:false,arrows:false,delta:false,tracers:true,trail:false,fd:false}};
+let dirty=true,limited=false;
+
+/* physics: y in mm, t in s, nu in mm^2/s, velocities as v_x/U */
+const tEnd=()=>(S.H/3.64)**2/S.nu; /* time at which delta_99 reaches the top of the view */
+const uA=(y,t)=>t<=0?(y<=0?1:0):erfc(y/(2*Math.sqrt(S.nu*t)));
+const gA=t=>t>0?-1/Math.sqrt(PI*S.nu*t):-Infinity; /* d(v_x/U)/dy at the wall, 1/mm */
+const mu=()=>S.rho*S.nu*1e-6;
+const drag=t=>-mu()*S.U*gA(t)*1e3; /* Pa */
+
+/* explicit finite differences on the same PDE, far boundary at 3H */
+const FD={N:240,u:null,w:null,t:0,L:1,dy:1,ok:true};
+function fdReset(){FD.L=3*S.H;FD.dy=FD.L/FD.N;FD.u=new Float64Array(FD.N+1);FD.w=new Float64Array(FD.N+1);FD.t=0;FD.u[0]=1;FD.w[0]=1;FD.ok=true;}
+function fdAdvance(T,maxSteps){
+  if(T<=FD.t)return FD.t;
+  const dtS=0.45*FD.dy*FD.dy/S.nu;let n=Math.ceil((T-FD.t)/dtS);
+  if(n>maxSteps){n=maxSteps;T=FD.t+n*dtS;}
+  const dt=(T-FD.t)/n,r=S.nu*dt/(FD.dy*FD.dy),N=FD.N;let u=FD.u,w=FD.w;
+  for(let s=0;s<n;s++){for(let i=1;i<N;i++)w[i]=u[i]+r*(u[i+1]-2*u[i]+u[i-1]);w[0]=1;w[N]=0;const tmp=u;u=w;w=tmp;}
+  FD.u=u;FD.w=w;FD.t=T;return T;
+}
+function syncFD(){if(!S.o.fd)return;if(!FD.u||FD.t>S.t)fdReset();const T=fdAdvance(S.t,300000);FD.ok=T>=S.t*(1-1e-9);}
+const fdShown=()=>S.o.fd&&FD.ok&&FD.u&&Math.abs(FD.t-S.t)<=1e-6*Math.max(1e-9,S.t);
+
+/* tracers */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const P_=[];let plateOff=0;
+function seedTracers(){P_.length=0;seed=7;for(let i=0;i<460;i++)P_.push([rnd(),0.004+0.996*rnd()]);}
+function moveTracers(dt){for(const p of P_){p[0]+=uA(p[1]*S.H,S.t)*0.2*dt;p[0]-=Math.floor(p[0]);}plateOff+=0.2*dt;}
+
+/* formatting */
+const SUP={'-':'⁻','+':'','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const fmt=v=>{if(!isFinite(v))return'∞';const a=Math.abs(v);if(a===0)return'0';if(a>=1e4||a<1e-3){const[m,e]=v.toExponential(2).split('e');return m.replace('-','−').replace('.',',')+'×10'+[...e].map(c=>SUP[c]).join('');}return String(+v.toPrecision(3)).replace('-','−').replace('.',',');};
+const tk=v=>{const a=Math.abs(v);if(a!==0&&(a>=1e5||a<1e-3))return fmt(v);return String(+v.toPrecision(4)).replace('-','−').replace('.',',');};
+function ticks(a,b,n){const sp=b-a;if(!(sp>0))return[a];const raw=sp/n,p=10**Math.floor(Math.log10(raw)),f=raw/p,st=(f<1.5?1:f<3?2:f<7?5:10)*p,r=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+st*1e-9;v+=st)r.push(Math.abs(v)<st*1e-9?0:v);return r;}
+
+/* colours resolved from CSS */
+const C={};
+function readColors(){const p=$('probe');for(const k of['bg','ink','mute','line','fluid','water','hot','plate','k1','k2','k3','k4','k5']){p.style.color=`var(--${k})`;C[k]=getComputedStyle(p).color;}dirty=true;}
+
+/* drawing helpers */
+function fit(c){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1,W=Math.max(1,Math.round(r.width)),H=Math.max(1,Math.round(r.height));if(c.width!==W*d||c.height!==H*d){c.width=W*d;c.height=H*d;}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);return{g,W,H};}
+function path(g,f,a,b,n=200){g.beginPath();for(let i=0;i<=n;i++){const[x,y]=f(a+(b-a)*i/n);i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}
+function dots(g,pts){g.lineWidth=1.5;g.strokeStyle=C.ink;g.fillStyle=C.bg;for(const[x,y]of pts){g.beginPath();g.arc(x,y,3.5,0,2*PI);g.fill();g.stroke();}}
+function fdPts(map,yMax){const pts=[];if(!fdShown())return pts;const iMax=Math.min(FD.N,Math.floor(yMax/FD.dy+1e-9)),st=Math.max(1,Math.ceil(iMax/24));for(let i=0;i<=iMax;i+=st)pts.push(map(FD.u[i],i*FD.dy));return pts;}
+function arrow(g,x0,y,x1,col,w){const d=x1-x0;g.strokeStyle=col;g.fillStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke();if(Math.abs(d)>6){const s=Math.sign(d),hl=Math.min(10,Math.abs(d)*.5);g.beginPath();g.moveTo(x1+s,y);g.lineTo(x1-s*hl,y-hl*.55);g.lineTo(x1-s*hl,y+hl*.55);g.closePath();g.fill();}}
+function label(g,txt,x,y,al,col){g.textAlign=al;g.lineJoin='round';g.lineWidth=4;g.strokeStyle=C.bg;g.strokeText(txt,x,y);g.fillStyle=col;g.fillText(txt,x,y);}
+function dash(g,on){g.setLineDash(on?[6,5]:[]);}
+function plate(g,x,y,w,h,off){g.fillStyle=C.plate;g.fillRect(x,y,w,h);g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.strokeStyle=C.bg;g.globalAlpha=.4;g.lineWidth=2;const sp=14,o=((off%sp)+sp)%sp;for(let s=x-h-sp+o;s<x+w+sp;s+=sp){g.beginPath();g.moveTo(s,y+h);g.lineTo(s+h,y);g.stroke();}g.restore();}
+function trailTimes(){const r=[],d=tEnd()/5;for(let k=1;k*d<S.t;k++)r.push(k*d);return r;}
+const F13='13px system-ui,sans-serif',F14='14px system-ui,sans-serif';
+
+const EM=2.5;
+const MK=()=>[0,1,2,3,4,5].map(j=>S.H*j/6);
+function layout(W,H){
+  if(W>=640){const L=58,R=16,T=34,B=46,G=70,pwL=(W-L-R-G)*0.56;return{P:{xa:L,xb:L+pwL,yt:T,yw:H-B},Q:{xa:L+pwL+G,xb:W-R,yt:T,yw:H-B},wide:true};}
+  const mid=Math.round(H*0.54);return{P:{xa:58,xb:W-16,yt:30,yw:mid-44},Q:{xa:58,xb:W-16,yt:mid+34,yw:H-46},wide:false};
+}
+function drawMain(){
+  const{g,W,H}=fit($('cv'));const Hv=S.H,t=S.t,lay=layout(W,H),P=lay.P,Q=lay.Q;
+  const xa=P.xa,xb=P.xb,yt=P.yt,yw=P.yw,pw=xb-xa;
+  const Y=y=>yw-(y/Hv)*(yw-yt);
+  const xo=xa+.07*pw,sc=.74*pw,X=u=>xo+u*sc;
+  /* physical plane */
+  g.fillStyle=C.fluid;g.fillRect(xa,yt,pw,yw-yt);
+  g.font=F13;g.textBaseline='middle';
+  for(const v of ticks(0,Hv,Math.max(3,Math.floor((yw-yt)/70)))){const y=Y(v);g.strokeStyle=C.line;g.lineWidth=1;g.beginPath();g.moveTo(xa,y);g.lineTo(xb,y);g.stroke();g.fillStyle=C.mute;g.textAlign='right';g.fillText(tk(v),xa-8,y);}
+  g.save();g.translate(14,(yt+yw)/2);g.rotate(-PI/2);g.textAlign='center';g.fillStyle=C.mute;g.font=F14;g.fillText('y (mm)',0,0);g.restore();
+  g.save();g.beginPath();g.rect(xa,yt,pw,yw-yt);g.clip();
+  if(S.o.tracers){g.fillStyle=C.water;g.globalAlpha=.4;for(const p of P_){g.beginPath();g.arc(xa+p[0]*pw,Y(p[1]*Hv),2.1,0,2*PI);g.fill();}g.globalAlpha=1;}
+  g.strokeStyle=C.mute;g.lineWidth=1;dash(g,1);g.beginPath();g.moveTo(xo,yt);g.lineTo(xo,yw);g.stroke();dash(g,0);
+  const d99=3.64*Math.sqrt(S.nu*t);
+  if(S.o.delta&&t>0&&d99<Hv){const y=Y(d99);g.strokeStyle=C.ink;g.globalAlpha=.6;g.lineWidth=1;dash(g,1);g.beginPath();g.moveTo(xa,y);g.lineTo(xb,y);g.stroke();dash(g,0);g.globalAlpha=1;g.font=F14;g.textBaseline='bottom';label(g,'δ₉₉ = 3,64√(νt)',xb-8,y-4,'right',C.ink);}
+  if(S.o.trail){g.strokeStyle=C.water;g.lineWidth=1.5;g.globalAlpha=.25;for(const tt of trailTimes())path(g,y=>[X(uA(y,tt)),Y(y)],0,Hv);g.globalAlpha=1;}
+  if(S.o.arrows){for(let j=1;j<=12;j++){const y=j*Hv/12;arrow(g,xo,Y(y),X(uA(y,t)),C.water,1.6);}g.strokeStyle=C.water;g.lineWidth=3;path(g,y=>[X(uA(y,t)),Y(y)],0,Hv,240);}
+  dots(g,fdPts((u,y)=>[X(u),Y(y)],Hv));
+  g.restore();
+  plate(g,xa,yw,pw,16,plateOff*pw);
+  arrow(g,xo,yw+8,X(1),C.hot,3);
+  g.font=F13;g.textBaseline='top';g.fillStyle=C.mute;
+  for(const v of[0,.5,1]){g.textAlign='center';g.fillText(tk(v),X(v),yw+22);}
+  g.textAlign='right';g.fillText('vₓ/Uₚ',xa-8,yw+22);
+  /* similarity plane */
+  const qw=Q.xb-Q.xa,XR=F=>Q.xa+.04*qw+F*.9*qw,YR=e=>Q.yw-(e/EM)*(Q.yw-Q.yt);
+  g.fillStyle=C.bg;g.fillRect(Q.xa,Q.yt,qw,Q.yw-Q.yt);
+  g.font=F13;g.lineWidth=1;g.textBaseline='middle';
+  for(const v of ticks(0,EM,5)){const y=YR(v);g.strokeStyle=C.line;g.beginPath();g.moveTo(Q.xa,y);g.lineTo(Q.xb,y);g.stroke();g.fillStyle=C.mute;g.textAlign='right';g.fillText(tk(v),Q.xa-8,y);}
+  g.textBaseline='top';
+  for(const v of[0,.5,1]){const x=XR(v);g.strokeStyle=C.line;g.beginPath();g.moveTo(x,Q.yt);g.lineTo(x,Q.yw);g.stroke();g.fillStyle=C.mute;g.textAlign='center';g.fillText(tk(v),x,Q.yw+8);}
+  g.strokeStyle=C.line;g.strokeRect(Q.xa+.5,Q.yt+.5,qw-1,Q.yw-Q.yt-1);
+  g.font=F14;g.fillStyle=C.mute;g.textAlign='center';g.fillText('F = vₓ / Uₚ',Q.xa+qw/2,Q.yw+24);
+  g.save();g.translate(Q.xa-(lay.wide?50:46),(Q.yt+Q.yw)/2);g.rotate(-PI/2);g.textBaseline='middle';g.fillText('η = y / 2√(νt)',0,0);g.restore();
+  g.save();g.beginPath();g.rect(Q.xa,Q.yt,qw,Q.yw-Q.yt);g.clip();
+  if(!S.o.map){g.font=F14;g.fillStyle=C.mute;g.textAlign='center';g.textBaseline='middle';g.fillText('Cocher « Lien avec F(η) » pour reporter le profil ici',Q.xa+qw/2,(Q.yt+Q.yw)/2);}
+  else{if(S.o.delta){const y=YR(1.821);g.strokeStyle=C.ink;g.globalAlpha=.6;g.lineWidth=1;dash(g,1);g.beginPath();g.moveTo(Q.xa,y);g.lineTo(Q.xb,y);g.stroke();dash(g,0);g.globalAlpha=1;g.font=F14;g.textBaseline='bottom';label(g,'δ₉₉ à η = 1,82',Q.xb-8,y-4,'right',C.ink);}
+  g.strokeStyle=C.water;g.lineWidth=3;path(g,e=>[XR(erfc(e)),YR(e)],0,EM);
+  if(t>0){const s=2*Math.sqrt(S.nu*t);dots(g,fdPts((u,y)=>[XR(u),YR(y/s)],EM*s));}
+  g.font='600 15px system-ui,sans-serif';g.textBaseline='bottom';label(g,'F = erfc η',XR(0.42),YR(1.45),'left',C.ink);}
+  g.restore();
+  /* panel titles */
+  g.font='600 15px system-ui,sans-serif';g.textAlign='left';g.textBaseline='bottom';g.fillStyle=C.ink;
+  g.fillText('Plan physique : vₓ(y, t)',xa,yt-10);g.fillText('Plan de similitude : F(η)',Q.xa,Q.yt-10);
+  /* mapping arrows */
+  if(!S.o.map)return;
+  const s2=2*Math.sqrt(S.nu*t),pts=MK().map((y,j)=>{const u=uA(y,t),e=y===0?0:(t>0?y/s2:Infinity);return{col:j?C['k'+j]:C.hot,p0:[X(u),Y(y)],p1:[XR(u),YR(Math.min(e,EM))],pin:e>EM};});
+  for(const m of pts){
+    const[x0,y0]=m.p0,[x1,y1]=m.p1,dx=x1-x0,dy=y1-y0;
+    const c1=lay.wide?[x0+.45*dx,y0]:[x0,y0+.45*dy],c2=lay.wide?[x1-.45*dx,y1]:[x1,y1-.45*dy];
+    g.lineCap='round';
+    g.strokeStyle=C.bg;g.lineWidth=5;g.globalAlpha=.8;g.beginPath();g.moveTo(x0,y0);g.bezierCurveTo(c1[0],c1[1],c2[0],c2[1],x1,y1);g.stroke();
+    g.strokeStyle=m.col;g.lineWidth=2;g.globalAlpha=.9;g.beginPath();g.moveTo(x0,y0);g.bezierCurveTo(c1[0],c1[1],c2[0],c2[1],x1,y1);g.stroke();g.globalAlpha=1;
+    let ux=x1-c2[0],uy=y1-c2[1],n=Math.hypot(ux,uy)||1;ux/=n;uy/=n;const tx=x1-ux*8,ty=y1-uy*8;
+    g.fillStyle=m.col;g.beginPath();g.moveTo(tx,ty);g.lineTo(tx-ux*11-uy*5.5,ty-uy*11+ux*5.5);g.lineTo(tx-ux*11+uy*5.5,ty-uy*11-ux*5.5);g.closePath();g.fill();
+  }
+  for(const m of pts)for(const[k,p]of[[0,m.p0],[1,m.p1]]){g.beginPath();g.arc(p[0],p[1],6,0,2*PI);const hollow=k===1&&m.pin;g.fillStyle=hollow?C.bg:m.col;g.fill();g.lineWidth=hollow?2.5:2;g.strokeStyle=hollow?m.col:C.bg;g.stroke();}
+}
+
+function plot(id,xr,yr,xl,yl){
+  const{g,W,H}=fit($(id));const L=64,R=14,T=10,B=44,pw=W-L-R,ph=H-T-B;
+  const X=x=>L+(x-xr[0])/(xr[1]-xr[0])*pw,Y=y=>T+ph-(y-yr[0])/(yr[1]-yr[0])*ph;
+  g.font=F13;g.lineWidth=1;
+  g.textAlign='center';g.textBaseline='top';for(const v of ticks(xr[0],xr[1],Math.max(2,Math.floor(pw/(W<520?110:85))))){const x=X(v);g.strokeStyle=C.line;g.beginPath();g.moveTo(x,T);g.lineTo(x,T+ph);g.stroke();g.fillStyle=C.mute;g.fillText(tk(v),x,T+ph+6);}
+  g.textAlign='right';g.textBaseline='middle';for(const v of ticks(yr[0],yr[1],Math.max(2,Math.floor(ph/55)))){const y=Y(v);g.strokeStyle=C.line;g.beginPath();g.moveTo(L,y);g.lineTo(L+pw,y);g.stroke();g.fillStyle=C.mute;g.fillText(tk(v),L-6,y);}
+  g.font=F14;g.fillStyle=C.mute;g.textAlign='center';g.textBaseline='bottom';g.fillText(xl,L+pw/2,H-2);
+  g.save();g.translate(12,T+ph/2);g.rotate(-PI/2);g.textBaseline='middle';g.fillText(yl,0,0);g.restore();
+  g.save();g.beginPath();g.rect(L,T,pw,ph);g.clip();
+  return{g,X,Y,L,T,pw,ph,done:()=>g.restore()};
+}
+
+const QF=[0.1,0.4,1],QC=['k4','k2','k5'],Q_=QF.map(()=>({r:0}));
+const qRT=f=>Math.log10(1.374*Math.sqrt(f)); /* target log10(l/l0), l0 = H/2.5 */
+let qAnim=null;
+function buildQuad(){
+  $('quad').innerHTML=QF.map((f,k)=>`<div class="qc"><h3><i style="background:var(--${QC[k]})"></i><span id="qt${k}"></span></h3><div class="fig"><canvas id="cq${k}" aria-label="Profil à un instant, en fonction de y sur l"></canvas></div><input type="range" id="ql${k}" min="-0.8" max="0.6" step="0.002" value="0" aria-label="Longueur l pour l’instant ${k+1}"><output id="qo${k}"></output></div>`).join('')+'<div class="qc sup"><h3>Superposition</h3><div class="fig"><canvas id="cq3" aria-label="Les trois profils superposés"></canvas></div><output id="qo3"></output></div>';
+  QF.forEach((f,k)=>$('ql'+k).addEventListener('input',e=>{Q_[k].r=+e.target.value;qAnim=null;dirty=true;}));
+}
+const qOn=k=>Math.abs(Q_[k].r-qRT(QF[k]))<0.004;
+function drawA(){
+  const te=tEnd(),l0=S.H/2.5,lab='y / ℓ';
+  const curve=(g,X,Y,k)=>{const lk=2*Math.sqrt(S.nu*QF[k]*te),l=l0*10**Q_[k].r;path(g,z=>[X(erfc(z*l/lk)),Y(z)],0,2.5);};
+  const ref=(g,X,Y)=>{g.strokeStyle=C.ink;g.lineWidth=1.5;g.globalAlpha=.6;dash(g,1);path(g,e=>[X(erfc(e)),Y(e)],0,2.5);dash(g,0);g.globalAlpha=1;};
+  QF.forEach((f,k)=>{
+    const{g,X,Y,done}=plot('cq'+k,[0,1.05],[0,2.5],'F = vₓ / Uₚ',lab);
+    if(S.o.ref)ref(g,X,Y);
+    g.strokeStyle=C[QC[k]];g.lineWidth=3;curve(g,X,Y,k);
+    if(qOn(k)){g.font='600 14px system-ui,sans-serif';g.textBaseline='top';label(g,'y/ℓ = η',X(1.0),Y(2.4),'right',C.ink);}
+    done();
+    const tk_=f*te,lt=2*Math.sqrt(S.nu*tk_),l=l0*10**Q_[k].r;
+    $('qt'+k).textContent='t = '+fmt(tk_)+' s';
+    if(document.activeElement!==$('ql'+k))$('ql'+k).value=Q_[k].r;
+    $('qo'+k).innerHTML=`ℓ = <b>${fmt(l)} mm</b>`+(S.o.ref||qOn(k)?`, visé : 2√(νt) = ${fmt(lt)} mm`:'')+(qOn(k)?' ✓':'');
+  });
+  const{g,X,Y,done}=plot('cq3',[0,1.05],[0,2.5],'F = vₓ / Uₚ',lab);
+  if(S.o.ref)ref(g,X,Y);
+  QF.forEach((f,k)=>{g.strokeStyle=C[QC[k]];g.lineWidth=2.5;curve(g,X,Y,k);});
+  const all=QF.every((f,k)=>qOn(k));
+  if(all){g.font='600 14px system-ui,sans-serif';g.textBaseline='top';label(g,'F = erfc η',X(1.0),Y(2.4),'right',C.ink);}
+  done();
+  $('qo3').textContent=all?'Les trois instants donnent une seule courbe : F(η) = erfc η.':'Les courbes diffèrent tant que y n’est pas divisé par le 2√(νt) de chaque instant.';
+}
+function qGo(target){qAnim={from:Q_.map(q=>q.r),to:target,p:0};}
+const qTargets=()=>QF.map(qRT);
+function qToggle(){qGo(QF.every((f,k)=>qOn(k))?QF.map(()=>0):qTargets());}
+function drawB(){
+  const t=S.t,te=tEnd(),ymax=drag(0.04*te);
+  const{g,X,Y,done}=plot('cvB',[0,te],[0,ymax],'t (s)','traînée (Pa)');
+  const a=te*0.002;g.strokeStyle=C.hot;g.lineWidth=1.5;g.globalAlpha=.25;path(g,s=>[X(s),Y(drag(s))],a,te,300);g.globalAlpha=1;
+  if(t>a){g.lineWidth=3;path(g,s=>[X(s),Y(drag(s))],a,t,300);g.fillStyle=C.hot;g.beginPath();g.arc(X(t),Y(Math.min(drag(t),ymax)),5,0,2*PI);g.fill();}
+  done();
+}
+
+function readouts(){
+  const t=S.t,r=[['Temps t',fmt(t)+' s'],['δ₉₉',fmt(3.64*Math.sqrt(S.nu*t))+' mm'],['√(νt)',fmt(Math.sqrt(S.nu*t))+' mm'],['Traînée',fmt(drag(t))+' Pa']];
+  $('pts').hidden=$('mapnote').hidden=!S.o.map;
+  const s2=2*Math.sqrt(S.nu*t);
+  MK().forEach((y,j)=>{if(!j)return;const e=t>0?y/s2:Infinity;$('pt'+j).textContent=`y = ${fmt(y)} mm → η = ${e>1e3?'∞':fmt(e)}, F = ${uA(y,t).toFixed(3).replace('.',',')}`;});
+  $('read').innerHTML=r.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('fdn').textContent=!S.o.fd?'':!FD.ok?'Différences finies interrompues après un grand saut en temps : appuyer sur Recommencer pour les rétablir.':limited?'Lecture ralentie pour laisser le schéma explicite suivre (stabilité : νΔt/Δy² ≤ 1/2).':`Cercles : différences finies explicites, ${FD.N} mailles sur ${fmt(FD.L)} mm, vₓ = 0 en haut, νΔt/Δy² = 0,45.`;
+  if(document.activeElement!==$('scrub'))$('scrub').value=Math.round(1000*Math.min(1,t/tEnd()));
+}
+function draw(){drawMain();drawA();drawB();readouts();}
+
+const EQ=[
+['Équation','\\dfrac{\\partial v_x}{\\partial t}=\\nu\\,\\dfrac{\\partial^2 v_x}{\\partial y^2}','∂vₓ/∂t = ν ∂²vₓ/∂y²'],
+['État initial','v_x(y,0)=0','vₓ(y,0) = 0'],
+['Parois','v_x(0,t)=U_p,\\quad v_x(\\infty,t)=0','vₓ(0,t) = Uₚ,  vₓ(∞,t) = 0'],
+['Variables','F=\\dfrac{v_x}{U_p},\\quad \\eta=\\dfrac{y}{2\\sqrt{\\nu t}}','F = vₓ/Uₚ,  η = y/2√(νt)'],
+['EDO',"F''+2\\eta F'=0,\\quad F(0)=1,\\ F(\\infty)=0",'F″ + 2ηF′ = 0,  F(0) = 1, F(∞) = 0'],
+['Solution','F=\\operatorname{erfc}\\eta','F = erfc η'],
+['Épaisseur','\\delta_{99}\\approx 3{,}64\\sqrt{\\nu t}','δ₉₉ ≈ 3,64√(νt)'],
+['Frottement','\\tau_w=-\\dfrac{\\mu U_p}{\\sqrt{\\pi\\nu t}}','τw = −μUₚ/√(πνt)']];
+const STEPS=[
+['1. Changement de variables','Une vitesse sans dimension et une seule variable qui combine y et t.',[['F(\\eta)=\\dfrac{v_x}{U_p},\\qquad \\eta=\\dfrac{y}{2\\sqrt{\\nu t}}','F(η) = vₓ/Uₚ,   η = y/2√(νt)']]],
+['2. Dérivées composées','η dépend de y et de t : chaque dérivée de vₓ fait apparaître une dérivée de η.',[['\\dfrac{\\partial\\eta}{\\partial t}=-\\dfrac{\\eta}{2t},\\qquad \\dfrac{\\partial\\eta}{\\partial y}=\\dfrac{1}{2\\sqrt{\\nu t}}','∂η/∂t = −η/2t,   ∂η/∂y = 1/2√(νt)'],["\\dfrac{\\partial v_x}{\\partial t}=-U_p\\,\\dfrac{\\eta}{2t}\\,F',\\qquad \\dfrac{\\partial^2 v_x}{\\partial y^2}=\\dfrac{U_p}{4\\nu t}\\,F''",'∂vₓ/∂t = −Uₚ (η/2t) F′,   ∂²vₓ/∂y² = Uₚ F″/(4νt)']]],
+['3. Élimination du temps','On reporte dans l’équation et on multiplie par 4t/Uₚ : il ne reste ni t, ni y, ni ν, ni Uₚ.',[["F''+2\\eta F'=0",'F″ + 2ηF′ = 0']]],
+['4. Conditions aux limites','La paroi donne η = 0. L’état initial (t = 0, y > 0) et l’infini (y → ∞) donnent tous deux η → ∞ : trois conditions se réduisent à deux.',[['F(0)=1,\\qquad F(\\infty)=0','F(0) = 1,   F(∞) = 0']]],
+['5. Double intégration','L’équation est du premier ordre en F′.',[["F'=C\\,e^{-\\eta^2},\\qquad C=-\\dfrac{2}{\\sqrt\\pi}",'F′ = C e^(−η²),   C = −2/√π'],['F=1-\\dfrac{2}{\\sqrt\\pi}\\int_0^{\\eta}e^{-s^2}ds=\\operatorname{erfc}\\eta','F = 1 − (2/√π) ∫₀^η e^(−s²) ds = erfc η']]],
+['6. Retour aux grandeurs physiques','L’épaisseur et le frottement pariétal se déduisent de F.',[['F=0{,}01\\ \\text{pour}\\ \\eta\\approx1{,}82\\ \\Rightarrow\\ \\delta_{99}\\approx3{,}64\\sqrt{\\nu t}','F = 0,01 pour η ≈ 1,82  ⇒  δ₉₉ ≈ 3,64√(νt)'],["\\tau_w=\\dfrac{\\mu U_p}{2\\sqrt{\\nu t}}F'(0)=-\\dfrac{\\mu U_p}{\\sqrt{\\pi\\nu t}}",'τw = μUₚF′(0)/2√(νt) = −μUₚ/√(πνt)']]]];
+function mathInto(d,tex,txt){try{if(window.katex)katex.render(tex,d,{output:'mathml',throwOnError:false});else d.textContent=txt;}catch(e){d.textContent=txt;}}
+function renderSteps(){const ol=$('steps');for(const[h,p,eqs]of STEPS){const li=document.createElement('li'),h4=document.createElement('h4'),pp=document.createElement('p');h4.textContent=h;pp.textContent=p;li.append(h4,pp);for(const[tex,txt]of eqs){const d=document.createElement('div');d.className='m';mathInto(d,tex,txt);li.append(d);}ol.append(li);}}
+function renderEq(){const box=$('eq');box.textContent='';for(const[lab,tex,txt]of EQ){const row=document.createElement('div');row.className='eqr';const sp=document.createElement('span');sp.textContent=lab;const d=document.createElement('div');mathInto(d,tex,txt);row.append(sp,d);box.append(row);}}
+
+/* controls */
+function syncInputs(){
+  $('nu').value=Math.log10(S.nu);$('onu').textContent=fmt(S.nu)+' mm²/s';
+  if(document.activeElement!==$('rho'))$('rho').value=+S.rho.toPrecision(4);
+  $('U').value=S.U;$('oU').textContent=fmt(S.U)+' m/s';
+  $('V').value=Math.log10(S.H);$('oV').textContent=fmt(S.H)+' mm';
+  $('speed').value=Math.log10(S.speed);$('ospeed').textContent=fmt(S.speed)+' s';
+  dirty=true;
+}
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function autoFit(){S.speed=clamp(tEnd()/12,1e-4,1e4);}
+function reset(){S.t=0;fdReset();seedTracers();plateOff=0;limited=false;dirty=true;}
+function setPlay(p){if(p&&S.t>=tEnd()*0.999)reset();S.playing=p;$('play').textContent=p?'Pause':'Lecture';$('play').setAttribute('aria-pressed',String(p));}
+function step(){setPlay(false);S.t=Math.min(S.t+tEnd()/60,tEnd());syncFD();moveTracers(1/30);dirty=true;}
+function onPhys(){if(S.auto)autoFit();reset();syncInputs();}
+function fs(){const el=document.querySelector('.stage');try{if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});}catch(e){}}
+
+$('play').addEventListener('click',()=>setPlay(!S.playing));
+$('reset').addEventListener('click',()=>reset());
+$('step').addEventListener('click',step);
+$('fs').addEventListener('click',fs);
+$('scrub').addEventListener('input',e=>{setPlay(false);S.t=+e.target.value/1000*tEnd();syncFD();dirty=true;});
+$('fluid').addEventListener('change',e=>{const f=FLUIDS[e.target.value];if(f){S.nu=f[0];S.rho=f[1];}onPhys();});
+$('nu').addEventListener('input',e=>{S.nu=10**+e.target.value;$('fluid').value='custom';onPhys();});
+$('V').addEventListener('input',e=>{S.H=10**+e.target.value;onPhys();});
+$('U').addEventListener('input',e=>{S.U=+e.target.value;syncInputs();});
+$('rho').addEventListener('input',e=>{const v=+e.target.value;if(v>0){S.rho=v;$('fluid').value='custom';dirty=true;}});
+$('speed').addEventListener('input',e=>{S.speed=10**+e.target.value;syncInputs();});
+$('snapAll').addEventListener('click',()=>{qAnim=null;qTargets().forEach((v,k)=>Q_[k].r=v);dirty=true;});
+$('physAll').addEventListener('click',()=>{qAnim=null;Q_.forEach(q=>q.r=0);dirty=true;});
+$('animAll').addEventListener('click',qToggle);
+$('auto').addEventListener('change',e=>{S.auto=e.target.checked;if(S.auto)onPhys();});
+for(const k of['map','arrows','delta','tracers','trail','fd','ref'])$('o_'+k).addEventListener('change',e=>{S.o[k]=e.target.checked;if(k==='fd'&&S.o.fd){fdReset();syncFD();}dirty=true;});
+addEventListener('keydown',e=>{
+  const tg=e.target.tagName;if(tg==='INPUT'||tg==='SELECT'||tg==='TEXTAREA'||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key===' '){if(tg==='BUTTON')return;e.preventDefault();setPlay(!S.playing);}
+  else if(e.key==='r'||e.key==='R')reset();
+  else if(e.key==='ArrowRight'){e.preventDefault();step();}
+  else if(e.key==='f'||e.key==='F')fs();
+  else if(e.key==='m'||e.key==='M')qToggle();
+});
+const roFig=new ResizeObserver(()=>{dirty=true;});for(const c of document.querySelectorAll('.fig'))roFig.observe(c);
+const moTheme=new MutationObserver(readColors);moTheme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors);
+document.addEventListener('fullscreenchange',()=>{dirty=true;$('fs').textContent=document.fullscreenElement?'Quitter le plein écran':'Plein écran';});
+
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(0.05,Math.max(0,(now-last)/1000));last=now;
+  if(S.playing){
+    const te=tEnd();let T=Math.min(S.t+dt*S.speed,te);
+    if(S.o.fd&&FD.ok){const T2=fdAdvance(T,4000);limited=T2<T*(1-1e-9);T=T2;}else limited=false;
+    S.t=T;moveTracers(dt);
+    if(S.t>=te*0.999)setPlay(false);
+    dirty=true;
+  }
+  if(qAnim){qAnim.p=Math.min(1,qAnim.p+dt/2.2);const e=qAnim.p<.5?2*qAnim.p**2:1-((-2*qAnim.p+2)**2)/2;Q_.forEach((q,k)=>q.r=qAnim.from[k]+(qAnim.to[k]-qAnim.from[k])*e);if(qAnim.p>=1)qAnim=null;dirty=true;}
+  if(dirty){dirty=false;draw();}
+  requestAnimationFrame(loop);
+}
+
+readColors();
+$('fluid').value='water';
+renderEq();renderSteps();buildQuad();
+$('pts').innerHTML='<li><i style="background:var(--hot)"></i>Paroi, y = 0 → η = 0, F = 1</li>'+[1,2,3,4,5].map(j=>`<li><i style="background:var(--k${j})"></i><span id="pt${j}"></span></li>`).join('');
+autoFit();reset();syncInputs();
+S.t=0.3*tEnd();syncFD();
+setPlay(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
