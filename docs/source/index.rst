@@ -21,7 +21,8 @@ of fluid mechanics and aerodynamics.
    examples
    api
    gui
-   courses/index
+   Cours <courses/index>
+   Course <courses/index_en>
 
 ZEFIR — turning flow into insight.
 ==================================

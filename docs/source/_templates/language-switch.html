@@ -1,0 +1,4 @@
+{# Link to the same page in the other language, or to the start of its pages (see conf.py) #}
+<a class="nav-link" lang="{{ other_language }}" hreflang="{{ other_language }}" href="{{ pathto(other_page) }}">
+  {{- "Français" if other_language == "fr" else "English" -}}
+</a>

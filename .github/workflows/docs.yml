@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # history of the pages, for check_translations.py
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
@@ -27,6 +29,8 @@ jobs:
       - name: Run the notebooks once, their export does not check them
         run: for notebook in docs/notebooks/*.py; do python "$notebook"; done
       - run: sphinx-build -b html docs/source public
+      - name: Warn if a page and its translation do not agree
+        run: python docs/check_translations.py
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:
