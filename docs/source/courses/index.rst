@@ -24,6 +24,7 @@ Textes et figures sous licence `CC BY-NC-ND 4.0
    :caption: Applications et annexes
 
    applications/index
+   experimenter
 
 Conventions de notation
 -----------------------

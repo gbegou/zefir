@@ -46,6 +46,11 @@ python docs/build_figures.py --output my_slides   # everything, in another folde
 Videos need ffmpeg, or `pip install imageio-ffmpeg`. Building the documentation
 draws what is missing.
 
+## For students
+`docs/examples` contains one short script per topic (advection, shock tube, boundary
+layer...). Most of them only need `numpy` and `matplotlib`: change the parameters at
+the top of the file and run it again.
+
 ## Languages
 A page and its translation are two complete files:
 - course chapters: `FR/page.rst` and `EN/page.rst`, with the same name

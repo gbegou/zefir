@@ -22,20 +22,20 @@ from .riemann import GAMMA, exact_riemann
 # ---------------------------------------------------------------------------
 def to_conservative(w: NDArray, gamma: float = GAMMA) -> NDArray:
     """``(rho, u, p)`` to ``(rho, rho u, rho E)``."""
-    rho, u, p = np.moveaxis(w, -1, 0)
+    rho, u, p = w[..., 0], w[..., 1], w[..., 2]
     return np.stack([rho, rho * u, p / (gamma - 1) + 0.5 * rho * u**2], axis=-1)
 
 
 def to_primitive(q: NDArray, gamma: float = GAMMA) -> NDArray:
     """``(rho, rho u, rho E)`` to ``(rho, u, p)``."""
-    rho, momentum, energy = np.moveaxis(q, -1, 0)
+    rho, momentum, energy = q[..., 0], q[..., 1], q[..., 2]
     u = momentum / rho
     return np.stack([rho, u, (gamma - 1) * (energy - 0.5 * rho * u**2)], axis=-1)
 
 
 def euler_flux(w: NDArray, gamma: float = GAMMA) -> NDArray:
     """Physical flux ``(rho u, rho u^2 + p, rho u h_i)`` of a primitive state."""
-    rho, u, p = np.moveaxis(w, -1, 0)
+    rho, u, p = w[..., 0], w[..., 1], w[..., 2]
     energy = p / (gamma - 1) + 0.5 * rho * u**2
     return np.stack([rho * u, rho * u**2 + p, u * (energy + p)], axis=-1)
 
@@ -63,7 +63,7 @@ def van_leer_flux(wl, wr, dx_dt=None, gamma=GAMMA):
     """Flux vector splitting: right-going waves of L, left-going waves of R (1982)."""
 
     def split(w, sign):
-        rho, u, _ = np.moveaxis(w, -1, 0)
+        rho, u, _ = w[..., 0], w[..., 1], w[..., 2]
         a = sound_speed(w, gamma)
         mach = u / a
         mass = sign * rho * a * (mach + sign) ** 2 / 4
