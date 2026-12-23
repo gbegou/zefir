@@ -38,7 +38,8 @@ def changes(*paths):
         return subprocess.run(["git", *command, "--", *map(str, paths)], cwd=SOURCE,
                               capture_output=True, text=True, check=True).stdout.split()
 
-    commits = git("log", "--reverse", "--format=%H")
+    # A merge changes nothing by itself: its commits are already in the list
+    commits = git("log", "--reverse", "--no-merges", "--full-history", "--format=%H")
     if git("status", "--porcelain"):
         commits.append("not committed yet")
     return commits
