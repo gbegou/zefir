@@ -82,7 +82,7 @@ Convergence en maillage
    dans chaque direction), et on trace une grandeur d'intérêt. Le calcul est convergé en
    maillage quand cette grandeur atteint un plateau.
 
-.. figure:: /_static/cours/cfd/convergence_maillage.png
+.. figure:: /_static/figures/cfd/convergence_maillage.png
    :width: 55%
    :alt: Grandeur d'intérêt en fonction de la finesse du maillage
 

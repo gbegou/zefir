@@ -31,9 +31,9 @@ def test_animation_writes_video_and_final_image(tmp_path):
     fig = figure_cm(4, 3, dpi=60)
     line, = fig.add_subplot().plot([0, 1], [0, 0])
     drawn = []
-    animation = Animation(fig, lambda k: (drawn.append(k), line.set_ydata([0, k])), 5, hold=0.2)
+    animation = Animation(fig, lambda k: (drawn.append(k), line.set_ydata([0, k])), 5, hold=0.2, still=2)
     animation.save(tmp_path / "test.mp4")
-    assert drawn == [0, 1, 2, 3, 4]
+    assert drawn == [0, 1, 2, 3, 4, 2]
     assert (tmp_path / "test.mp4").stat().st_size > 0
     assert (tmp_path / "test.png").stat().st_size > 0
     plt.close(fig)
