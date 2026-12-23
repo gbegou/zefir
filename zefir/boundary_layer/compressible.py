@@ -1,19 +1,22 @@
 """Compressible flat plate: temperature profiles, reference temperature."""
 
+from typing import Tuple
 
 import numpy as np
+from numpy.typing import ArrayLike, NDArray
 from scipy.integrate import cumulative_trapezoid
 
 from .similarity import flat_plate
 
 
-def sutherland(temperature):
+def sutherland(temperature: ArrayLike) -> NDArray:
     """Dynamic viscosity of air (Pa s), temperature in kelvins."""
     t = np.asarray(temperature, dtype=float)
     return 1.716e-5 * (t / 273.15) ** 1.5 * (273.15 + 110.4) / (110.4 + t)
 
 
-def temperature_profile(mach, wall_ratio=1.0, gamma=1.4):
+def temperature_profile(mach: float, wall_ratio: float = 1.0,
+                        gamma: float = 1.4) -> Tuple[NDArray, NDArray]:
     """
     Temperature across a laminar layer, for ``Pr = 1`` and ``rho mu`` constant.
 
@@ -40,9 +43,9 @@ def temperature_profile(mach, wall_ratio=1.0, gamma=1.4):
     return y / np.interp(plate.thickness(0.994), eta, y), temperature
 
 
-def friction_ratio(mach, external_temperature, wall_ratio=1.0,
-                   recovery_factor=0.85, turbulent=False,
-                   gamma=1.4):
+def friction_ratio(mach: float, external_temperature: float, wall_ratio: float = 1.0,
+                   recovery_factor: float = 0.85, turbulent: bool = False,
+                   gamma: float = 1.4) -> float:
     """
     Function ``f_c``: friction coefficient over its incompressible value.
 

@@ -9,10 +9,10 @@ and a scheme is the choice of the numerical flux ``F*`` (:data:`FLUXES`), with
 or without a limited linear reconstruction of the states (MUSCL).
 """
 
-from typing import NamedTuple
+from typing import Callable, Dict, Iterator, NamedTuple, Tuple
 
 import numpy as np
-from numpy.typing import NDArray
+from numpy.typing import ArrayLike, NDArray
 
 from .riemann import GAMMA, exact_riemann
 
@@ -20,27 +20,27 @@ from .riemann import GAMMA, exact_riemann
 # ---------------------------------------------------------------------------
 # States and physical flux
 # ---------------------------------------------------------------------------
-def to_conservative(w, gamma=GAMMA):
+def to_conservative(w: NDArray, gamma: float = GAMMA) -> NDArray:
     """``(rho, u, p)`` to ``(rho, rho u, rho E)``."""
     rho, u, p = w[..., 0], w[..., 1], w[..., 2]
     return np.stack([rho, rho * u, p / (gamma - 1) + 0.5 * rho * u**2], axis=-1)
 
 
-def to_primitive(q, gamma=GAMMA):
+def to_primitive(q: NDArray, gamma: float = GAMMA) -> NDArray:
     """``(rho, rho u, rho E)`` to ``(rho, u, p)``."""
     rho, momentum, energy = q[..., 0], q[..., 1], q[..., 2]
     u = momentum / rho
     return np.stack([rho, u, (gamma - 1) * (energy - 0.5 * rho * u**2)], axis=-1)
 
 
-def euler_flux(w, gamma=GAMMA):
+def euler_flux(w: NDArray, gamma: float = GAMMA) -> NDArray:
     """Physical flux ``(rho u, rho u^2 + p, rho u h_i)`` of a primitive state."""
     rho, u, p = w[..., 0], w[..., 1], w[..., 2]
     energy = p / (gamma - 1) + 0.5 * rho * u**2
     return np.stack([rho * u, rho * u**2 + p, u * (energy + p)], axis=-1)
 
 
-def sound_speed(w, gamma=GAMMA):
+def sound_speed(w: NDArray, gamma: float = GAMMA) -> NDArray:
     """Speed of sound of a primitive state."""
     return np.sqrt(gamma * w[..., 2] / w[..., 0])
 
@@ -77,7 +77,7 @@ def van_leer_flux(wl, wr, dx_dt=None, gamma=GAMMA):
     return split(wl, +1) + split(wr, -1)
 
 
-FLUXES = {
+FLUXES: Dict[str, Callable] = {
     "lax-friedrichs": lax_friedrichs_flux,
     "van-leer": van_leer_flux,
     "godunov": godunov_flux,
@@ -88,7 +88,7 @@ FLUXES = {
 # ---------------------------------------------------------------------------
 # Reconstruction and time marching
 # ---------------------------------------------------------------------------
-def minmod(a, b):
+def minmod(a: ArrayLike, b: ArrayLike) -> NDArray:
     """Smallest slope of the two, or zero if their signs differ."""
     a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
     return np.where(a * b <= 0, 0.0, np.where(np.abs(a) < np.abs(b), a, b))
@@ -110,7 +110,16 @@ def _face_states(w, dt_dx, muscl, gamma):
     return (cells + 0.5 * slope + half)[:-1], (cells - 0.5 * slope + half)[1:]
 
 
-def march(w, dx, t_end, flux="godunov", muscl=False, cfl=0.8, gamma=GAMMA, startup_steps=0):
+def march(
+    w: NDArray,
+    dx: float,
+    t_end: float,
+    flux: str = "godunov",
+    muscl: bool = False,
+    cfl: float = 0.8,
+    gamma: float = GAMMA,
+    startup_steps: int = 0,
+) -> Iterator[Tuple[float, NDArray]]:
     """
     March a 1D flow in time, one step at a time.
 
@@ -174,12 +183,20 @@ class ShockTube(NamedTuple):
     """Primitive states ``(rho, u, p)``, shape (steps + 1, n, 3)."""
 
     @property
-    def w(self):
+    def w(self) -> NDArray:
         """Primitive states at the final time, shape (n, 3)."""
         return self.history[-1]
 
 
-def shock_tube(left, right, t, n=100, domain=(0.0, 1.0), x0=0.5, **options):
+def shock_tube(
+    left: ArrayLike,
+    right: ArrayLike,
+    t: float,
+    n: int = 100,
+    domain: Tuple[float, float] = (0.0, 1.0),
+    x0: float = 0.5,
+    **options,
+) -> ShockTube:
     """
     Compute a shock tube.
 

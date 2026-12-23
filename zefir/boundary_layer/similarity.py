@@ -6,9 +6,10 @@ Convention of the course: ``f''' + f f'' + beta (1 - f'^2) = 0``, where
 is ``beta = 0``, with ``f''(0) = 0.4696``.
 """
 
-from typing import NamedTuple
+from typing import Dict, Iterable, NamedTuple, Tuple
 
 import numpy as np
+from numpy.typing import ArrayLike, NDArray
 from scipy.integrate import solve_bvp, trapezoid
 from scipy.optimize import brentq
 
@@ -23,31 +24,31 @@ class Profile(NamedTuple):
     solution: object
     eta_max: float
 
-    def velocity(self, eta):
+    def velocity(self, eta: ArrayLike) -> NDArray:
         """``u/u_e``, constant beyond the end of the computation."""
         return self.solution(np.minimum(eta, self.eta_max))[1]
 
-    def enthalpy(self, eta):
+    def enthalpy(self, eta: ArrayLike) -> NDArray:
         """``h_i/h_ie`` (Levy-Lees profiles only)."""
         return self.solution(np.minimum(eta, self.eta_max))[3]
 
     @property
-    def wall_shear(self):
+    def wall_shear(self) -> float:
         """``f''(0)``, negative in a reversed flow."""
         return float(self.solution(0.0)[2])
 
-    def thickness(self, ratio=0.99):
+    def thickness(self, ratio: float = 0.99) -> float:
         """``eta`` where ``u/u_e`` reaches ``ratio``."""
         return brentq(lambda eta: self.solution(eta)[1] - ratio, 0.2, self.eta_max)
 
     @property
-    def displacement(self):
+    def displacement(self) -> float:
         """Integral of ``1 - f'``."""
         eta = np.linspace(0, self.eta_max, 4001)
         return float(trapezoid(1 - self.velocity(eta), eta))
 
     @property
-    def momentum(self):
+    def momentum(self) -> float:
         """Integral of ``f' (1 - f')``."""
         eta = np.linspace(0, self.eta_max, 4001)
         u = self.velocity(eta)
@@ -84,8 +85,8 @@ def _blasius(eta_max):
     return _falkner_skan(0.0, x, y)
 
 
-def falkner_skan(attached=(), reversed_flow=(),
-                 eta_max=18.0):
+def falkner_skan(attached: Iterable[float] = (), reversed_flow: Iterable[float] = (),
+                 eta_max: float = 18.0) -> Dict[Tuple[str, float], Profile]:
     """
     Falkner-Skan profiles of the attached and of the reversed-flow branches.
 
@@ -142,7 +143,7 @@ def falkner_skan(attached=(), reversed_flow=(),
     return {key: Profile(key[1], s.sol, s.x[-1]) for key, s in found.items()}
 
 
-def flat_plate(f_wall=0.0, eta_max=18.0):
+def flat_plate(f_wall: float = 0.0, eta_max: float = 18.0) -> Profile:
     """Blasius profile, with suction (``f_wall > 0``) or blowing (``f_wall < 0``)."""
     s = _blasius(eta_max)
     if f_wall:
@@ -151,7 +152,8 @@ def flat_plate(f_wall=0.0, eta_max=18.0):
     return Profile(0.0, s.sol, s.x[-1])
 
 
-def levy_lees(betas, mach, prandtl=0.72, gamma=1.4, eta_max=10.0):
+def levy_lees(betas: Iterable[float], mach: float, prandtl: float = 0.72,
+              gamma: float = 1.4, eta_max: float = 10.0) -> Dict[float, Profile]:
     """
     Compressible self-similar profiles on an adiabatic wall.
 

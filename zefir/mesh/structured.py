@@ -5,25 +5,27 @@ Point distributions go from 0 to 1 and refine the mesh near walls. A block is
 filled by transfinite interpolation, then smoothed by elliptic equations.
 """
 
+from typing import Optional, Sequence
 
 import numpy as np
+from numpy.typing import ArrayLike, NDArray
 
 from .outline import arc_fraction, sample
 
 
-def geometric(n, ratio):
+def geometric(n: int, ratio: float) -> NDArray:
     """``n`` points whose spacing is multiplied by ``ratio`` at each cell."""
     if abs(ratio - 1) < 1e-9:
         return np.linspace(0, 1, n)
     return (ratio ** np.arange(n) - 1) / (ratio ** (n - 1) - 1)
 
 
-def two_sided(n, strength=2.0):
+def two_sided(n: int, strength: float = 2.0) -> NDArray:
     """``n`` points refined at both ends (hyperbolic tangent)."""
     return (np.tanh(strength * np.linspace(-1, 1, n)) / np.tanh(strength) + 1) / 2
 
 
-def transfinite(bottom, top, left, right):
+def transfinite(bottom: ArrayLike, top: ArrayLike, left: ArrayLike, right: ArrayLike) -> NDArray:
     """
     Fill a block from its four sides.
 
@@ -41,7 +43,7 @@ def transfinite(bottom, top, left, right):
             + (1 - s) * left[:, None] + s * right[:, None] - corners)
 
 
-def smooth(nodes, iterations=200, periodic=False):
+def smooth(nodes: NDArray, iterations: int = 200, periodic: bool = False) -> NDArray:
     """Elliptic smoothing (Winslow) of the inner nodes, periodic in i or not."""
     x = nodes.copy()
     for _ in range(iterations):
@@ -62,13 +64,24 @@ def smooth(nodes, iterations=200, periodic=False):
     return x
 
 
-def redistribute(nodes, s):
+def redistribute(nodes: NDArray, s: ArrayLike) -> NDArray:
     """Move the nodes along each j line to the fractions ``s`` of its length."""
     return np.stack([sample(nodes[:, i], s) for i in range(nodes.shape[1])], axis=1)
 
 
-def between(inner, outer, inner_anchors, outer_anchors, counts, distributions=None, nj=20,
-            wall_ratio=1.2, iterations=300, periodic=False, straight_ends=False):
+def between(
+    inner: ArrayLike,
+    outer: ArrayLike,
+    inner_anchors: Sequence[float],
+    outer_anchors: Sequence[float],
+    counts: Sequence[int],
+    distributions: Optional[Sequence[Optional[NDArray]]] = None,
+    nj: int = 20,
+    wall_ratio: float = 1.2,
+    iterations: int = 300,
+    periodic: bool = False,
+    straight_ends: bool = False,
+) -> NDArray:
     """
     C or O mesh between two curves.
 
