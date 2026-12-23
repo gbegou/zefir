@@ -51,7 +51,7 @@ def main():
     guis = discover_gui_packages()
     
     if not guis:
-        print("Error: No GUI packages found. Please install GUI dependencies.")
+        print("Error: No GUI packages found. Install the GUI dependencies with: pip install 'zefir[gui]'")
         sys.exit(1)
     
     # Create main parser

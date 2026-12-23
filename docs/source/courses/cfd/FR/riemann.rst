@@ -29,14 +29,14 @@ linéaire et couplé, ce sont les équations d'Euler 1D instationnaires :
 où :math:`h_i` est l'enthalpie totale. Ce problème admet une solution exacte, ce qui en
 fait un cas de référence pour comparer les schémas.
 
-.. figure:: /_static/cours/cfd/tube_choc_0.png
+.. figure:: /_static/figures/cfd/tube_choc_0.png
    :width: 100%
    :alt: État initial du tube à choc
 
    État initial : :math:`\rho_L = 1` kg/m³, :math:`p_L = 10^5` Pa ;
    :math:`\rho_R = 0{,}125` kg/m³, :math:`p_R = 10^4` Pa ; fluide au repos.
 
-.. figure:: /_static/cours/cfd/tube_choc_2.png
+.. figure:: /_static/figures/cfd/tube_choc_2.png
    :width: 100%
    :alt: Solution exacte du tube à choc
 
@@ -47,6 +47,14 @@ Trois ondes se propagent :
 - une **onde de détente** vers la gauche ;
 - une **discontinuité de contact** vers la droite : seule la masse volumique varie ;
 - un **choc** vers la droite.
+
+.. raw:: html
+
+   <video controls muted playsinline style="width: 100%"
+          poster="../../../_static/figures/cfd/tube_a_choc.png"
+          src="../../../_static/figures/cfd/tube_a_choc.mp4"></video>
+
+*Tube à choc de 0 à 10 ms : solution exacte et schéma de Godunov.*
 
 L'information se propage donc dans les deux sens. Un décentrement selon le seul signe de la
 vitesse ne suffit plus : il faut séparer les ondes.
@@ -108,7 +116,7 @@ Ces schémas sont d'ordre 1 en espace : l'ordre 2 vient de la reconstruction MUS
 Comparaison
 -----------
 
-.. figure:: /_static/cours/cfd/comparaison_schemas.png
+.. figure:: /_static/figures/cfd/comparaison_schemas.png
    :width: 80%
    :alt: Masse volumique dans le tube à choc pour trois schémas
 
@@ -121,6 +129,19 @@ Comparaison
 
 Le maillage et le pas de temps sont les mêmes : le solveur de Riemann et l'ordre de la
 reconstruction fixent la diffusion numérique.
+
+Le calcul se refait avec le package ``zefir`` :
+
+.. code-block:: python
+
+   from zefir.compressible import SOD_LEFT, SOD_RIGHT, exact_riemann, shock_tube
+
+   calcul = shock_tube(SOD_LEFT, SOD_RIGHT, t=0.010, n=100, domain=(-5, 10), x0=0,
+                       flux="godunov", muscl=True)
+   exact = exact_riemann(SOD_LEFT, SOD_RIGHT, calcul.x / 0.010)
+   rho, u, p = calcul.w.T
+
+Les flux disponibles sont ``"lax-friedrichs"``, ``"van-leer"`` et ``"godunov"``.
 
 Bilan
 -----

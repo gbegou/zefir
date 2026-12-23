@@ -23,14 +23,36 @@ The code is licensed under the **MIT License** — you are free to use, modify,
 and share it, provided the license notice is included. See the
 [LICENSE](./LICENSE) file for details.
 
-The course texts and figures in `docs/source/courses` and `docs/source/_static/cours` are licensed under
+The course texts and figures in `docs/source/courses` and `docs/source/_static/cours`, and the images drawn for them, are licensed under
 **CC BY-NC-ND 4.0** (attribution, no commercial use, no modified versions).
 See their [LICENSE](./docs/source/courses/LICENSE) file.
 
 
+## Installation
+```bash
+pip install -e ".[gui]"   # with the interactive windows
+pip install -e .          # computations and figures only
+```
+
+## Course figures and videos
+The figures and videos of the courses are drawn by the scripts in `docs/figures`
+and `docs/animations`:
+```bash
+python docs/build_figures.py --list               # what exists
+python docs/build_figures.py tube_choc_2          # one figure, by name
+python docs/build_figures.py --show tube_a_choc   # a video, in a window
+python docs/build_figures.py --output my_slides   # everything, in another folder
+```
+Videos need ffmpeg, or `pip install imageio-ffmpeg`. Building the documentation
+draws what is missing.
+
 ## Project organization
-The ``drafts'' folder is intended for project contributors to provide
-raw scripts.
+- `zefir/potential`: potential flows
+- `zefir/compressible`: exact Riemann solution, 1D finite volume schemes
+- `zefir/plotting`: style of the course figures, videos
+- `zefir/gui`: interactive windows
+- `docs/figures`, `docs/animations`: scripts of the course figures and videos
+- `docs/source`: documentation and courses
 
 ---
 

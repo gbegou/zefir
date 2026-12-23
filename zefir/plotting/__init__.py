@@ -1,0 +1,103 @@
+"""
+Style of the course figures: colours, fonts, sizes in centimetres, videos.
+"""
+
+import shutil
+from pathlib import Path
+from typing import Any, Callable, ContextManager, Dict, NamedTuple, Union
+
+import matplotlib
+import matplotlib.pyplot as plt
+from matplotlib.figure import Figure
+
+BLUE = "#00509A"
+RED = "#C00000"
+GREEN = "#00B050"
+GREY = "#6B6B6B"
+
+CM = 1 / 2.54
+"""One centimetre, in inches."""
+
+COURSE_STYLE: Dict[str, Any] = {
+    # Carlito has the same metrics as Calibri, the font of the slides
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Calibri", "Carlito", "DejaVu Sans"],
+    "mathtext.fontset": "stix",
+    "legend.frameon": False,
+}
+"""Matplotlib settings shared by the course figures."""
+
+
+def course_style(**overrides: Any) -> ContextManager:
+    """
+    Context manager that applies :data:`COURSE_STYLE`.
+
+    Keyword arguments override a setting, with ``_`` in place of the dot:
+    ``course_style(font_size=9)``.
+    """
+    settings = {
+        next((k for k in matplotlib.rcParams if k.replace(".", "_") == name), name): value
+        for name, value in overrides.items()
+    }
+    return plt.rc_context({**COURSE_STYLE, **settings})
+
+
+def figure_cm(width: float, height: float, **kwargs: Any) -> Figure:
+    """New figure with its size in centimetres, as in PowerPoint."""
+    kwargs.setdefault("dpi", 300)
+    return plt.figure(figsize=(width * CM, height * CM), **kwargs)
+
+
+class Animation(NamedTuple):
+    """A figure and the function that draws one frame."""
+
+    figure: Figure
+    draw: Callable[[int], Any]
+    frames: int
+    fps: int = 25
+    hold: float = 2.0
+    """Time spent on the final image, in seconds."""
+
+    def play(self):
+        """Animation for an interactive window. Keep a reference to it."""
+        from matplotlib.animation import FuncAnimation
+
+        return FuncAnimation(self.figure, self.draw, frames=self.frames,
+                             interval=1000 / self.fps, repeat=False)
+
+    def save(self, path: Union[str, Path]) -> None:
+        """Write the MP4 video, and its final image as a PNG with the same name."""
+        from matplotlib.animation import FFMpegWriter
+
+        path = Path(path).with_suffix(".mp4")
+        # yuv420p and even sizes: needed by PowerPoint and by browsers
+        writer = FFMpegWriter(fps=self.fps, codec="libx264", extra_args=[
+            "-pix_fmt", "yuv420p", "-crf", "20", "-movflags", "+faststart",
+            "-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2"])
+        with plt.rc_context({"animation.ffmpeg_path": find_ffmpeg()}):
+            with writer.saving(self.figure, str(path), self.figure.dpi):
+                for k in range(self.frames):
+                    self.draw(k)
+                    writer.grab_frame()
+                for _ in range(int(self.hold * self.fps)):
+                    writer.grab_frame()
+        self.figure.savefig(path.with_suffix(".png"))
+
+
+def find_ffmpeg() -> str:
+    """Path of ffmpeg: the installed one, or the one of ``imageio-ffmpeg``."""
+    found = shutil.which("ffmpeg")
+    if found:
+        return found
+    try:
+        import imageio_ffmpeg
+    except ImportError:
+        raise RuntimeError(
+            "ffmpeg is needed to write videos: pip install imageio-ffmpeg") from None
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+__all__ = [
+    "Animation", "BLUE", "CM", "COURSE_STYLE", "GREEN", "GREY", "RED",
+    "course_style", "figure_cm", "find_ffmpeg",
+]
