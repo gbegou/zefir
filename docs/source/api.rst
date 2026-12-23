@@ -152,6 +152,21 @@ Compressible Flat Plate
 .. automodule:: zefir.boundary_layer.compressible
    :members:
 
+Viscous Flows
+-------------
+
+First Stokes Problem
+~~~~~~~~~~~~~~~~~~~~
+
+.. automodule:: zefir.viscous.stokes
+   :members:
+
+Poiseuille Flows
+~~~~~~~~~~~~~~~~
+
+.. automodule:: zefir.viscous.poiseuille
+   :members:
+
 Course Figures
 --------------
 

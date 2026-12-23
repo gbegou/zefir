@@ -12,3 +12,5 @@ sont à reprendre depuis le support PowerPoint (planches 154 à 197).
    jet-cylindre
    grille-aubes
    poiseuille-plan
+   poiseuille-annulaire
+   stokes

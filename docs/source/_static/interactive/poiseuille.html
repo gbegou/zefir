@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Écoulement de Poiseuille annulaire</title>
+<style>
+:root{--k4:light-dark(#6b3fb5,#b08cff)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1520);--ink:light-dark(#0f1e2a,#e4edf3);--mute:light-dark(#526474,#93a7b6);--line:light-dark(#d6e0e7,#233647);--panel:light-dark(#f2f6f9,#101e2b);--fluid:light-dark(#e8f2fb,#0f2335);--water:light-dark(#0a5bd8,#5ea6ff);--hot:light-dark(#dc3f14,#ff6c40);--plate:light-dark(#22313d,#a9bccb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+h1,h2,h3{font-family:Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+.fig{position:relative;min-height:260px}.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--water);outline-offset:2px}
+.note{font-size:13px;color:var(--mute);margin:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<span id="probe" hidden></span>
+
+<style>
+.top{padding-bottom:6px}
+.top h1{font-size:clamp(32px,4vw,46px)}
+.top p{margin:8px 0 0;color:var(--mute);max-width:70ch}
+</style>
+<header class="band top">
+  <h1>Écoulement de Poiseuille annulaire</h1>
+  <p>Fluide entre deux cylindres coaxiaux fixes, de rayons R<sub>1</sub> &lt; R<sub>2</sub> et de longueur L, mis en mouvement le long de l’axe par la différence de pression P<sub>0</sub> − P<sub>L</sub>.</p>
+</header>
+
+<style>
+.main{display:grid;gap:22px;padding-top:10px}
+.stage{display:flex;flex-direction:column;gap:12px}
+#fmain{height:clamp(420px,62vh,640px);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--water);border-color:var(--water);color:#fff;min-width:96px}
+input[type=range]{width:100%;height:28px;accent-color:var(--water);cursor:pointer}
+input[type=range]:disabled{opacity:.4;cursor:default}
+#scrub{flex:1 1 160px;width:auto}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px 16px;margin:0}
+.read div{border-top:1px solid var(--line);padding-top:6px}
+.read dt{font-size:13px;color:var(--mute)}
+.read dd{margin:0;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-size:15px;cursor:pointer}
+.chip input{width:18px;height:18px;accent-color:var(--water);margin:0}
+.warn{font-size:14px;color:var(--hot);margin:0}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.panel h2{font-size:22px;margin-bottom:6px}
+.eq{display:grid;gap:9px}
+.eqr{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:8px;align-items:center}
+.eqr span{font-size:13px;color:var(--mute)}
+.eqr div{overflow-x:auto;font-size:17px}
+.rg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center}
+.rg>input[type=range]{grid-column:1/-1}
+.rg output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+select,input[type=number]{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 8px;font-size:16px}
+input[type=number]{width:100%}
+.lab{display:grid;gap:4px;font-size:15px}
+.ck{display:flex;gap:10px;align-items:center;font-size:15px;cursor:pointer}
+.ck input{width:18px;height:18px;accent-color:var(--water);margin:0}
+.stage:fullscreen{background:var(--bg);padding:20px;overflow:auto}
+.stage:fullscreen .vrow{flex:1 1 auto}
+.stage:fullscreen #fmain,.stage:fullscreen .vside{height:auto!important;min-height:60vh}
+@media(max-width:820px){.side{grid-template-columns:minmax(0,1fr)}}
+
+@media(max-width:600px){.eqr{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+<main class="band main">
+  <section class="stage" aria-label="Animation de l’écoulement">
+    <div class="vrow">
+      <div class="fig" id="fmain"><canvas id="cv" aria-label="Coupe longitudinale de l’espace annulaire, avec traceurs"></canvas></div>
+      <div class="vside">
+        <div class="seg" role="radiogroup" aria-label="Comparaison">
+          <label class="chip sm"><input type="radio" name="cmp" id="c_plane" value="plane" checked>Poiseuille plan</label>
+          <label class="chip sm"><input type="radio" name="cmp" id="c_pipe" value="pipe">Poiseuille en conduite</label>
+        </div>
+        <div class="vc" id="vcPl">
+          <div class="vh"><h3>Comparaison au Poiseuille plan</h3><span class="note">tirets : 4ξ(1 − ξ)</span></div>
+          <div class="fig"><canvas id="cvPl" aria-label="Profil annulaire et Poiseuille plan"></canvas></div>
+          <dl class="read" id="rPl"></dl>
+        </div>
+        <div class="vc" id="vcPi" hidden>
+          <div class="vh"><h3>Comparaison à la conduite</h3><span class="note">tirets : 1 − (r/R₂)²</span></div>
+          <div class="fig"><canvas id="cvPi" aria-label="Profil annulaire et Poiseuille en conduite"></canvas></div>
+          <dl class="read" id="rPi"></dl>
+        </div>
+      </div>
+    </div>
+    <div class="geo">
+      <div class="rg"><label for="R1b">Rayon intérieur R<sub>1</sub></label><output id="oR1b"></output><input type="range" id="R1b" min="-6" max="3.3" step="0.005"></div>
+      <div class="rg"><label for="R2b">Rayon extérieur R<sub>2</sub></label><output id="oR2b"></output><input type="range" id="R2b" min="-1" max="3.3" step="0.005"></div>
+      <div class="cbar">
+        <label class="chip"><input type="checkbox" id="lockb"><span>Garder R<sub>2</sub> − R<sub>1</sub> constant</span></label>
+        <button class="btn" id="swPlane">Vers la limite plane</button>
+        <button class="btn" id="swPipe">Vers la conduite</button>
+        <button class="btn" id="swBack">Revenir à R<sub>1</sub> = 5, R<sub>2</sub> = 10 mm</button>
+      </div>
+    </div>
+    <div class="bar">
+      <button class="btn pri" id="play" aria-pressed="false">Lecture</button>
+      <button class="btn" id="reset">Recommencer</button>
+      <button class="btn" id="step">Pas à pas</button>
+      <input type="range" id="scrub" min="0" max="1000" step="1" value="0" aria-label="Temps depuis l’application de la différence de pression">
+      <button class="btn" id="fs">Plein écran</button>
+    </div>
+    <dl class="read" id="read"></dl>
+    <div class="chips">
+      <label class="chip"><input type="checkbox" id="o_startup">Démarrage depuis le repos</label>
+      <label class="chip"><input type="checkbox" id="o_arrows">Vecteurs vitesse</label>
+      <label class="chip"><input type="checkbox" id="o_rmax"><span>Rayon r<sub>max</sub></span></label>
+      <label class="chip"><input type="checkbox" id="o_tracers" checked>Traceurs</label>
+    </div>
+    <p class="note" id="fbal"></p>
+    <p class="warn" id="warn"></p>
+  </section>
+</main>
+
+
+
+<style>
+.vrow{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:14px}
+.vside{display:flex;flex-direction:column;gap:10px;height:clamp(560px,78vh,820px)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg input{accent-color:var(--water)}
+.vc:not([hidden]){flex:1 1 auto}
+.vc{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.vh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}
+.vh h3{font-size:18px}
+.chip.sm{min-height:34px;font-size:14px;padding:0 10px}
+.vc .fig{flex:1 1 auto;min-height:170px}
+.vc .read{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vc .read dd{font-size:17px}
+.vc .read dt{font-size:12px}
+#fmain{height:clamp(560px,78vh,820px)!important}
+@media(max-width:1000px){.vrow{grid-template-columns:minmax(0,1fr)}.vside{height:auto}.vc .fig{height:320px;flex:none}#fmain{height:clamp(380px,55vh,560px)!important}}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;grid-column:1/-1}
+.geo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+@media(max-width:600px){.geo{grid-template-columns:minmax(0,1fr)}}
+.lim .read{margin-top:12px}
+.lim{padding-top:8px}
+.adv{margin-top:26px;border:1px solid var(--line);border-radius:12px;padding:0 16px;background:var(--bg)}
+.adv summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-family:Georgia,serif;font-weight:600;font-size:19px}
+.advg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;padding:8px 0 18px;align-items:start}
+.advg .fig{height:340px}
+.advg p{margin:0 0 10px;max-width:60ch}
+@media(max-width:860px){.advg{grid-template-columns:minmax(0,1fr)}}
+.side2{padding-top:0}
+.lim h2,.prof h2,.der h2{font-size:clamp(28px,3vw,36px)}
+.lead{margin:10px 0 18px;max-width:74ch}
+.lead2{font-size:14px;max-width:90ch;margin:-6px 0 0}
+.pair.p3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1100px){.pair.p3{grid-template-columns:minmax(0,1fr)}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.pc h3{font-size:21px}
+.pc .note{margin:6px 0 10px;font-size:14px;max-width:62ch}
+.pc .fig{height:clamp(260px,34vh,360px)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.steps h4{margin:0 0 4px;font-size:17px;font-family:Georgia,serif}
+.steps p{margin:0 0 6px;font-size:15px;color:var(--mute)}
+.steps .m{overflow-x:auto;font-size:17px;margin:8px 0 0}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band lim">
+  <h2>Deux cas limites</h2>
+  <p class="lead">Les curseurs des rayons et les boutons sous l’animation font varier la géométrie. Grands rayons et faible espace : on retrouve l’écoulement de Poiseuille plan. Cylindre intérieur très fin : on tend vers la conduite, mais lentement, car l’effet du cylindre ne décroît que comme 1/ln(R<sub>2</sub>/R<sub>1</sub>).</p>
+  <p class="note lead2">Graphe à côté de l’animation. Poiseuille plan : vitesse rapportée au maximum entre deux plans G h²/8μ, en fonction de ξ = (r − R<sub>1</sub>)/h, avec h = R<sub>2</sub> − R<sub>1</sub>, comparée à 4ξ(1 − ξ) ; Q<sub>plan</sub> = 2πR̄ · G h³/12μ avec R̄ = (R<sub>1</sub> + R<sub>2</sub>)/2. Conduite : vitesse rapportée au maximum en conduite G R<sub>2</sub>²/4μ, en fonction de r/R<sub>2</sub>, comparée à 1 − (r/R<sub>2</sub>)², cylindre intérieur en gris ; Q<sub>conduite</sub> = πG R<sub>2</sub>⁴/8μ.</p>
+  <details class="adv" id="adv">
+    <summary>Pour aller plus loin : la singularité logarithmique sur l’axe</summary>
+    <div class="advg">
+      <div class="fig"><canvas id="cvLn" aria-label="Écart au profil en conduite en fonction de log r"></canvas></div>
+      <div>
+        <p>Le profil annulaire est exactement le profil en conduite plus C<sub>1</sub> ln(r/R<sub>2</sub>). En échelle logarithmique, cet écart est une droite. L’adhérence lui impose la valeur −(1 − R<sub>1</sub>²/R<sub>2</sub>²) sur le cylindre intérieur, aussi fin soit-il : un cylindre plus fin allonge seulement la droite. Sa pente, (1 − κ²)/ln(1/κ) avec κ = R<sub>1</sub>/R<sub>2</sub>, ne diminue que de façon logarithmique.</p>
+        <p>Physiquement, ln r est le champ de vitesse d’une force linéique répartie sur l’axe. Son intensité par unité de longueur, 2πμC<sub>1</sub> = πG(R<sub>2</sub>² − R<sub>1</sub>²)/(2 ln(R<sub>2</sub>/R<sub>1</sub>)), est le frottement sur ce cylindre, au terme πGR<sub>1</sub>² près, négligeable s’il est fin. Elle tend vers zéro quand R<sub>1</sub> → 0, mais si lentement qu’aucun fil réel n’est négligeable : le même logarithme est à l’origine du paradoxe de Stokes pour l’écoulement 2D autour d’un cylindre. C’est aussi pourquoi, en conduite, on élimine ln r en imposant une vitesse finie sur l’axe.</p>
+        <p class="note">Bleu : géométrie actuelle. Gris : R<sub>1</sub>/R<sub>2</sub> = 10⁻¹ à 10⁻⁹. Point rouge : adhérence sur le cylindre intérieur.</p>
+        <dl class="read" id="rLn"></dl>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section class="band side2">
+  <div class="side">
+    <section class="panel"><h2>Modèle</h2><div class="eq" id="eq"></div></section>
+    <section class="panel">
+      <h2>Paramètres</h2>
+      <div class="rg"><label for="fluid">Fluide</label>
+        <select id="fluid">
+          <option value="water">Eau</option><option value="air">Air</option><option value="olive">Huile d’olive</option><option value="glycerol">Glycérol</option><option value="custom">Autre</option>
+        </select></div>
+      <div class="rg"><label for="mu">Viscosité dynamique μ</label><output id="omu"></output><input type="range" id="mu" min="-5" max="1" step="0.01"></div>
+      <div class="rg"><label for="rho">Masse volumique ρ, kg/m³</label><input type="number" id="rho" min="0.01" step="any" style="width:7em"></div>
+      <div class="rg"><label for="L">Longueur L</label><output id="oL"></output><input type="range" id="L" min="-1.3" max="1.3" step="0.01"></div>
+      <div class="two">
+        <label class="lab" for="P0"><span>Entrée P<sub>0</sub>, Pa</span><input type="number" id="P0" step="any"></label>
+        <label class="lab" for="PL"><span>Sortie P<sub>L</sub>, Pa</span><input type="number" id="PL" step="any"></label>
+      </div>
+      <div class="rg"><label for="speed">Lecture, 1 s à l’écran =</label><output id="ospeed"></output><input type="range" id="speed" min="-4" max="4" step="0.01"></div>
+      <label class="ck"><input type="checkbox" id="auto" checked><span>Adapter la vitesse de lecture à μ, ρ et R<sub>2</sub> − R<sub>1</sub></span></label>
+      <p class="note">Valeurs approchées pour les fluides, à 20 °C. Seule la différence P<sub>0</sub> − P<sub>L</sub> compte. Pendant un démarrage, changer un paramètre relance le calcul à t = 0.</p>
+    </section>
+  </div>
+</section>
+
+<section class="band prof">
+  <h2>Profils entre les deux cylindres</h2>
+  <p class="lead">La vitesse est maximale en r<sub>max</sub>, où la contrainte de cisaillement change de signe. La paroi intérieure ayant une aire plus faible, r<sub>max</sub> est un peu plus près du cylindre intérieur que le milieu.</p>
+  <div class="pair p3">
+    <div class="pc"><h3>Section droite</h3><p class="note">Couleur : |v<sub>z</sub>| / v<sub>max</sub>. Cercle en tirets : r<sub>max</sub>, si l’option est cochée.</p><div class="fig"><canvas id="cvX" aria-label="Section droite colorée selon la vitesse"></canvas></div></div>
+    <div class="pc"><h3>Vitesse v<sub>z</sub>(r)</h3><p class="note">Bleu : solution stationnaire. Rouge : profil à l’instant courant pendant le démarrage.</p><div class="fig"><canvas id="cvU" aria-label="Profil de vitesse entre les deux cylindres"></canvas></div></div>
+    <div class="pc"><h3>Contrainte de cisaillement τ<sub>rz</sub>(r)</h3><p class="note">Régime stationnaire. τ<sub>rz</sub> = μ dv<sub>z</sub>/dr ne dépend pas de μ : seuls le gradient de pression et la géométrie la fixent.</p><div class="fig"><canvas id="cvT" aria-label="Contrainte de cisaillement entre les deux cylindres"></canvas></div></div>
+  </div>
+</section>
+
+<section class="band der">
+  <h2>Démonstration</h2>
+  <p class="lead">Des équations de Navier-Stokes en coordonnées cylindriques au profil de vitesse.</p>
+  <ol class="steps" id="steps"></ol>
+</section>
+
+<footer class="band" style="padding-top:0">
+  <p class="note">Clavier : Espace pour lecture ou pause, R pour recommencer, flèche droite pour avancer d’un pas, F pour le plein écran. La coupe n’est pas à l’échelle : le rayon est dilaté par rapport à L. La vitesse des traceurs est proportionnelle à v<sub>z</sub>.</p>
+</footer>
+
+<script src="katex.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const PI=Math.PI;
+const FLUIDS={water:[1.0e-3,998],air:[1.81e-5,1.2],olive:[0.081,910],glycerol:[1.41,1260]};
+const S={mu:1e-3,rho:998,R1:5,R2:10,lock:false,L:1,P0:2,PL:0,speed:2.5,t:0,playing:false,auto:true,o:{startup:false,arrows:false,rmax:false,tracers:true},cmp:'plane'};
+let sweep=null;
+let dirty=true,limited=false;
+
+/* physics: radii in mm, velocities in m/s, pressures in Pa */
+const R1=()=>S.R1;
+const G=()=>(S.P0-S.PL)/S.L;
+const nu=()=>S.mu/S.rho;
+const gapM=()=>(S.R2-R1())*1e-3;
+const tD=()=>gapM()**2/nu();
+const tEnd=()=>tD();
+function uS(rmm){const r=rmm*1e-3,a=R1()*1e-3,b=S.R2*1e-3;return G()/(4*S.mu)*(b*b-r*r+(b*b-a*a)*Math.log(r/b)/Math.log(b/a));}
+const rMax=()=>{const a=R1()*1e-3,b=S.R2*1e-3;return Math.sqrt((b*b-a*a)/(2*Math.log(b/a)))*1e3;};
+const uMaxS=()=>uS(rMax());
+const uRef=()=>Math.abs(uMaxS())||1;
+const flowQ=()=>{const a=R1()*1e-3,b=S.R2*1e-3;return PI*G()/(8*S.mu)*(b**4-a**4-(b*b-a*a)**2/Math.log(b/a));};
+const tau=rmm=>{const r=rmm*1e-3,a=R1()*1e-3,b=S.R2*1e-3;return G()/4*(-2*r+(b*b-a*a)/(r*Math.log(b/a)));};
+const shape=rmm=>{const r=rmm*1e-3,a=R1()*1e-3,b=S.R2*1e-3;return(b*b-r*r+(b*b-a*a)*Math.log(r/b)/Math.log(b/a))/4;}; /* v_z = (G/mu) shape */
+const qHat=()=>{const a=R1()*1e-3,b=S.R2*1e-3;return PI/8*(b**4-a**4-(b*b-a*a)**2/Math.log(b/a));};
+const area=()=>PI*((S.R2*1e-3)**2-(R1()*1e-3)**2);
+
+/* start-up from rest: implicit (backward Euler) on a grid uniform in s = ln r, where (1/r)(r v')' = v_ss / r^2 */
+const FD={N:200,u:null,cp:null,dp:null,ir2:null,s0:0,ds:1,t:0,ok:true};
+function fdReset(){const N=FD.N;FD.s0=Math.log(R1()*1e-3);FD.ds=(Math.log(S.R2*1e-3)-FD.s0)/N;FD.u=new Float64Array(N+1);FD.cp=new Float64Array(N+1);FD.dp=new Float64Array(N+1);FD.ir2=new Float64Array(N+1);for(let i=0;i<=N;i++)FD.ir2[i]=Math.exp(-2*(FD.s0+i*FD.ds));FD.t=0;FD.ok=true;}
+function fdAdvance(T){
+  if(T<=FD.t)return FD.t;
+  const N=FD.N,n=Math.max(1,Math.ceil((T-FD.t)/(tD()/300))),dt=(T-FD.t)/n,src=G()/S.rho*dt,k=nu()*dt/(FD.ds*FD.ds),u=FD.u,cp=FD.cp,dp=FD.dp,ir2=FD.ir2;
+  for(let st=0;st<n;st++){
+    cp[0]=0;dp[0]=0;
+    for(let i=1;i<N;i++){const ai=k*ir2[i],den=1+2*ai+ai*cp[i-1];cp[i]=-ai/den;dp[i]=(u[i]+src+ai*dp[i-1])/den;}
+    u[N]=0;for(let i=N-1;i>=1;i--)u[i]=dp[i]-cp[i]*u[i+1];u[0]=0;
+  }
+  FD.t=T;return T;
+}
+function syncFD(){if(!S.o.startup)return;if(!FD.u||FD.t>S.t)fdReset();fdAdvance(S.t);}
+function uCur(rmm){
+  if(!S.o.startup||!FD.u)return uS(rmm);
+  const x=Math.min(FD.N,Math.max(0,(Math.log(rmm*1e-3)-FD.s0)/FD.ds)),i=Math.min(FD.N-1,Math.floor(x)),f=x-i;
+  return FD.u[i]*(1-f)+FD.u[i+1]*f;
+}
+
+/* tracers: [z fraction, fraction across gap, side] */
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const P_=[];
+function seedTracers(){P_.length=0;seed=11;for(let i=0;i<520;i++)P_.push([rnd(),0.01+0.98*rnd(),i%2?1:-1]);}
+function moveTracers(dt){const a=R1(),h=S.R2-a,uR=uRef();for(const p of P_){p[0]+=uCur(a+p[1]*h)/uR*0.2*dt;p[0]-=Math.floor(p[0]);}}
+
+/* formatting */
+const SUP={'-':'⁻','+':'','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const fmt=v=>{if(!isFinite(v))return'∞';const a=Math.abs(v);if(a===0)return'0';if(a>=1e4||a<1e-3){const[m,e]=v.toExponential(2).split('e');return m.replace('-','−').replace('.',',')+'×10'+[...e].map(c=>SUP[c]).join('');}return String(+v.toPrecision(3)).replace('-','−').replace('.',',');};
+const tk=v=>{const a=Math.abs(v);if(a!==0&&(a>=1e5||a<1e-3))return fmt(v);return String(+v.toPrecision(4)).replace('-','−').replace('.',',');};
+function ticks(a,b,n){const sp=b-a;if(!(sp>0))return[a];const raw=sp/n,p=10**Math.floor(Math.log10(raw)),f=raw/p,st=(f<1.5?1:f<3?2:f<7?5:10)*p,r=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+st*1e-9;v+=st)r.push(Math.abs(v)<st*1e-9?0:v);return r;}
+const fQ=q=>Math.abs(q)<1e-3?fmt(q*1e6)+' mL/s':fmt(q*1e3)+' L/s';
+const fV=v=>Math.abs(v)<1?fmt(v*1e3)+' mm/s':fmt(v)+' m/s';
+
+/* colours */
+const C={};
+function readColors(){const p=$('probe');for(const k of['bg','ink','mute','line','fluid','water','hot','plate','panel','k4']){p.style.color=`var(--${k})`;C[k]=getComputedStyle(p).color;}dirty=true;}
+const rgb=c=>(c.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number);
+const mix=(c0,c1,f)=>{const a=rgb(c0),b=rgb(c1);return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*f)).join(',')})`;};
+
+/* drawing helpers */
+function fit(c){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1,W=Math.max(1,Math.round(r.width)),H=Math.max(1,Math.round(r.height));if(c.width!==W*d||c.height!==H*d){c.width=W*d;c.height=H*d;}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);return{g,W,H};}
+function path(g,f,a,b,n=200){g.beginPath();for(let i=0;i<=n;i++){const[x,y]=f(a+(b-a)*i/n);i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}
+function arrow(g,x0,y,x1,col,w){const d=x1-x0;g.strokeStyle=col;g.fillStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke();if(Math.abs(d)>6){const s=Math.sign(d),hl=Math.min(9,Math.abs(d)*.5);g.beginPath();g.moveTo(x1+s,y);g.lineTo(x1-s*hl,y-hl*.55);g.lineTo(x1-s*hl,y+hl*.55);g.closePath();g.fill();}}
+function label(g,txt,x,y,al,col){g.textAlign=al;g.lineJoin='round';g.lineWidth=4;g.strokeStyle=C.bg;g.strokeText(txt,x,y);g.fillStyle=col;g.fillText(txt,x,y);}
+function dash(g,on){g.setLineDash(on?[6,5]:[]);}
+function plate(g,x,y,w,h){g.fillStyle=C.plate;g.fillRect(x,y,w,h);g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.strokeStyle=C.bg;g.globalAlpha=.35;g.lineWidth=2;const sp=14;for(let s=x-h-sp;s<x+w+sp;s+=sp){g.beginPath();g.moveTo(s,y+h);g.lineTo(s+h,y);g.stroke();}g.restore();}
+const F13='13px system-ui,sans-serif',F14='14px system-ui,sans-serif',F15B='600 15px system-ui,sans-serif';
+
+function drawMain(){
+  const{g,W,H}=fit($('cv'));const wide=W>=700;
+  const a=R1(),b=S.R2,h=b-a,uR=uRef(),gr=G();
+  const xa=50,xb=W-14,yt=64,yb=H-(wide?36:56),pw=xb-xa;
+  const yT=yt+14,yB=yb-14,cy=(yT+yB)/2,hh=(yB-yT)/2,kap=a/b,brk=kap>0.6,fr=Math.max(brk?0.6:kap,1.5/hh);
+  const off=r=>(fr+(r-a)/h*(1-fr))*hh,yUp=r=>cy-off(r),yDn=r=>cy+off(r),yRod=fr*hh;
+  /* title and pressure bar */
+  g.font=F15B;g.fillStyle=C.ink;g.textAlign='left';g.textBaseline='alphabetic';g.fillText('Coupe longitudinale',xa,22);
+  const tw=g.measureText('Coupe longitudinale').width;g.font=F13;g.fillStyle=C.mute;g.fillText('rayon dilaté',xa+tw+10,22);
+  g.font=F14;const l0='P₀ = '+fmt(S.P0)+' Pa',l1='P_L = '+fmt(S.PL)+' Pa',w0=g.measureText(l0).width,w1=g.measureText(l1).width;
+  const x0=xa+w0+12,x1=xb-w1-12,lo=Math.min(S.P0,S.PL),hi=Math.max(S.P0,S.PL),pc=p=>hi>lo?mix(C.fluid,C.hot,(p-lo)/(hi-lo)):C.fluid;
+  if(x1>x0){const lg=g.createLinearGradient(x0,0,x1,0);lg.addColorStop(0,pc(S.P0));lg.addColorStop(1,pc(S.PL));g.fillStyle=lg;g.fillRect(x0,34,x1-x0,14);g.strokeStyle=C.line;g.lineWidth=1;g.strokeRect(x0+.5,34.5,x1-x0-1,13);}
+  g.textBaseline='middle';g.fillStyle=C.ink;g.textAlign='right';g.fillText(l0,x0-8,41);g.textAlign='left';g.fillText(l1,x1+8,41);
+  /* walls, fluid, rod */
+  plate(g,xa,yt,pw,14);plate(g,xa,yb-14,pw,14);
+  g.fillStyle=C.fluid;g.fillRect(xa,yT,pw,yUp(a)-yT);g.fillRect(xa,yDn(a),pw,yB-yDn(a));
+  plate(g,xa,cy-yRod,pw,2*yRod);
+  if(brk){g.strokeStyle=C.bg;g.lineWidth=2;for(const dx of[-5,5]){g.beginPath();for(let k=0;k<=8;k++){const y=cy-yRod+2*yRod*k/8,x=xa+pw*0.12+dx+(k%2?7:-7);k?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}g.font=F13;g.fillStyle=C.bg;g.textAlign='left';g.textBaseline='middle';g.fillText('cylindre intérieur pas à l’échelle',xa+pw*0.12+22,cy-yRod/2);}
+  g.strokeStyle=C.bg;g.lineWidth=1;g.setLineDash([12,4,2,4]);g.beginPath();g.moveTo(xa,cy);g.lineTo(xb,cy);g.stroke();dash(g,0);
+  g.font=F13;g.fillStyle=C.mute;g.textAlign='right';g.textBaseline='middle';
+  const rl=[[yT,'R₂'],[yB,'R₂'],[cy,'0']];if(yRod>15)rl.push([yUp(a),'R₁'],[yDn(a),'R₁']);
+  for(const[y,txt]of rl)g.fillText(txt,xa-8,y);
+  g.save();g.beginPath();g.rect(xa,yT,pw,yUp(a)-yT);g.rect(xa,yDn(a),pw,yB-yDn(a));g.clip();
+  if(S.o.tracers){g.fillStyle=C.water;g.globalAlpha=.45;for(const p of P_){const r=a+p[1]*h;g.beginPath();g.arc(xa+p[0]*pw,p[2]>0?yUp(r):yDn(r),2.1,0,2*PI);g.fill();}g.globalAlpha=1;}
+  if(S.o.rmax){const rm=rMax();g.strokeStyle=C.ink;g.globalAlpha=.7;g.lineWidth=1;dash(g,1);for(const y of[yUp(rm),yDn(rm)]){g.beginPath();g.moveTo(xa,y);g.lineTo(xb,y);g.stroke();}dash(g,0);g.globalAlpha=1;g.font=F14;g.textBaseline='bottom';label(g,'r_max = '+fmt(rm)+' mm',xa+8,yUp(rm)-3,'left',C.ink);}
+  if(S.o.arrows){const A=0.2*pw;for(const xs of[xa+.3*pw,xa+.7*pw]){
+    g.strokeStyle=C.mute;g.lineWidth=1;dash(g,1);g.beginPath();g.moveTo(xs,yT);g.lineTo(xs,yB);g.stroke();dash(g,0);
+    for(let j=1;j<=9;j++){const r=a+j*h/10,d=uCur(r)/uR*A;arrow(g,xs,yUp(r),xs+d,C.water,1.6);arrow(g,xs,yDn(r),xs+d,C.water,1.6);}
+    g.strokeStyle=C.water;g.lineWidth=3;path(g,r=>[xs+uCur(r)/uR*A,yUp(r)],a,b,80);path(g,r=>[xs+uCur(r)/uR*A,yDn(r)],a,b,80);}}
+  g.restore();
+  g.font=F13;g.fillStyle=C.mute;g.textBaseline='top';g.textAlign='left';g.fillText('z = 0',xa,yb+8);g.textAlign='right';g.fillText('z = L = '+fmt(S.L)+' m',xb,yb+8);
+  g.textAlign='center';g.fillStyle=C.ink;g.font=F14;g.fillText(gr===0?'pas de différence de pression, pas d’écoulement':(gr>0?'écoulement  →':'←  écoulement')+'     dp/dz = −G = '+fmt(-gr)+' Pa/m',(xa+xb)/2,wide?yb+8:yb+26);
+}
+function drawX(){
+  const{g,W,H}=fit($('cvX'));const a=R1(),b=S.R2,h=b-a,uR=uRef();
+  const ex=W/2,ey=H/2+8,er=Math.max(30,Math.min(W/2-70,H/2-40));
+  g.fillStyle=C.plate;g.beginPath();g.arc(ex,ey,er+12,0,2*PI);g.fill();
+  const rg=g.createRadialGradient(ex,ey,0,ex,ey,er),kk=Math.max(0,Math.min(a/b,1-3/er));
+  for(let i=0;i<=24;i++){const f=Math.min(1,Math.max(0,kk+(1-kk)*i/24));rg.addColorStop(f,mix(C.fluid,C.water,Math.min(1,Math.abs(uCur(a+(f-kk)/(1-kk)*h))/uR)));}
+  rg.addColorStop(0,mix(C.fluid,C.water,0));
+  g.fillStyle=rg;g.beginPath();g.arc(ex,ey,er,0,2*PI);g.fill();
+  g.fillStyle=C.plate;g.beginPath();g.arc(ex,ey,kk*er,0,2*PI);g.fill();
+  if(S.o.rmax&&(1-kk)*er>12){g.strokeStyle=C.ink;g.lineWidth=1.5;dash(g,1);g.beginPath();g.arc(ex,ey,(kk+(rMax()-a)/h*(1-kk))*er,0,2*PI);g.stroke();dash(g,0);}
+  const rad=(ang,len,txt,col)=>{const c=Math.cos(ang),sn=Math.sin(ang);g.strokeStyle=col;g.lineWidth=2;g.beginPath();g.moveTo(ex,ey);g.lineTo(ex+c*len,ey+sn*len);g.stroke();g.fillStyle=col;g.beginPath();g.arc(ex+c*len,ey+sn*len,3,0,2*PI);g.fill();};
+  rad(-PI/4,er,'',C.ink);if(kk*er>4)rad(3*PI/4,kk*er,'',C.bg);
+  g.font=F14;g.textBaseline='middle';
+  label(g,'R₂ = '+fmt(b)+' mm',ex+Math.cos(-PI/4)*(er+18),ey+Math.sin(-PI/4)*(er+18)-4,'left',C.ink);
+  if(kk*er>=44){g.fillStyle=C.bg;g.textAlign='center';g.textBaseline='middle';g.fillText('R₁ = '+fmt(a)+' mm',ex,ey-kk*er*0.45);}
+  else label(g,'R₁ = '+fmt(a)+' mm',ex+Math.cos(3*PI/4)*(er+18),ey+Math.sin(3*PI/4)*(er+18)+4,'right',C.ink);
+}
+
+function plot(id,xr,yr,xl,yl,fx){fx=fx||tk;
+  const{g,W,H}=fit($(id));const L=64,R=14,T=10,B=44,pw=W-L-R,ph=H-T-B;
+  const X=x=>L+(x-xr[0])/(xr[1]-xr[0])*pw,Y=y=>T+ph-(y-yr[0])/(yr[1]-yr[0])*ph;
+  g.font=F13;g.lineWidth=1;
+  g.textAlign='center';g.textBaseline='top';for(const v of ticks(xr[0],xr[1],Math.max(2,Math.floor(pw/(W<520?110:85))))){const x=X(v);g.strokeStyle=C.line;g.beginPath();g.moveTo(x,T);g.lineTo(x,T+ph);g.stroke();g.fillStyle=C.mute;g.fillText(fx(v),x,T+ph+6);}
+  g.textAlign='right';g.textBaseline='middle';for(const v of ticks(yr[0],yr[1],Math.max(2,Math.floor(ph/55)))){const y=Y(v);g.strokeStyle=C.line;g.beginPath();g.moveTo(L,y);g.lineTo(L+pw,y);g.stroke();g.fillStyle=C.mute;g.fillText(tk(v),L-6,y);}
+  g.font=F14;g.fillStyle=C.mute;g.textAlign='center';g.textBaseline='bottom';g.fillText(xl,L+pw/2,H-2);
+  g.save();g.translate(12,T+ph/2);g.rotate(-PI/2);g.textBaseline='middle';g.fillText(yl,0,0);g.restore();
+  g.save();g.beginPath();g.rect(L,T,pw,ph);g.clip();
+  return{g,X,Y,done:()=>g.restore()};
+}
+function zeroLine(g,X,Y,xr){g.strokeStyle=C.ink;g.globalAlpha=.5;g.lineWidth=1;g.beginPath();g.moveTo(X(xr[0]),Y(0));g.lineTo(X(xr[1]),Y(0));g.stroke();g.globalAlpha=1;}
+
+function drawU(){
+  const a=R1(),b=S.R2,gr=G(),xr=[a,b];
+  const fs=[uS];if(S.o.startup&&FD.u)fs.push(uCur);
+  let lo=0,hi=0;for(const f of fs)for(let i=0;i<=60;i++){const v=f(a+(b-a)*i/60)*1e3;lo=Math.min(lo,v);hi=Math.max(hi,v);}
+  const pad=(hi-lo)*0.12||1,yr=[lo<0?lo-pad:0,hi>0?hi+pad:(lo<0?pad*0.3:1)];
+  const{g,X,Y,done}=plot('cvU',xr,yr,'r (mm)','v_z (mm/s)');
+  if(lo<0)zeroLine(g,X,Y,xr);
+  const rm=rMax();
+  g.strokeStyle=C.ink;g.globalAlpha=.5;g.lineWidth=1;g.setLineDash([2,4]);g.beginPath();g.moveTo(X(rm),Y(yr[0]));g.lineTo(X(rm),Y(yr[1]));g.stroke();dash(g,0);g.globalAlpha=1;
+  g.strokeStyle=C.water;g.lineWidth=3;path(g,r=>[X(r),Y(uS(r)*1e3)],a,b,300);
+  if(S.o.startup&&FD.u&&S.t>0){g.strokeStyle=C.hot;g.lineWidth=2.5;path(g,r=>[X(r),Y(uCur(r)*1e3)],a,b,300);}
+  g.fillStyle=C.water;g.beginPath();g.arc(X(rm),Y(uMaxS()*1e3),5,0,2*PI);g.fill();
+  g.font=F14;g.textBaseline='top';label(g,'r_max = '+fmt(rm)+' mm',X(rm)+6,Y(yr[1])+4,'left',C.ink);
+  done();
+}
+function drawT(){
+  const a=R1(),b=S.R2,xr=[a,b],t1=tau(a),t2=tau(b),m=Math.max(Math.abs(t2),Math.min(Math.abs(t1),4*Math.abs(t2)))||1,cl=v=>Math.max(-1.15*m,Math.min(1.15*m,v));
+  const{g,X,Y,done}=plot('cvT',xr,[-1.2*m,1.2*m],'r (mm)','τ_rz (Pa)');
+  zeroLine(g,X,Y,xr);
+  g.strokeStyle=C.k4;g.lineWidth=3;path(g,r=>[X(r),Y(cl(tau(r)))],a,b,300);
+  const rm=rMax();g.fillStyle=C.k4;for(const[x,y]of[[rm,0],[a,cl(t1)],[b,t2]]){g.beginPath();g.arc(X(x),Y(y),5,0,2*PI);g.fill();}
+  g.font=F14;g.textBaseline='bottom';label(g,'τ = 0 en r_max',X(rm)+8,Y(0)-6,'left',C.ink);
+  g.textBaseline='middle';label(g,'τ(R₁) = '+fmt(t1)+' Pa',X(a)+10,Y(cl(t1))+(t1>0?14:-14),'left',C.ink);label(g,'τ(R₂) = '+fmt(t2)+' Pa',X(b)-10,Y(t2)+(t2>0?14:-14),'right',C.ink);
+  done();
+}
+
+function drawPl(){
+  const a=R1(),b=S.R2,h=b-a,up=(h*1e-3)**2/8,f=x=>shape(a+x*h)/up,xm=(rMax()-a)/h,ym=Math.max(1,f(xm))*1.12;
+  const{g,X,Y,done}=plot('cvPl',[0,1],[0,ym],'ξ = (r − R₁)/(R₂ − R₁)','v_z / (G h²/8μ)');
+  {g.strokeStyle=C.ink;g.lineWidth=2;g.globalAlpha=.75;dash(g,1);path(g,x=>[X(x),Y(4*x*(1-x))],0,1);dash(g,0);g.globalAlpha=1;}
+  g.strokeStyle=C.water;g.lineWidth=3;path(g,x=>[X(x),Y(f(x))],0,1,300);
+  g.fillStyle=C.water;g.beginPath();g.arc(X(xm),Y(f(xm)),5,0,2*PI);g.fill();
+  done();
+  const qp=2*PI*((a+b)/2*1e-3)*(h*1e-3)**3/12;
+  $('rPl').innerHTML=[['h / R̄',fmt(h/((a+b)/2))],['Q / Q_plan',(qHat()/qp).toFixed(3).replace('.',',')],['Maximum en ξ',xm.toFixed(3).replace('.',',')]].map(([x,y])=>`<div><dt>${x}</dt><dd>${y}</dd></div>`).join('');
+}
+function drawPi(){
+  const a=R1(),b=S.R2,k=a/b,up=(b*1e-3)**2/4,f=x=>shape(x*b)/up;
+  const{g,X,Y,done}=plot('cvPi',[0,1],[0,1.12],'r / R₂','v_z / (G R₂²/4μ)');
+  g.fillStyle=C.plate;g.globalAlpha=.25;g.fillRect(X(0),Y(1.12),Math.max(2,X(k)-X(0)),Y(0)-Y(1.12));g.globalAlpha=1;
+  if(X(k)-X(0)>40){g.font=F14;g.textBaseline='bottom';label(g,'cylindre',X(k/2),Y(0)-6,'center',C.ink);}
+  {g.strokeStyle=C.ink;g.lineWidth=2;g.globalAlpha=.75;dash(g,1);path(g,x=>[X(x),Y(1-x*x)],0,1);dash(g,0);g.globalAlpha=1;}
+  g.strokeStyle=C.water;g.lineWidth=3;g.beginPath();g.moveTo(X(0),Y(0));g.lineTo(X(k),Y(0));g.stroke();
+  path(g,s=>{const x=Math.exp(Math.log(k)+(0-Math.log(k))*s);return[X(x),Y(f(x))];},0,1,400);
+  done();
+  $('rPi').innerHTML=[['R₁ / R₂',fmt(k)],['Q / Q_conduite',(qHat()/(PI*(b*1e-3)**4/8)).toFixed(3).replace('.',',')],['1 / ln(R₂/R₁)',fmt(1/Math.log(1/k))]].map(([x,y])=>`<div><dt>${x}</dt><dd>${y}</dd></div>`).join('');
+}
+const tkLog=v=>Math.abs(v-Math.round(v))<1e-9?(Math.round(v)===0?'1':'10'+[...String(Math.round(v))].map(c=>SUP[c]).join('')):fmt(10**v);
+function drawLn(){
+  if(!$('adv').open)return;
+  const a=R1(),b=S.R2,k=a/b,lk=Math.log10(k),xr=[-9.5,0];
+  const{g,X,Y,done}=plot('cvLn',xr,[-1.08,0.1],'r / R₂ (échelle log)','(v_z − v_conduite) / (G R₂²/4μ)',tkLog);
+  zeroLine(g,X,Y,xr);
+  g.font=F14;g.textBaseline='bottom';label(g,'profil en conduite',X(-9.3),Y(0)-4,'left',C.ink);
+  g.strokeStyle=C.mute;g.lineWidth=1.5;g.globalAlpha=.55;
+  for(let j=1;j<=9;j++){const kk=10**-j;g.beginPath();g.moveTo(X(-j),Y(-(1-kk*kk)));g.lineTo(X(0),Y(0));g.stroke();}
+  g.globalAlpha=1;
+  const x0=Math.max(lk,xr[0]),y0=-(1-k*k)*(1-(x0-lk)/(0-lk));
+  g.strokeStyle=C.water;g.lineWidth=3.5;g.beginPath();g.moveTo(X(x0),Y(y0));g.lineTo(X(0),Y(0));g.stroke();
+  if(lk>=xr[0]){g.fillStyle=C.hot;g.beginPath();g.arc(X(lk),Y(-(1-k*k)),6,0,2*PI);g.fill();const yy=Y(-(1-k*k));if(X(lk)-X(xr[0])>120){g.textBaseline='middle';label(g,'adhérence en R₁',X(lk)-12,yy,'right',C.ink);}else{g.textBaseline='bottom';label(g,'adhérence en R₁',X(lk)+10,yy-10,'left',C.ink);}}
+  done();
+  const am=a*1e-3,bm=b*1e-3,lg=Math.log(b/a),F1=PI*G()/2*((bm*bm-am*am)/lg-2*am*am),share=((bm*bm-am*am)/lg-2*am*am)/(2*(bm*bm-am*am));
+  $('rLn').innerHTML=[['Pente par unité de ln r',fmt((1-k*k)/Math.log(1/k))],['Frottement intérieur, par mètre',fmt(F1)+' N/m'],['Part du frottement total',(share*100).toFixed(1).replace('.',',')+' %']].map(([x,y])=>`<div><dt>${x}</dt><dd>${y}</dd></div>`).join('');
+}
+function readouts(){
+  const Q=flowQ(),A=area(),ub=Q/A,Dh=2*gapM(),Re=S.rho*Math.abs(ub)*Dh/S.mu,a=R1(),b=S.R2;
+  const r=[['Débit Q',fQ(Q)],['Vitesse débitante',fV(ub)],['Vitesse maximale',fV(uMaxS())],['r_max',fmt(rMax())+' mm'],['Reynolds, D_h = 2(R₂ − R₁)',fmt(Re)],['Frottement en R₁',fmt(Math.abs(tau(a)))+' Pa'],['Frottement en R₂',fmt(Math.abs(tau(b)))+' Pa']];
+  if(S.o.startup)r.unshift(['Temps t',fmt(S.t)+' s'],['t / t_d, t_d = (R₂ − R₁)²/ν',fmt(S.t/tD())]);
+  $('read').innerHTML=r.map(([x,y])=>`<div><dt>${x}</dt><dd>${y}</dd></div>`).join('');
+  const Fp=(S.P0-S.PL)*A,Fw=2*PI*S.L*(a*1e-3*tau(a)-b*1e-3*tau(b));
+  $('fbal').textContent=`Bilan des forces sur le fluide : pression (P₀ − P_L)·π(R₂² − R₁²) = ${fmt(Fp)} N, frottement sur les deux parois 2πL(R₁τ₁ + R₂τ₂) = ${fmt(Fw)} N.`;
+  const Le=0.05*Re*Dh,w=[];
+  if(Re>2000)w.push(`Re ≈ ${fmt(Re)} dépasse environ 2000 : l’écoulement réel serait sans doute turbulent. La solution laminaire reste affichée.`);
+  if(Le>0.1*S.L)w.push(`Longueur d’établissement ≈ 0,05 Re D_h ≈ ${fmt(Le)} m, non négligeable devant L : l’écoulement n’est pas établi sur une bonne partie de la longueur.`);
+  $('warn').textContent=w.join(' ');
+  $('scrub').disabled=!S.o.startup;
+  if(document.activeElement!==$('scrub'))$('scrub').value=Math.round(1000*Math.min(1,S.t/tEnd()));
+}
+function draw(){drawMain();drawX();drawU();drawT();drawPl();drawPi();drawLn();readouts();}
+
+/* text */
+const EQ=[
+['Vitesse','\\mathbf v=v_z(r)\\,\\mathbf e_z,\\quad p=p(z)','v = v_z(r) e_z,  p = p(z)'],
+['Équation','\\dfrac{1}{r}\\dfrac{d}{dr}\\!\\left(r\\dfrac{dv_z}{dr}\\right)=-\\dfrac{G}{\\mu},\\quad G=\\dfrac{P_0-P_L}{L}','(1/r) d/dr (r dv_z/dr) = −G/μ,  G = (P₀ − P_L)/L'],
+['Parois','v_z(R_1)=v_z(R_2)=0','v_z(R₁) = v_z(R₂) = 0'],
+['Solution','v_z=\\dfrac{G}{4\\mu}\\left[R_2^2-r^2+(R_2^2-R_1^2)\\dfrac{\\ln(r/R_2)}{\\ln(R_2/R_1)}\\right]','v_z = G/(4μ) [R₂² − r² + (R₂² − R₁²) ln(r/R₂)/ln(R₂/R₁)]'],
+['Maximum','r_m^2=\\dfrac{R_2^2-R_1^2}{2\\ln(R_2/R_1)}','r_m² = (R₂² − R₁²) / (2 ln(R₂/R₁))'],
+['Débit','Q=\\dfrac{\\pi G}{8\\mu}\\left[R_2^4-R_1^4-\\dfrac{(R_2^2-R_1^2)^2}{\\ln(R_2/R_1)}\\right]','Q = πG/(8μ) [R₂⁴ − R₁⁴ − (R₂² − R₁²)²/ln(R₂/R₁)]'],
+['Démarrage','\\rho\\dfrac{\\partial v_z}{\\partial t}=G+\\mu\\dfrac{1}{r}\\dfrac{\\partial}{\\partial r}\\!\\left(r\\dfrac{\\partial v_z}{\\partial r}\\right)','ρ ∂v_z/∂t = G + μ (1/r) ∂/∂r (r ∂v_z/∂r)']];
+const STEPS=[
+['1. Hypothèses','Écoulement stationnaire, laminaire, incompressible, établi, axisymétrique et sans rotation autour de l’axe. Seule la vitesse axiale est non nulle et la continuité est vérifiée.',[['\\mathbf v=v_z(r)\\,\\mathbf e_z','v = v_z(r) e_z']]],
+['2. Pression','La projection sur r donne ∂p/∂r = 0 : p ne dépend que de z. Comme v_z ne dépend que de r, dp/dz est constant.',[['\\dfrac{dp}{dz}=-\\dfrac{P_0-P_L}{L}=-G','dp/dz = −(P₀ − P_L)/L = −G']]],
+['3. Projection sur l’axe','Les forces de pression équilibrent les forces visqueuses. L’inertie est nulle car v_z ne varie pas selon z.',[['\\dfrac{1}{r}\\dfrac{d}{dr}\\!\\left(r\\dfrac{dv_z}{dr}\\right)=-\\dfrac{G}{\\mu}','(1/r) d/dr (r dv_z/dr) = −G/μ']]],
+['4. Première intégration','On multiplie par r et on intègre.',[['r\\dfrac{dv_z}{dr}=-\\dfrac{G r^2}{2\\mu}+C_1','r dv_z/dr = −G r²/(2μ) + C₁']]],
+['5. Seconde intégration','En conduite, on élimine le terme en ln r, infini sur l’axe. Ici, r = 0 est dans le cylindre intérieur : on le garde.',[['v_z=-\\dfrac{G r^2}{4\\mu}+C_1\\ln r+C_2','v_z = −G r²/(4μ) + C₁ ln r + C₂']]],
+['6. Adhérence aux deux parois','v_z(R₁) = v_z(R₂) = 0 fixe les deux constantes.',[['C_1=\\dfrac{G\\,(R_2^2-R_1^2)}{4\\mu\\ln(R_2/R_1)}','C₁ = G(R₂² − R₁²) / (4μ ln(R₂/R₁))'],['v_z=\\dfrac{G}{4\\mu}\\left[R_2^2-r^2+(R_2^2-R_1^2)\\dfrac{\\ln(r/R_2)}{\\ln(R_2/R_1)}\\right]','v_z = G/(4μ) [R₂² − r² + (R₂² − R₁²) ln(r/R₂)/ln(R₂/R₁)]']]],
+['7. Maximum et contrainte de cisaillement','La vitesse est maximale là où la contrainte s’annule.',[['\\tau_{rz}=\\mu\\dfrac{dv_z}{dr}=\\dfrac{G}{4}\\left[\\dfrac{R_2^2-R_1^2}{r\\ln(R_2/R_1)}-2r\\right]','τ_rz = μ dv_z/dr = (G/4) [(R₂² − R₁²)/(r ln(R₂/R₁)) − 2r]'],['r_m^2=\\dfrac{R_2^2-R_1^2}{2\\ln(R_2/R_1)}','r_m² = (R₂² − R₁²) / (2 ln(R₂/R₁))']]],
+['8. Débit et bilan des forces','On intègre sur la section. La force de pression sur le fluide équilibre le frottement des deux parois.',[['Q=\\int_{R_1}^{R_2}2\\pi r\\,v_z\\,dr=\\dfrac{\\pi G}{8\\mu}\\left[R_2^4-R_1^4-\\dfrac{(R_2^2-R_1^2)^2}{\\ln(R_2/R_1)}\\right]','Q = ∫ 2πr v_z dr = πG/(8μ) [R₂⁴ − R₁⁴ − (R₂² − R₁²)²/ln(R₂/R₁)]'],['(P_0-P_L)\\,\\pi(R_2^2-R_1^2)=2\\pi L\\,(R_1\\tau_1+R_2\\tau_2)','(P₀ − P_L) π(R₂² − R₁²) = 2πL (R₁τ₁ + R₂τ₂)']]],
+['9. Cas limites','Un cylindre fin compte encore, car son effet ne décroît que comme 1/ln(R₂/R₁). Un faible espace redonne le Poiseuille plan.',[['R_1\\to0:\\ v_z\\to\\dfrac{G}{4\\mu}(R_2^2-r^2)','R₁ → 0:  v_z → G(R₂² − r²)/(4μ)'],['R_1\\to R_2:\\ v_z\\to\\dfrac{G}{2\\mu}(r-R_1)(R_2-r)','R₁ → R₂:  v_z → G(r − R₁)(R₂ − r)/(2μ)']]]];
+function mathInto(d,tex,txt){try{if(window.katex)katex.render(tex,d,{output:'mathml',throwOnError:false});else d.textContent=txt;}catch(e){d.textContent=txt;}}
+function renderText(){
+  for(const[lab,tex,txt]of EQ){const row=document.createElement('div');row.className='eqr';const sp=document.createElement('span');sp.textContent=lab;const d=document.createElement('div');mathInto(d,tex,txt);row.append(sp,d);$('eq').append(row);}
+  for(const[h,p,eqs]of STEPS){const li=document.createElement('li'),h4=document.createElement('h4'),pp=document.createElement('p');h4.textContent=h;pp.textContent=p;li.append(h4,pp);for(const[tex,txt]of eqs){const d=document.createElement('div');d.className='m';mathInto(d,tex,txt);li.append(d);}$('steps').append(li);}
+}
+
+/* controls */
+function syncInputs(){
+  $('mu').value=Math.log10(S.mu);$('omu').textContent=fmt(S.mu)+' Pa·s';
+  if(document.activeElement!==$('rho'))$('rho').value=+S.rho.toPrecision(4);
+  for(const x of['b']){$('R1'+x).value=Math.log10(S.R1);$('R2'+x).value=Math.log10(S.R2);$('oR1'+x).textContent=fmt(S.R1)+' mm';$('oR2'+x).textContent=fmt(S.R2)+' mm';}
+  $('lockb').checked=S.lock;
+  $('L').value=Math.log10(S.L);$('oL').textContent=fmt(S.L)+' m';
+  if(document.activeElement!==$('P0'))$('P0').value=S.P0;if(document.activeElement!==$('PL'))$('PL').value=S.PL;
+  $('speed').value=Math.log10(S.speed);$('ospeed').textContent=fmt(S.speed)+' s';
+  dirty=true;
+}
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function autoFit(){S.speed=clamp(tEnd()/10,1e-4,1e4);}
+function reset(){S.t=0;fdReset();seedTracers();limited=false;dirty=true;}
+function setPlay(p){S.playing=p;$('play').textContent=p?'Pause':'Lecture';$('play').setAttribute('aria-pressed',String(p));}
+function step(){setPlay(false);if(S.o.startup){S.t+=tEnd()/60;syncFD();}moveTracers(1/15);dirty=true;}
+function onPhys(rescale){if(S.auto&&rescale)autoFit();if(S.o.startup)reset();else fdReset();syncInputs();}
+const RMIN=1e-6,RMAX=10**3.3,GAPMIN=0.002;
+function setR1(v){const h=S.R2-S.R1;S.R1=Math.min(Math.max(v,RMIN),RMAX*(1-GAPMIN));if(S.lock)S.R2=Math.min(RMAX,S.R1+h);if(S.R2<S.R1*(1+GAPMIN))S.R2=S.R1*(1+GAPMIN);if(S.R2>RMAX){S.R2=RMAX;}if(S.R1>=S.R2)S.R1=S.R2*(1-GAPMIN);}
+function setR2(v){const h=S.R2-S.R1;S.R2=Math.min(Math.max(v,0.1),RMAX);if(S.lock)S.R1=Math.max(RMIN,S.R2-h);if(S.R1>S.R2*(1-GAPMIN))S.R1=S.R2*(1-GAPMIN);}
+function goSweep(r1,r2){sweep={a:[Math.log(S.R1),Math.log(S.R2)],b:[Math.log(r1),Math.log(r2)],p:0};}
+function fs(){const el=document.querySelector('.stage');try{if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});}catch(e){}}
+
+$('play').addEventListener('click',()=>setPlay(!S.playing));
+$('reset').addEventListener('click',()=>reset());
+$('step').addEventListener('click',step);
+$('fs').addEventListener('click',fs);
+$('scrub').addEventListener('input',e=>{setPlay(false);S.t=+e.target.value/1000*tEnd();syncFD();dirty=true;});
+$('fluid').addEventListener('change',e=>{const f=FLUIDS[e.target.value];if(f){S.mu=f[0];S.rho=f[1];}onPhys(true);});
+$('mu').addEventListener('input',e=>{S.mu=10**+e.target.value;$('fluid').value='custom';onPhys(true);});
+$('rho').addEventListener('input',e=>{const v=+e.target.value;if(v>0){S.rho=v;$('fluid').value='custom';onPhys(true);}});
+for(const x of['b']){
+  $('R1'+x).addEventListener('input',e=>{sweep=null;setR1(10**+e.target.value);onPhys(true);});
+  $('R2'+x).addEventListener('input',e=>{sweep=null;setR2(10**+e.target.value);onPhys(true);});
+}
+for(const id of['lockb'])$(id).addEventListener('change',e=>{S.lock=e.target.checked;syncInputs();});
+$('swPlane').addEventListener('click',()=>{setCmp('plane');const h=S.R2-S.R1,r1=Math.min(500*h,RMAX-h);goSweep(r1,r1+h);});
+$('swPipe').addEventListener('click',()=>{setCmp('pipe');const r2=S.R2>100?10:S.R2;goSweep(Math.max(RMIN,r2*1e-6),r2);});
+$('adv').addEventListener('toggle',()=>{dirty=true;});
+function setCmp(v){S.cmp=v;$('c_'+v).checked=true;$('vcPl').hidden=v!=='plane';$('vcPi').hidden=v!=='pipe';dirty=true;}
+for(const v of['plane','pipe'])$('c_'+v).addEventListener('change',e=>{if(e.target.checked)setCmp(v);});
+$('swBack').addEventListener('click',()=>goSweep(5,10));
+$('L').addEventListener('input',e=>{S.L=10**+e.target.value;onPhys(false);});
+$('P0').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(isFinite(v)){S.P0=v;onPhys(false);}});
+$('PL').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(isFinite(v)){S.PL=v;onPhys(false);}});
+$('speed').addEventListener('input',e=>{S.speed=10**+e.target.value;syncInputs();});
+$('auto').addEventListener('change',e=>{S.auto=e.target.checked;if(S.auto)onPhys(true);});
+for(const k of['startup','arrows','rmax','tracers'])$('o_'+k).addEventListener('change',e=>{S.o[k]=e.target.checked;if(k==='startup'){reset();}dirty=true;});
+addEventListener('keydown',e=>{
+  const tg=e.target.tagName;if(tg==='INPUT'||tg==='SELECT'||tg==='TEXTAREA'||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key===' '){if(tg==='BUTTON')return;e.preventDefault();setPlay(!S.playing);}
+  else if(e.key==='r'||e.key==='R')reset();
+  else if(e.key==='ArrowRight'){e.preventDefault();step();}
+  else if(e.key==='f'||e.key==='F')fs();
+});
+const roFig=new ResizeObserver(()=>{dirty=true;});for(const c of document.querySelectorAll('.fig'))roFig.observe(c);
+const moTheme=new MutationObserver(readColors);moTheme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors);
+document.addEventListener('fullscreenchange',()=>{dirty=true;$('fs').textContent=document.fullscreenElement?'Quitter le plein écran':'Plein écran';});
+
+let last=performance.now(),rd=0;
+function loop(now){
+  const dt=Math.min(0.05,Math.max(0,(now-last)/1000));last=now;
+  if(S.playing){
+    if(S.o.startup){S.t+=dt*S.speed;fdAdvance(S.t);}
+    moveTracers(dt);dirty=true;
+  }
+  if(sweep){sweep.p=Math.min(1,sweep.p+dt/5);const e=sweep.p<.5?2*sweep.p**2:1-((-2*sweep.p+2)**2)/2;S.R1=Math.exp(sweep.a[0]+(sweep.b[0]-sweep.a[0])*e);S.R2=Math.exp(sweep.a[1]+(sweep.b[1]-sweep.a[1])*e);if(S.R1>=S.R2*(1-GAPMIN))S.R1=S.R2*(1-GAPMIN);onPhys(true);if(sweep.p>=1)sweep=null;}
+  if(dirty){dirty=false;try{drawMain();drawX();if(sweep||!S.playing||!S.o.startup||(rd=(rd+1)%3)===0){drawU();drawT();drawPl();drawPi();drawLn();readouts();}}catch(err){console.error(err);}}
+  requestAnimationFrame(loop);
+}
+
+readColors();
+$('fluid').value='water';
+renderText();autoFit();reset();syncInputs();
+
+setPlay(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
