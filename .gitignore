@@ -4,3 +4,6 @@ docs/build
 sandbox
 # Drawn by docs/build_figures.py
 docs/source/_static/figures
+# Exported by docs/build_notebooks.py
+docs/source/_static/notebooks
+__marimo__

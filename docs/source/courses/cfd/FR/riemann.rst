@@ -56,6 +56,10 @@ Trois ondes se propagent :
 
 *Tube à choc de 0 à 10 ms : solution exacte et schéma de Godunov.*
 
+`Tube à choc avec curseurs <../../../_static/notebooks/shock_tube/index.html>`_ : rapports de
+pression et de masse volumique, flux, ordre, maillage et CFL au choix. Le calcul se fait
+dans le navigateur, l'ouverture prend quelques dizaines de secondes.
+
 L'information se propage donc dans les deux sens. Un décentrement selon le seul signe de la
 vitesse ne suffit plus : il faut séparer les ondes.
 
