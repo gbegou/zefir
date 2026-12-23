@@ -28,7 +28,7 @@ for idx, (beta, title) in enumerate(corner_cases):
     # Create grid (only first quadrant for corner flows)
     x = np.linspace(0, 2, 100)
     y = np.linspace(0, 2, 100)
-    X, Y = np.meshgrid(x, y, indexing='ij')
+    X, Y = np.meshgrid(x, y)
     Z = X + 1j * Y
     
     velocity = flow.velocity(Z)

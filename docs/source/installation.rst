@@ -4,7 +4,7 @@ Installation
 Requirements
 ------------
 
-- Python 3.8 or higher
+- Python 3.10 or higher
 - NumPy >= 1.20
 - Matplotlib >= 3.5
 - PySide6 >= 6.0
@@ -16,7 +16,7 @@ Installing from Source
 
 .. code-block:: bash
 
-   git clone https://gitlab.com/gbegou/zefir.git
+   git clone https://github.com/gbegou/zefir.git
    cd zefir
 
 2. Install in development mode:
@@ -47,12 +47,6 @@ You can also test programmatically:
 .. code-block:: bash
 
    python -c "from zefir.gui.potential import PotentialFlowGUI; print('Installation successful!')"
-
-Or run the test script:
-
-.. code-block:: bash
-
-   python sandbox/test_gui.py
 
 Command-Line Interface
 ----------------------

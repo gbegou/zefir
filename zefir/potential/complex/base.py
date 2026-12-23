@@ -85,12 +85,10 @@ class ComplexPotential:
     ...         self._param = param
     ...     def __call__(self, z, deriv=0):
     ...         return self._param * z
-    >>> # Example with transformation
+    >>> # The same flow seen through a Joukowski transform
     >>> from zefir.potential import JoukowskiTransform
-    >>> flow = MyFlow(param=1.0)
-    >>> joukowsky = JoukowskiTransform(center_offset=0.8)
-    >>> z = np.array([1+0j, 2+0j])
-    >>> z_transformed = joukowsky.transform(z)
+    >>> flow = JoukowskiTransform(MyFlow(param=1.0), c=0.8)
+    >>> potential = flow(np.array([3+0j, 2+1j]))
     """
     
     metadata = FlowMetadata("ComplexPotential", {})
@@ -152,7 +150,7 @@ class ComplexPotential:
         """
         dfdz = self(z, deriv=1)
         if frame == FrameType.CYLINDRICAL:
-            dfdz *= np.exp(np.angle(z))
+            dfdz = dfdz * np.exp(1j * np.angle(z))
         return np.conjugate(dfdz)
     
     def get_parameters(self) -> dict:
@@ -218,8 +216,8 @@ class ComplexPotential:
             
         See Also
         --------
-        JoukowskiTransform : A concrete implementation of coordinate transformation
-            for converting cylinder flow to airfoil flow.
+        JoukowskiTransform : Flow around an airfoil, built from the flow
+            around a cylinder.
             
         Examples
         --------
@@ -229,12 +227,6 @@ class ComplexPotential:
         >>> z_transformed = flow.transform(z)
         >>> np.allclose(z, z_transformed)
         True
-        
-        Using Joukowski transformation:
-        >>> from zefir.potential import JoukowskiTransform
-        >>> joukowsky = JoukowskiTransform(center_offset=0.8)
-        >>> z = np.array([2+0j, 1+1j])
-        >>> z_transformed = joukowsky.transform(z)
         """
         # Default: identity transformation
         return z

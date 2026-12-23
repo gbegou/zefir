@@ -10,24 +10,12 @@ ZEFIR uses **pytest** as its testing framework. Tests are organized in subpackag
 
 ```
 zefir/
-├── zefir/
-│   └── potential/
-│       ├── flows/
-│       │   └── tests/
-│       │       ├── __init__.py
-│       │       ├── test_base.py
-│       │       ├── test_uniform.py
-│       │       ├── test_source.py
-│       │       ├── test_doublet.py
-│       │       ├── test_vortex.py
-│       │       ├── test_power.py
-│       │       ├── test_superposition.py
-│       │       └── README.md
-│       └── gui/
-│           └── tests/
-│               ├── __init__.py
-│               ├── test_main_window.py
-│               └── README.md
+├── potential/
+│   └── complex/
+│       └── tests/          potential flows and Joukowski transform
+└── gui/
+    └── potential/
+        └── tests/          potential flow window
 ```
 
 ## Running Tests
@@ -35,43 +23,43 @@ zefir/
 ### Run All Tests
 ```bash
 # From project root
-pytest zefir/potential -v
+pytest
 ```
 
 ### Run Specific Test Suite
 ```bash
 # Flow tests only
-pytest zefir/potential/flows/tests -v
+pytest zefir/potential/complex/tests -v
 
-# GUI tests only (non-visual)
-pytest zefir/potential/gui/tests -v -k "not test_gui_creation"
+# GUI tests only
+pytest zefir/gui/potential/tests -v
 ```
 
 ### Run Specific Test File
 ```bash
-pytest zefir/potential/flows/tests/test_uniform.py -v
+pytest zefir/potential/complex/tests/test_uniform.py -v
 ```
 
 ### Run Specific Test
 ```bash
-pytest zefir/potential/flows/tests/test_uniform.py::TestUniformFlow::test_creation -v
+pytest zefir/potential/complex/tests/test_uniform.py::TestUniformFlow::test_creation -v
 ```
 
 ### Run with Coverage
 ```bash
-pytest zefir/potential/flows/tests --cov=zefir.potential.complex --cov-report=html
+pytest zefir/potential/complex/tests --cov=zefir.potential.complex --cov-report=html
 ```
 
 Then open `htmlcov/index.html` in your browser.
 
 ### Run with Verbose Output
 ```bash
-pytest zefir/potential -v --tb=short
+pytest --tb=short
 ```
 
 ### Run with Test Time Measurement
 ```bash
-pytest zefir/potential --durations=10
+pytest --durations=10
 ```
 
 ## Test Configuration
@@ -92,7 +80,7 @@ filterwarnings = [
 
 ## Test Categories
 
-### Flow Tests (`zefir/potential/flows/tests/`)
+### Flow Tests (`zefir/potential/complex/tests/`)
 
 Tests for potential flow implementations:
 
@@ -114,38 +102,20 @@ Each test file covers:
 - ✅ Invalid derivative levels
 - ✅ Transform methods (for JoukowskiTransform)
 
-### GUI Tests (`zefir/potential/gui/tests/`)
+### GUI Tests (`zefir/gui/potential/tests/`)
 
-Tests for GUI components (non-visual):
+Tests for GUI components:
 
 - **test_main_window.py**: GUI initialization, imports, and logic
 
-**Note**: Qt-dependent visual tests are skipped in CI/CD and marked with `@pytest.mark.skip`.
+**Note**: these tests open the window without a display, through the Qt `offscreen` platform (see `conftest.py`).
 
 ## Continuous Integration
 
-Tests are automatically run on every push to the main branch via GitLab CI/CD.
+GitHub Actions runs two workflows on every pull request and on every push to `main`:
 
-### CI/CD Pipeline
-
-See `.gitlab-ci.yml` for the complete configuration:
-
-1. **Test Stage**: Runs all pytest tests
-2. **Docs Stage**: Builds Sphinx documentation
-3. **Deploy Stage**: Deploys documentation to GitLab Pages
-
-### CI/CD Commands
-
-```yaml
-# Install dependencies
-pip install -e .[dev]
-
-# Run tests
-python -m pytest zefir/potential/flows/tests -v --tb=short --cov=zefir.potential.complex
-
-# Run GUI tests (skip Qt tests)
-python -m pytest zefir/potential/gui/tests -v -k "not test_gui_creation"
-```
+1. `.github/workflows/tests.yml`: tests, `zefir` command and examples, on Python 3.10 and 3.13
+2. `.github/workflows/docs.yml`: builds the documentation, and publishes it on GitHub Pages from `main`
 
 ## Writing New Tests
 
@@ -188,7 +158,6 @@ class TestUniformFlow:
 4. **Use pytest fixtures for common setup**
 5. **Test edge cases and error conditions**
 6. **Use `np.testing.assert_*` for numerical comparisons**
-7. **Mark Qt tests with `@pytest.mark.skip`**
 
 ## Coverage
 
@@ -196,13 +165,13 @@ Run coverage reports:
 
 ```bash
 # HTML coverage
-pytest zefir/potential/flows/tests --cov=zefir.potential.complex --cov-report=html
+pytest zefir/potential/complex/tests --cov=zefir.potential.complex --cov-report=html
 
 # Terminal coverage
-pytest zefir/potential/flows/tests --cov=zefir.potential.complex --cov-report=term-missing
+pytest zefir/potential/complex/tests --cov=zefir.potential.complex --cov-report=term-missing
 
 # XML coverage (for CI/CD)
-pytest zefir/potential/flows/tests --cov=zefir.potential.complex --cov-report=xml:coverage.xml
+pytest zefir/potential/complex/tests --cov=zefir.potential.complex --cov-report=xml:coverage.xml
 ```
 
 ## Troubleshooting
@@ -214,9 +183,9 @@ pip install -e .
 ```
 
 ### Qt Test Failures
-GUI tests that require Qt will be skipped in headless environments. Use:
+On a Linux machine without a desktop, Qt needs a few system libraries:
 ```bash
-pytest -k "not test_gui_creation"
+sudo apt-get install libegl1 libgl1 libxkbcommon0 libdbus-1-3 libfontconfig1
 ```
 
 ### Coverage Warnings
@@ -228,7 +197,7 @@ When adding new flow classes or features:
 1. Create corresponding test file in the appropriate `tests/` directory
 2. Write tests for all public methods
 3. Test edge cases and error conditions
-4. Run all tests: `pytest zefir/potential -v`
+4. Run all tests: `pytest`
 5. Check coverage: `pytest --cov=zefir.potential`
 
 Ensure all tests pass before committing!

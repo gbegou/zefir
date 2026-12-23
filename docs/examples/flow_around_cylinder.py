@@ -14,8 +14,8 @@ from zefir.potential import UniformFlow, DoubletFlow, PotentialSuperposition
 U_inf = 1.0  # Free stream velocity
 R = 1.0      # Cylinder radius
 
-# For flow around cylinder: K = U_inf * R^2
-doublet_strength = U_inf * R**2
+# For flow around cylinder: K = 2 pi U_inf R^2
+doublet_strength = 2 * np.pi * U_inf * R**2
 
 # Create flows
 uniform = UniformFlow(infinite_velocity=(U_inf, 0.0))
@@ -27,7 +27,7 @@ flow = PotentialSuperposition([uniform, doublet])
 # Create grid (avoid the cylinder interior)
 x = np.linspace(-2.5, 2.5, 200)
 y = np.linspace(-2.5, 2.5, 200)
-X, Y = np.meshgrid(x, y, indexing='ij')
+X, Y = np.meshgrid(x, y)
 Z = X + 1j * Y
 
 # Mask interior of cylinder

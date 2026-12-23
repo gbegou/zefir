@@ -57,7 +57,7 @@ Visualization Panel
 Log Console
 ~~~~~~~~~~~
 
-.. autoclass:: zefir.gui.potential.log_widget.LogConsole
+.. autoclass:: zefir.gui.potential.log_widget.LogWidget
    :members:
    :undoc-members:
    :show-inheritance:
@@ -101,7 +101,7 @@ Example: Adding a New Flow Type
 
 To add a new flow type:
 
-1. Create a new module in ``zefir/potential/flows/``
+1. Create a new module in ``zefir/potential/complex/``
 2. Define the flow class with metadata:
 
 .. code-block:: python
@@ -128,7 +128,7 @@ To add a new flow type:
            # Implement your flow
            pass
 
-3. Import it in ``zefir/potential/flows/__init__.py``
+3. Import it in ``zefir/potential/complex/__init__.py``
 4. Add to ``FLOW_TYPES`` in ``FlowListManager``
 
 The GUI will automatically create appropriate input widgets based on the metadata.

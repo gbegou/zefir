@@ -10,7 +10,6 @@ Chapitre 3 — Pertes de charge dans les conduites
 .. toctree::
    :maxdepth: 2
 
-   introduction
    darcy-weisbach
    pertes-regulieres
    coefficient-energie-cinetique

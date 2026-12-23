@@ -71,7 +71,7 @@ Superposition
 GUI Components
 --------------
 
-.. automodule:: zefir.potential.gui
+.. automodule:: zefir.gui.potential
    :members:
    :undoc-members:
    :show-inheritance:

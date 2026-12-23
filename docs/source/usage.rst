@@ -114,7 +114,7 @@ Switch between different visualization modes using the radio buttons in the righ
 
 - **Streamlines**: Shows lines of constant stream function (ψ)
 - **Potential Lines**: Shows lines of constant potential (φ)
-- **Velocity Magnitude**: Color-coded plot of |V|
+- **Velocity Magnitude**: Color-coded plot of \|V\|
 - **Pressure Coefficient**: Color-coded plot of Cp = 1 - (V/V∞)²
 
 Log Console
@@ -217,4 +217,4 @@ The GUI automatically connects to the logging system and displays messages in th
 Examples
 --------
 
-See the ``sandbox/`` directory for example scripts demonstrating various flow configurations.
+See the ``docs/examples/`` directory for example scripts demonstrating various flow configurations.

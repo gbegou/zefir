@@ -1,7 +1,5 @@
 """Tests for GUI main window (headless tests)."""
 
-import pytest
-from unittest.mock import MagicMock, patch
 
 
 class TestPotentialFlowGUI:
@@ -9,19 +7,18 @@ class TestPotentialFlowGUI:
     
     def test_import(self):
         """Test that GUI can be imported."""
-        from zefir.potential.gui import PotentialFlowGUI
+        from zefir.gui.potential import PotentialFlowGUI
         assert PotentialFlowGUI is not None
     
     def test_main_function(self):
         """Test that main function exists."""
-        from zefir.potential.gui import main
+        from zefir.gui.potential import main
         assert callable(main)
     
-    @pytest.mark.skip(reason="Requires Qt platform")
     def test_gui_creation(self):
         """Test GUI creation (requires Qt)."""
         from PySide6.QtWidgets import QApplication
-        from zefir.potential.gui import PotentialFlowGUI
+        from zefir.gui.potential import PotentialFlowGUI
         
         app = QApplication.instance() or QApplication([])
         gui = PotentialFlowGUI()
@@ -35,13 +32,13 @@ class TestVisualizationModes:
     
     def test_visualization_modes_exist(self):
         """Test that visualization modes are defined."""
-        from zefir.potential.gui.visualization_panel import VisualizationPanel
+        from zefir.gui.potential.visualization_panel import VisualizationPanel
         
         # Just check the class exists and can be inspected
         assert VisualizationPanel is not None
     
     def test_flow_list_manager(self):
         """Test FlowListManager class exists."""
-        from zefir.potential.gui.flow_widgets import FlowListManager
+        from zefir.gui.potential.flow_widgets import FlowListManager
         
         assert FlowListManager is not None

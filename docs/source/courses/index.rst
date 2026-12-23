@@ -5,6 +5,9 @@ Cours de mécanique des fluides
 
 Cours de Guillaume Bégou dispensé dans le cadre du cursus ingénieur de l'ESTACA.
 
+Textes et figures sous licence `CC BY-NC-ND 4.0
+<https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr>`_.
+
 
 .. toctree::
    :maxdepth: 2
@@ -13,6 +16,8 @@ Cours de Guillaume Bégou dispensé dans le cadre du cursus ingénieur de l'ESTA
    kinematic/FR/index
    dynamics/FR/index
    headloss/FR/index
+   boundary-layer/FR/index
+   cfd/FR/index
 
 .. toctree::
    :maxdepth: 1
