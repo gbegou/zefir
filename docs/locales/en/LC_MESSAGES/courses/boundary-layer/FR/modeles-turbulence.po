@@ -298,6 +298,6 @@ msgid ""
 "P. R. Spalart et S. R. Allmaras, *A One-Equation Turbulence Model for Aerodynamic Flows*, La "
 "Recherche Aérospatiale, n° 1, 1994, p. 5-21."
 msgstr ""
-"P. R. Spalart and S. R. Allmaras, *A One-Equation Turbulence Model for Aerodynamic Flows*, La "
+"P\\. R. Spalart and S. R. Allmaras, *A One-Equation Turbulence Model for Aerodynamic Flows*, La "
 "Recherche Aérospatiale, no. 1, 1994, pp. 5-21."
 

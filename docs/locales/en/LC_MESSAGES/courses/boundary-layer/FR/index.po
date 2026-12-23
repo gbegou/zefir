@@ -104,7 +104,7 @@ msgid ""
 "G. Bégou, *Prévision de la transition laminaire-turbulent dans le code elsA par la méthode des "
 "paraboles*, thèse, `theses.fr <https://theses.fr>`_."
 msgstr ""
-"G. Bégou, *Prévision de la transition laminaire-turbulent dans le code elsA par la méthode des "
+"G\\. Bégou, *Prévision de la transition laminaire-turbulent dans le code elsA par la méthode des "
 "paraboles*, PhD thesis (in French), `theses.fr <https://theses.fr>`_."
 
 msgid "Drela, *Flight Vehicle Aerodynamics*, MIT Press, 2014."
