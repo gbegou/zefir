@@ -57,6 +57,8 @@ class Animation(NamedTuple):
     fps: int = 25
     hold: float = 2.0
     """Time spent on the final image, in seconds."""
+    still: int = -1
+    """Frame saved as a PNG: the last one unless another says more in a PDF."""
 
     def play(self):
         """Animation for an interactive window. Keep a reference to it."""
@@ -66,7 +68,7 @@ class Animation(NamedTuple):
                              interval=1000 / self.fps, repeat=False)
 
     def save(self, path: Union[str, Path]) -> None:
-        """Write the MP4 video, and its final image as a PNG with the same name."""
+        """Write the MP4 video, and one image as a PNG with the same name."""
         from matplotlib.animation import FFMpegWriter
 
         path = Path(path).with_suffix(".mp4")
@@ -81,6 +83,7 @@ class Animation(NamedTuple):
                     writer.grab_frame()
                 for _ in range(int(self.hold * self.fps)):
                     writer.grab_frame()
+        self.draw(range(self.frames)[self.still])
         self.figure.savefig(path.with_suffix(".png"))
 
 

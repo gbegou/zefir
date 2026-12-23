@@ -91,8 +91,8 @@ Comparaison
 .. raw:: html
 
    <video controls muted playsinline style="width: 100%"
-          poster="../../../_static/cours/cfd/integration.png"
-          src="../../../_static/cours/cfd/integration.mp4"></video>
+          poster="../../../_static/figures/cfd/integration.png"
+          src="../../../_static/figures/cfd/integration.mp4"></video>
 
 *Advection d'un créneau avec quatre combinaisons de schémas.*
 
@@ -144,8 +144,8 @@ rapportée à la valeur initiale :
 .. raw:: html
 
    <video controls muted playsinline style="width: 100%"
-          poster="../../../_static/cours/cfd/residu.png"
-          src="../../../_static/cours/cfd/residu.mp4"></video>
+          poster="../../../_static/figures/cfd/residu.png"
+          src="../../../_static/figures/cfd/residu.mp4"></video>
 
 *Calcul stationnaire en pseudo-temps : solution et résidu au fil des itérations.*
 

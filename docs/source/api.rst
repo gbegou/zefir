@@ -83,6 +83,21 @@ Finite Volume Schemes
 .. automodule:: zefir.compressible.euler1d
    :members:
 
+Numerical Methods
+-----------------
+
+Advection
+~~~~~~~~~
+
+.. automodule:: zefir.numerics.advection
+   :members:
+
+Steady Computation
+~~~~~~~~~~~~~~~~~~
+
+.. automodule:: zefir.numerics.pseudo_time
+   :members:
+
 Course Figures
 --------------
 

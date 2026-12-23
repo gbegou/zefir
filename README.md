@@ -49,6 +49,7 @@ draws what is missing.
 ## Project organization
 - `zefir/potential`: potential flows
 - `zefir/compressible`: exact Riemann solution, 1D finite volume schemes
+- `zefir/numerics`: 1D advection, time schemes, steady residual
 - `zefir/plotting`: style of the course figures, videos
 - `zefir/gui`: interactive windows
 - `docs/figures`, `docs/animations`: scripts of the course figures and videos

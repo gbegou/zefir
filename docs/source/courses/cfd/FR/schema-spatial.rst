@@ -105,8 +105,8 @@ des oscillations.
 .. raw:: html
 
    <video controls muted playsinline style="width: 100%"
-          poster="../../../_static/cours/cfd/advection.png"
-          src="../../../_static/cours/cfd/advection.mp4"></video>
+          poster="../../../_static/figures/cfd/advection.png"
+          src="../../../_static/figures/cfd/advection.mp4"></video>
 
 *Advection d'un créneau et d'une gaussienne sur un tour complet (100 mailles).*
 
@@ -165,7 +165,7 @@ remplacée par une droite de pente limitée. On obtient **deux états** à la fa
    u^R_{i+1/2} &= \overline{u}_{i+1} - \frac{1}{2}\,\mathrm{minmod}
      \left( \overline{u}_{i+1} - \overline{u}_i,\; \overline{u}_{i+2} - \overline{u}_{i+1} \right)
 
-.. figure:: /_static/cours/cfd/muscl.png
+.. figure:: /_static/figures/cfd/muscl.png
    :width: 75%
    :alt: Reconstruction des états gauche et droit à la face
 
