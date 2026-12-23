@@ -36,7 +36,7 @@ test = [
 ]
 dev = [
     "zefir[test]",
-    "sphinx>=8.0",
+    "sphinx>=8.2; python_version >= '3.11'",
     "pydata-sphinx-theme>=0.15",
     "sphinx-autodoc-typehints>=2.0",
     "mypy>=1.0",
@@ -63,7 +63,7 @@ check = "mypy --install-types --non-interactive {args:zefir tests}"
 
 [tool.hatch.envs.docs]
 extra-dependencies = [
-  "sphinx>=8.0",
+  "sphinx>=8.2",
   "pydata-sphinx-theme>=0.15",
   "sphinx-autodoc-typehints>=2.0",
 ]

@@ -16,6 +16,8 @@ Textes et figures sous licence `CC BY-NC-ND 4.0
    kinematic/FR/index
    dynamics/FR/index
    headloss/FR/index
+   boundary-layer/FR/index
+   cfd/FR/index
 
 .. toctree::
    :maxdepth: 1

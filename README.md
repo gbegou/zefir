@@ -23,7 +23,7 @@ The code is licensed under the **MIT License** — you are free to use, modify,
 and share it, provided the license notice is included. See the
 [LICENSE](./LICENSE) file for details.
 
-The course texts and figures in `docs/source/courses` are licensed under
+The course texts and figures in `docs/source/courses` and `docs/source/_static/cours` are licensed under
 **CC BY-NC-ND 4.0** (attribution, no commercial use, no modified versions).
 See their [LICENSE](./docs/source/courses/LICENSE) file.
 
