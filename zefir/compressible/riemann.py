@@ -8,10 +8,8 @@ Reference: E. F. Toro, *Riemann Solvers and Numerical Methods for Fluid
 Dynamics*, Springer, 2009, chapter 4.
 """
 
-from typing import Tuple
 
 import numpy as np
-from numpy.typing import ArrayLike, NDArray
 
 GAMMA = 1.4
 """Default ratio of specific heats (air)."""
@@ -23,7 +21,7 @@ SOD_RIGHT = (0.125, 0.0, 1.0e4)
 """Right state of the shock tube used in the course, in SI units."""
 
 
-def _split(w: ArrayLike) -> Tuple[NDArray, NDArray, NDArray]:
+def _split(w):
     w = np.asarray(w, dtype=float)
     if w.shape[-1] != 3:
         raise ValueError("a state is (rho, u, p) along the last axis")
@@ -44,9 +42,7 @@ def _wave(p, rho_k, p_k, a_k, g):
     return np.where(is_shock, shock, fan), np.where(is_shock, d_shock, d_fan)
 
 
-def star_state(
-    left: ArrayLike, right: ArrayLike, gamma: float = GAMMA
-) -> Tuple[NDArray, NDArray]:
+def star_state(left, right, gamma=GAMMA):
     """
     Pressure and velocity between the two nonlinear waves.
 
@@ -118,9 +114,7 @@ def _left_side(rho, u, p, a, p_star, u_star, xi, g):
     ]
 
 
-def exact_riemann(
-    left: ArrayLike, right: ArrayLike, xi: ArrayLike, gamma: float = GAMMA
-) -> NDArray:
+def exact_riemann(left, right, xi, gamma=GAMMA):
     """
     Exact solution of the Riemann problem at ``xi = x / t``.
 

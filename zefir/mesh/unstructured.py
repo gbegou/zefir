@@ -1,24 +1,14 @@
 """Unstructured meshes: Delaunay triangles, Cartesian cells with refinement."""
 
-from typing import List, Optional, Sequence, Tuple
 
 import numpy as np
 from matplotlib.path import Path
 from matplotlib.tri import Triangulation
-from numpy.typing import ArrayLike
 
 from .outline import distance, resample
 
 
-def triangle_mesh(
-    body: ArrayLike,
-    box: Tuple[float, float, float, float],
-    wall_size: float,
-    growth: float,
-    largest: float,
-    wall_nodes: Optional[ArrayLike] = None,
-    seed: int = 1,
-) -> Triangulation:
+def triangle_mesh(body, box, wall_size, growth, largest, wall_nodes=None, seed=1):
     """
     Triangles between a closed curve and a rectangle.
 
@@ -63,15 +53,7 @@ def triangle_mesh(
     return mesh
 
 
-def cartesian_mesh(
-    bodies: Sequence[ArrayLike],
-    origin: Tuple[float, float],
-    size: float,
-    shape: Tuple[int, int],
-    levels: int,
-    reach: float = 1.8,
-    samples: int = 800,
-) -> List[Tuple[float, float, float]]:
+def cartesian_mesh(bodies, origin, size, shape, levels, reach=1.8, samples=800):
     """
     Square cells, cut in four near the bodies.
 

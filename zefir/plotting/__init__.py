@@ -5,13 +5,11 @@ Style of the course figures: colours, fonts, sizes in centimetres, videos.
 import shutil
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Callable, ContextManager, Dict, Iterator, NamedTuple, Tuple, Union
+from typing import Any, Callable, NamedTuple
 
 import matplotlib
 import matplotlib.pyplot as plt
-from matplotlib.axes import Axes
 from matplotlib.figure import Figure
-from numpy.typing import NDArray
 
 BLUE = "#00509A"
 RED = "#C00000"
@@ -21,7 +19,7 @@ GREY = "#6B6B6B"
 CM = 1 / 2.54
 """One centimetre, in inches."""
 
-COURSE_STYLE: Dict[str, Any] = {
+COURSE_STYLE = {
     # Carlito has the same metrics as Calibri, the font of the slides
     "font.family": "sans-serif",
     "font.sans-serif": ["Calibri", "Carlito", "DejaVu Sans"],
@@ -31,7 +29,7 @@ COURSE_STYLE: Dict[str, Any] = {
 """Matplotlib settings shared by the course figures."""
 
 
-def course_style(**overrides: Any) -> ContextManager:
+def course_style(**overrides):
     """
     Context manager that applies :data:`COURSE_STYLE`.
 
@@ -49,7 +47,7 @@ _language = "fr"
 
 
 @contextmanager
-def figure_language(language: str) -> Iterator[None]:
+def figure_language(language):
     """Language of the figures drawn in the ``with`` block: ``fr`` or ``en``."""
     global _language
     previous, _language = _language, language
@@ -59,23 +57,23 @@ def figure_language(language: str) -> Iterator[None]:
         _language = previous
 
 
-def tr(french: str, english: str) -> str:
+def tr(french, english):
     """Text of a figure, in the current language."""
     return french if _language == "fr" else english
 
 
-def decimal(text: str) -> str:
+def decimal(text):
     """Number written with a point, with the decimal sign of the language."""
     return text.replace(".", ",") if _language == "fr" else text
 
 
-def figure_cm(width: float, height: float, **kwargs: Any) -> Figure:
+def figure_cm(width, height, **kwargs):
     """New figure with its size in centimetres, as in PowerPoint."""
     kwargs.setdefault("dpi", 300)
     return plt.figure(figsize=(width * CM, height * CM), **kwargs)
 
 
-def canvas_cm(width: float, height: float) -> Tuple[Figure, Axes]:
+def canvas_cm(width, height):
     """
     Figure without margins, to draw in centimetres.
 
@@ -89,7 +87,7 @@ def canvas_cm(width: float, height: float) -> Tuple[Figure, Axes]:
     return fig, ax
 
 
-def draw_mesh(ax: Axes, nodes: NDArray, color: str = "k", lw: float = 0.35, **kwargs: Any) -> None:
+def draw_mesh(ax, nodes, color="k", lw=0.35, **kwargs):
     """Lines of a structured mesh, nodes of shape (nj, ni, 2)."""
     x, y = nodes[..., 0], nodes[..., 1]
     ax.plot(x, y, color=color, lw=lw, solid_capstyle="round", **kwargs)
@@ -115,7 +113,7 @@ class Animation(NamedTuple):
         return FuncAnimation(self.figure, self.draw, frames=self.frames,
                              interval=1000 / self.fps, repeat=False)
 
-    def save(self, path: Union[str, Path]) -> None:
+    def save(self, path):
         """Write the MP4 video, and one image as a PNG with the same name."""
         from matplotlib.animation import FFMpegWriter
 
@@ -135,7 +133,7 @@ class Animation(NamedTuple):
         self.figure.savefig(path.with_suffix(".png"))
 
 
-def find_ffmpeg() -> str:
+def find_ffmpeg():
     """Path of ffmpeg: the installed one, or the one of ``imageio-ffmpeg``."""
     found = shutil.which("ffmpeg")
     if found:

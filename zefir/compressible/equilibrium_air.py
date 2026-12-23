@@ -8,7 +8,7 @@ Valid up to about 9000 K, where ionisation is no longer negligible.
 from typing import Dict, NamedTuple, Tuple
 
 import numpy as np
-from numpy.typing import ArrayLike, NDArray
+from numpy.typing import NDArray
 
 BOLTZMANN = 1.380649e-23
 PLANCK = 6.62607015e-34
@@ -29,7 +29,7 @@ class _Species(NamedTuple):
     symmetry: int = 1
 
 
-SPECIES: Dict[str, _Species] = {
+SPECIES = {
     "N2": _Species(28.0134e-3, ((1, 0.0),), 0.0, 2.88, 3393.0, 2),
     "O2": _Species(31.9988e-3, ((3, 0.0), (2, 11392.0), (1, 18985.0)), 0.0, 2.08, 2273.0, 2),
     "NO": _Species(30.0061e-3, ((2, 0.0), (2, 174.0)), (D_N2 + D_O2) / 2 - D_NO, 2.45, 2739.0),
@@ -39,7 +39,7 @@ SPECIES: Dict[str, _Species] = {
 }
 
 
-def _partition(species: _Species, t: NDArray) -> Tuple[NDArray, NDArray]:
+def _partition(species, t):
     """ln(q/V), and molar enthalpy without the formation energy."""
     m = species.mass / AVOGADRO
     log_q = 1.5 * np.log(2 * np.pi * m * BOLTZMANN * t / PLANCK**2)
@@ -64,7 +64,7 @@ class AirState(NamedTuple):
     mole_fractions: Dict[str, NDArray]
 
 
-def equilibrium_air(temperature: ArrayLike, pressure: ArrayLike) -> AirState:
+def equilibrium_air(temperature, pressure):
     """
     Enthalpy, entropy and composition of air.
 

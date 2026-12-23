@@ -24,13 +24,12 @@ class TurbulentProfile(NamedTuple):
     """Thickness ``delta+``."""
 
     @property
-    def friction_coefficient(self) -> float:
+    def friction_coefficient(self):
         """``C_f = 2 / u_e+^2``."""
         return 2 / self.u[-1] ** 2
 
 
-def turbulent_profile(re_theta: float = 1e4, a_plus: float = 26.0,
-                      wake: float = 0.55) -> TurbulentProfile:
+def turbulent_profile(re_theta=1e4, a_plus=26.0, wake=0.55):
     """
     Flat plate profile at a given Reynolds number.
 

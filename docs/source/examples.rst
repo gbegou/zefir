@@ -15,6 +15,20 @@ The following examples are available in the ``docs/examples/`` directory:
 - **corner_flow.py** - Power law corner flows for various angles
 - **von_karman_vortex_street.py** - Counter-rotating vortex pair
 
+Scripts for the Courses
+-----------------------
+
+These scripts only need ``numpy`` and ``matplotlib``. The numerical method is written
+in the file itself, and the parameters to change are at the top:
+
+- **advection.py** - Upwind and centred schemes, effect of the CFL number
+- **shock_tube.py** - Finite volumes for the Euler equations, exact solution
+- **steady_residual.py** - Convergence of the residual towards a steady solution
+- **falkner_skan.py** - Laminar boundary layer with a pressure gradient
+- **turbulent_profile.py** - Velocity profile near the wall and log law
+- **stokes.py** - Plate suddenly set in motion
+- **poiseuille.py** - Flow between two coaxial tubes
+
 Running Examples
 ----------------
 

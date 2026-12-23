@@ -11,7 +11,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 
-def stretched_faces(n: int, ratio: float = 1.08) -> NDArray:
+def stretched_faces(n, ratio=1.08):
     """Faces of ``n`` cells on [0, 1], each one ``ratio`` smaller than the last."""
     widths = ratio ** np.arange(n)[::-1]
     return np.concatenate([[0.0], np.cumsum(widths)]) / widths.sum()
@@ -29,16 +29,16 @@ class SteadyProblem(NamedTuple):
     local_dt: NDArray
     """Time step of each cell for a CFL number of 1."""
 
-    def residual(self, u: NDArray) -> NDArray:
+    def residual(self, u):
         """Flux balance of each cell."""
         return self.matrix @ u + self.source
 
-    def solution(self) -> NDArray:
+    def solution(self):
         """Solution of ``R(u) = 0``, without iterating."""
         return np.linalg.solve(self.matrix, -self.source)
 
 
-def advection_diffusion(faces: NDArray, a: float = 1.0, nu: float = 0.01) -> SteadyProblem:
+def advection_diffusion(faces, a=1.0, nu=0.01):
     """Finite volumes: upwind convection, centred diffusion, a Gaussian source."""
     x, dx = 0.5 * (faces[1:] + faces[:-1]), np.diff(faces)
     # Diffusion coefficient of each face; half a cell at the two ends
@@ -59,17 +59,11 @@ class Convergence(NamedTuple):
     """Solution at each iteration."""
 
     @property
-    def iterations(self) -> int:
+    def iterations(self):
         return len(self.residual) - 1
 
 
-def march_to_steady(
-    problem: SteadyProblem,
-    cfl: float,
-    implicit: bool = False,
-    tolerance: float = 1e-10,
-    max_iterations: int = 20000,
-) -> Convergence:
+def march_to_steady(problem, cfl, implicit=False, tolerance=1e-10, max_iterations=20000):
     """
     Iterate from ``u = 0`` until the residual is divided by ``1/tolerance``.
 
