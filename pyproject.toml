@@ -43,6 +43,7 @@ dev = [
     "zefir[test]",
     "imageio-ffmpeg>=0.5",
     "marimo>=0.26",
+    "uv",  # used by the export of marimo
     "sphinx>=8.2; python_version >= '3.11'",
     "pydata-sphinx-theme>=0.15",
     "sphinx-autodoc-typehints>=2.0",
