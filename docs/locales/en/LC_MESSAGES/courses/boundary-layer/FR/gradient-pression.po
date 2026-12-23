@@ -87,7 +87,7 @@ msgid ""
 "Avec une vitesse normale imposée à la paroi, :math:`v_p \\neq 0`, l'équation de quantité de "
 "mouvement à la paroi s'écrit, en incompressible :"
 msgstr ""
-"With a normal velocity imposed at the wall, :math:`v_p \\neq 0`, the momentum equation at the "
+"With a normal velocity imposed at the wall, :math:`v_w \\neq 0`, the momentum equation at the "
 "wall reads, in incompressible flow:"
 
 #, python-brace-format
@@ -96,13 +96,13 @@ msgid ""
 "  = \\frac{dP}{dx} + \\rho v_p\\left.\\frac{\\partial u}{\\partial y}\\right|_{y=0}"
 msgstr ""
 "\\mu\\left.\\frac{\\partial^2 u}{\\partial y^2}\\right|_{y=0}\n"
-"  = \\frac{dP}{dx} + \\rho v_p\\left.\\frac{\\partial u}{\\partial y}\\right|_{y=0}"
+"  = \\frac{dP}{dx} + \\rho v_w\\left.\\frac{\\partial u}{\\partial y}\\right|_{y=0}"
 
 msgid "Aspiration (:math:`v_p < 0`)"
-msgstr "Suction (:math:`v_p < 0`)"
+msgstr "Suction (:math:`v_w < 0`)"
 
 msgid "Soufflage (:math:`v_p > 0`)"
-msgstr "Blowing (:math:`v_p > 0`)"
+msgstr "Blowing (:math:`v_w > 0`)"
 
 msgid "Agit comme"
 msgstr "Acts like"
@@ -153,7 +153,7 @@ msgid "Profils de vitesse avec aspiration et soufflage"
 msgstr "Velocity profiles with suction and blowing"
 
 msgid "Plaque plane laminaire avec :math:`v_p \\propto 1/\\sqrt x`."
-msgstr "Laminar flat plate with :math:`v_p \\propto 1/\\sqrt x`."
+msgstr "Laminar flat plate with :math:`v_w \\propto 1/\\sqrt x`."
 
 msgid "Solutions de Falkner-Skan et Hartree"
 msgstr "Falkner-Skan and Hartree solutions"

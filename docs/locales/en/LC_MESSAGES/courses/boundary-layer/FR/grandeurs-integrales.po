@@ -220,7 +220,7 @@ msgid ""
 msgstr ""
 "If :math:`u_e(x)` and :math:`\\rho_e(x)` at the wall are known from an inviscid computation, and "
 ":math:`\\theta` and :math:`H` from correlations (Drela, 2014), then :math:`C_f`, hence "
-":math:`\\tau_p` and the viscous force, can be deduced."
+":math:`\\tau_w` and the viscous force, can be deduced."
 
 msgid ""
 "L'écoulement non visqueux peut venir d'un calcul des équations d'Euler, d'une méthode de "

@@ -68,13 +68,13 @@ msgid "épaisseurs de déplacement et de quantité de mouvement"
 msgstr "displacement and momentum thicknesses"
 
 msgid ":math:`\\tau_p, C_f`"
-msgstr ":math:`\\tau_p, C_f`"
+msgstr ":math:`\\tau_w, C_f`"
 
 msgid "contrainte de frottement à la paroi, coefficient de frottement"
 msgstr "wall shear stress, friction coefficient"
 
 msgid ":math:`\\Phi_p, C_h`"
-msgstr ":math:`\\Phi_p, C_h`"
+msgstr ":math:`\\Phi_w, C_h`"
 
 msgid "flux de chaleur à la paroi **reçu par le fluide**, coefficient de flux de chaleur"
 msgstr "wall heat flux **received by the fluid**, heat flux coefficient"

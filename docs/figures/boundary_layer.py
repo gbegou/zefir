@@ -440,7 +440,7 @@ def transition_heat_flux():
     bottom.plot(xb, heat_flux, color=RED, lw=2.2)
     bottom.set(xlim=(0, 25), ylim=(0, 0.1), xticks=[], yticks=[])
     bottom.set_xlabel(r"$x$", labelpad=3)
-    bottom.set_ylabel(r"$|\Phi_p|$", labelpad=4)
+    bottom.set_ylabel(tr(r"$|\Phi_p|$", r"$|\Phi_w|$"), labelpad=4)
     bottom.text(24.8, 0.042, tr("loi turbulente", "turbulent law"), fontsize=11, color=GREY, ha="right")
     bottom.text(24.8, 0.0125, tr("loi laminaire", "laminar law"), fontsize=11, color=GREY, ha="right")
     bottom.text(x1 - 0.3, 0.031, tr("début", "start"), ha="right", fontsize=11)
@@ -540,6 +540,7 @@ def sector():
 
 def temperature_profiles():
     """Laminar temperature profiles, Mach number and wall temperature."""
+    wall = tr("T_p", "T_w")
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.4), sharey=True)
     shades = plt.cm.Blues(np.linspace(0.35, 1, 6))
     for mach, color in zip((0, 2, 4, 6, 8, 10), shades):
@@ -549,7 +550,7 @@ def temperature_profiles():
         y, t = temperature_profile(10, ratio)
         axes[1].plot(t, y, color=BLUE if ratio < 1 else "k" if ratio == 1 else RED,
                      ls="-" if ratio in (0.5, 1, 1.5) else "--",
-                     label=f"$T_p/T_f = {ratio}$".replace(".", tr("{,}", ".")))
+                     label=f"${wall}/T_f = {ratio}$".replace(".", tr("{,}", ".")))
     axes[0].set(ylim=(0, 1.1), ylabel=r"$y/\delta$")
     for ax, title in zip(axes, (tr("Paroi athermane", "Adiabatic wall"), "$M_e = 10$")):
         ax.set(xlabel="$T/T_e$", title=title)
@@ -560,11 +561,12 @@ def temperature_profiles():
 
 def compressibility_function():
     """Friction ratio f_c against the Mach number."""
+    wall = tr("T_p", "T_w")
     fig, ax = plt.subplots(figsize=(7, 4.4))
     machs = np.linspace(0, 10, 101)
     for ratio, color in ((0.1, BLUE), (1, "k"), (2, RED)):
         for te, style in ((300, "-"), (2000, "--")):
-            label = f"$T_p/T_f = {ratio}$, $T_e = {te}$ K".replace("0.1", tr("0{,}1", "0.1"))
+            label = f"${wall}/T_f = {ratio}$, $T_e = {te}$ K".replace("0.1", tr("0{,}1", "0.1"))
             ax.plot(machs, [friction_ratio(m, te, ratio) for m in machs], color=color,
                     ls=style, label=label)
     ax.set(xlabel="$M_e$", ylabel="$f_c$", ylim=(0.35, 1.2))
