@@ -21,12 +21,6 @@ La comparaison avec :eq:`doublet` donne l'intensité du doublet :
 Deux cas sont à distinguer : **sans circulation** (:math:`\Gamma = 0`) et
 **avec circulation** (:math:`\Gamma \neq 0`).
 
-.. figure:: /_static/cours/slide-045.jpg
-   :width: 100%
-   :alt: Écoulement autour d'un cylindre — exemples
-
-   Exemples physiques d'écoulement autour d'un cylindre.
-
 Cas sans circulation
 --------------------
 
@@ -53,8 +47,8 @@ Sur la paroi (:math:`r = R`) : :math:`v_r = 0` et
 points :math:`\theta = \pm \pi/2`, et nulle aux **points d'arrêt**
 :math:`\theta = 0` et :math:`\theta = \pi`.
 
-.. figure:: /_static/cours/slide-047.jpg
-   :width: 100%
+.. figure:: /_static/figures/cinematique/cylindre.png
+   :width: 75%
    :alt: Cylindre sans circulation
 
    Écoulement autour d'un cylindre sans circulation.
@@ -95,7 +89,7 @@ et la vitesse pariétale
 
 .. math::
 
-   v_\theta(R, \theta) = -2 v_0 \sin\theta - \frac{\Gamma}{2\pi R}
+   v_\theta(R, \theta) = -2 v_0 \sin\theta + \frac{\Gamma}{2\pi R}
 
 Points d'arrêt
 ^^^^^^^^^^^^^^
@@ -105,7 +99,7 @@ Ils sont donnés par :math:`v_\theta(R, \theta) = 0`, soit
 .. math::
    :label: points-arret
 
-   \sin \theta_a = -\frac{\Gamma}{4 \pi R v_0}
+   \sin \theta_a = \frac{\Gamma}{4 \pi R v_0}
 
 Trois régimes apparaissent selon la valeur de
 :math:`\left| \Gamma \right| / (4\pi R v_0)` :
@@ -115,17 +109,20 @@ Trois régimes apparaissent selon la valeur de
 - :math:`> 1` : plus de point d'arrêt sur le cylindre, il se détache dans
   l'écoulement.
 
-.. figure:: /_static/cours/slide-049.jpg
-   :width: 100%
+.. figure:: /_static/figures/cinematique/cylindre_circulation.png
+   :width: 75%
    :alt: Cylindre avec circulation
 
-   Écoulement avec circulation : déplacement des points d'arrêt.
+   Écoulement avec circulation (:math:`\Gamma > 0`) : les points d'arrêt se
+   déplacent vers le haut du cylindre.
 
-.. figure:: /_static/cours/slide-051.jpg
+.. figure:: /_static/figures/cinematique/cylindre_points_arret.png
    :width: 100%
    :alt: Points d'arrêt
 
-   Position des points d'arrêt selon l'intensité de la circulation.
+   Position des points d'arrêt selon l'intensité de la circulation. Le cas
+   :math:`\Gamma > 4\pi v_0 R`, avec du fluide captif autour du cylindre, n'est
+   pas physique : c'est une limite de la modélisation.
 
 .. admonition:: Effet Magnus
    :class: note
@@ -169,11 +166,13 @@ La composante :math:`F_y = -\rho v_0 \Gamma` est le **théorème de
 Kutta-Joukowski** : la portance est proportionnelle à la circulation. C'est le
 résultat fondateur de l'aérodynamique des profils.
 
-.. figure:: /_static/cours/slide-053.jpg
-   :width: 100%
-   :alt: Paradoxe de d'Alembert
+.. figure:: /_static/figures/cinematique/cylindre_pression.png
+   :width: 90%
+   :alt: Répartition de pression sur le cylindre sans circulation
 
-   Paradoxe de d'Alembert.
+   Pression sur la paroi sans circulation, avec
+   :math:`C_p = (P - P_0) / \frac{1}{2}\rho v_0^2`. Elle est symétrique entre
+   l'amont et l'aval : la traînée est nulle.
 
 Références
 ----------

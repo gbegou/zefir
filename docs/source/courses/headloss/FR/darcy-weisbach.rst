@@ -51,11 +51,18 @@ définition redonne bien le diamètre pour une conduite circulaire :
    * - canal de largeur :math:`b`, hauteur :math:`a`
      - :math:`\dfrac{4ab}{2a+b}`
 
-.. figure:: /_static/cours/slide-110.jpg
-   :width: 100%
-   :alt: Nombre de Reynolds et diamètre hydraulique
+.. figure:: /_static/figures/pertes-de-charge/diametre_hydraulique.png
+   :width: 90%
+   :alt: Diamètre hydraulique de quatre sections
 
-   Transition laminaire/turbulent et diamètre hydraulique.
+   Diamètre hydraulique : section occupée par le fluide en bleu, périmètre
+   mouillé en rouge.
+
+.. figure:: /_static/figures/pertes-de-charge/transition_turbulence.png
+   :width: 85%
+   :alt: Transition d'une couche limite
+
+   Transition laminaire/turbulent dans une couche limite.
 
 .. admonition:: Ressources vidéo
    :class: tip
@@ -125,8 +132,8 @@ Il existe deux types de pertes de charge :
    * - **singulières** (*minor headloss*), :math:`\Delta H_s`
      - obstacles, vannes, coudes, changements de section
 
-.. figure:: /_static/cours/slide-117.jpg
-   :width: 100%
+.. figure:: /_static/figures/pertes-de-charge/pertes_types.png
+   :width: 85%
    :alt: Pertes de charge régulières et singulières
 
    Pertes de charge régulières et singulières.
@@ -158,8 +165,8 @@ et par définition de :math:`\Delta H` :eq:`hauteur-perte-charge`, il vient
   où :math:`\varepsilon` est la hauteur moyenne de rugosité et :math:`e` son
   espacement moyen.
 
-.. figure:: /_static/cours/slide-120.jpg
-   :width: 100%
+.. figure:: /_static/figures/pertes-de-charge/rugosite.png
+   :width: 75%
    :alt: Rugosité de paroi
 
    Paramètres de rugosité : hauteur moyenne :math:`\varepsilon` et espacement

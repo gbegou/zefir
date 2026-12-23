@@ -77,8 +77,8 @@ Les lignes de courant sont les droites :math:`y = \mathrm{cste}`.
 
 Sous incidence :math:`\alpha`, :math:`f(z) = v_0 e^{-i\alpha} z`.
 
-.. figure:: /_static/cours/slide-035.jpg
-   :width: 100%
+.. figure:: /_static/figures/cinematique/ecoulement_uniforme.png
+   :width: 60%
    :alt: Écoulement plan uniforme
 
    Écoulement plan uniforme.
@@ -115,8 +115,8 @@ Les lignes de courant sont des **rayons**, les équipotentielles des **cercles
 concentriques**. On parle de *source* si :math:`q_v > 0`, de *puits* si
 :math:`q_v < 0`.
 
-.. figure:: /_static/cours/slide-038.jpg
-   :width: 100%
+.. figure:: /_static/figures/cinematique/source_puits.png
+   :width: 85%
    :alt: Écoulement autour d'une source ou d'un puits
 
    Source (:math:`q_v > 0`) et puits (:math:`q_v < 0`).
@@ -170,8 +170,8 @@ en utilisant :math:`\dfrac{1}{1 - a/z} \to 1 + \dfrac{a}{z}` et
       f(z) = \frac{K}{2\pi z}
       \qquad \text{avec} \quad K = 2 q_v a
 
-.. figure:: /_static/cours/slide-042.jpg
-   :width: 100%
+.. figure:: /_static/figures/cinematique/doublet.png
+   :width: 85%
    :alt: Doublet linéique
 
    Passage à la limite source + puits vers le doublet linéique.
@@ -212,11 +212,12 @@ C'est le mécanisme implémenté par
 :class:`zefir.potential.PotentialSuperposition`, et c'est ce qui permet de
 construire l'écoulement autour d'un cylindre au chapitre suivant.
 
-.. figure:: /_static/cours/slide-043.jpg
+.. figure:: /_static/figures/cinematique/superposition.png
    :width: 100%
    :alt: Exemples de superposition d'écoulements
 
-   Exemples de superposition (tracés avec potentialflow.com).
+   Exemples de superposition. En rouge, la ligne de courant qui représente la
+   paroi.
 
 .. list-table:: Écoulements élémentaires — récapitulatif
    :header-rows: 1

@@ -9,7 +9,7 @@ from zefir.boundary_layer import (
     BETA_SEPARATION, KAPPA, falkner_skan, flat_plate, friction_ratio, levy_lees,
     temperature_profile, turbulent_profile,
 )
-from zefir.plotting import BLUE, CM, GREY, RED, decimal, tr
+from zefir.plotting import BLUE, CM, GREY, RED, arrow, decimal, sketch, tr, wall
 
 COURSE = "couche-limite"
 LANGUAGES = ("fr", "en")
@@ -25,24 +25,6 @@ STYLE = dict(
 )
 
 
-# ---------------------------------------------------------------------------
-# Drawing tools
-# ---------------------------------------------------------------------------
-def sketch(width, height):
-    """Figure with axes in centimetres, hidden, origin at the bottom left."""
-    fig = plt.figure(figsize=(width * CM, height * CM))
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set(xlim=(0, width), ylim=(0, height))
-    ax.axis("off")
-    return fig, ax
-
-
-def arrow(ax, a, b, c="k", lw=1.0, style="-|>", ms=8, z=3):
-    """Arrow from a to b."""
-    ax.annotate("", b, a, zorder=z, arrowprops=dict(
-        arrowstyle=style, color=c, lw=lw, shrinkA=0, shrinkB=0, mutation_scale=ms))
-
-
 def beta_labels(ax, profiles, top, gap, x=1.04):
     """Values of beta_H on the right, where u/u_e = 0.97, kept apart."""
     place = [s.thickness(0.97) for _, s, _ in profiles]
@@ -52,14 +34,6 @@ def beta_labels(ax, profiles, top, gap, x=1.04):
         b, _, c = profiles[i]
         ax.text(x, y, decimal(f"{b:.3g}").replace("-", "\u2212"), color=c,
                 va="center", fontsize=11)
-
-
-def wall(ax, x0, x1, y, side=-1, spacing=0.35, h=0.28):
-    """Hatched wall, solid below the line (side = -1) or above."""
-    ax.plot([x0, x1], [y, y], "k", lw=1.5, zorder=4)
-    for x in np.arange(x0, x1 - 0.9 * h, spacing):
-        ax.plot([x, x + h], [y + side * h, y] if side < 0 else [y, y + h],
-                color="k", lw=0.8)
 
 
 # ---------------------------------------------------------------------------
