@@ -50,6 +50,7 @@ draws what is missing.
 - `zefir/potential`: potential flows
 - `zefir/compressible`: exact Riemann solution, 1D finite volume schemes
 - `zefir/numerics`: 1D advection, time schemes, steady residual
+- `zefir/boundary_layer`: Falkner-Skan, Levy-Lees, turbulent profile, compressibility
 - `zefir/plotting`: style of the course figures, videos
 - `zefir/gui`: interactive windows
 - `docs/figures`, `docs/animations`: scripts of the course figures and videos

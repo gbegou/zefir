@@ -29,7 +29,7 @@ efforts de pression. Si le gradient est assez intense, la vitesse longitudinale
 devient négative près de la paroi. C'est le **décollement** de la couche limite
 (*separation*), avec un écoulement de retour.
 
-.. figure:: /_static/cours/couche-limite/decollement.png
+.. figure:: /_static/figures/couche-limite/decollement.png
    :width: 90%
    :alt: Évolution des profils de vitesse jusqu'au décollement
 
@@ -44,7 +44,7 @@ devient négatif dans la zone décollée. Deux scénarios sont possibles :
 - le gradient de pression diminue ou la couche limite transitionne, et elle
   **recolle** : la zone décollée forme un bulbe.
 
-.. figure:: /_static/cours/couche-limite/bulbe.png
+.. figure:: /_static/figures/couche-limite/bulbe.png
    :width: 100%
    :alt: Bulbe de décollement laminaire
 
@@ -83,7 +83,7 @@ quantité de mouvement à la paroi s'écrit, en incompressible :
      - parois de la soufflerie S2MA
      - protection thermique d'une paroi
 
-.. figure:: /_static/cours/couche-limite/aspiration_soufflage.png
+.. figure:: /_static/figures/couche-limite/aspiration_soufflage.png
    :width: 60%
    :alt: Profils de vitesse avec aspiration et soufflage
 
@@ -107,7 +107,7 @@ constant :
 
    \frac{dP}{dx} = -\rho_e u_e\frac{du_e}{dx} = -m\,k^2\rho_e\,x^{2m-1}
 
-.. figure:: /_static/cours/couche-limite/diedres.png
+.. figure:: /_static/figures/couche-limite/diedres.png
    :width: 60%
    :alt: Écoulements sur un dièdre selon la valeur de beta_H
 
@@ -121,7 +121,7 @@ constant :
    :math:`u_r = \dfrac{1}{r}\frac{\partial \psi}{\partial \theta}` et
    :math:`u_\theta = -\frac{\partial \psi}{\partial r}`.
 
-   .. figure:: /_static/cours/couche-limite/secteur_diedre.png
+   .. figure:: /_static/figures/couche-limite/secteur_diedre.png
       :width: 60%
       :alt: Secteur angulaire entre la paroi du dièdre et l'axe amont
 
@@ -155,7 +155,7 @@ constant :
 
    avec les mêmes conditions aux limites que :eq:`cl-blasius`.
 
-.. figure:: /_static/cours/couche-limite/falkner_skan.png
+.. figure:: /_static/figures/couche-limite/falkner_skan.png
    :width: 60%
    :alt: Profils de vitesse de Falkner-Skan
 

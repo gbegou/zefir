@@ -7,6 +7,7 @@ Requirements
 - Python 3.10 or higher
 - NumPy >= 1.20
 - Matplotlib >= 3.5
+- SciPy >= 1.7
 - PySide6 >= 6.0, for the interactive windows only
 
 Installing from Source

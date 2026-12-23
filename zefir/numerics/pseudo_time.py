@@ -41,7 +41,6 @@ class SteadyProblem(NamedTuple):
 def advection_diffusion(faces: NDArray, a: float = 1.0, nu: float = 0.01) -> SteadyProblem:
     """Finite volumes: upwind convection, centred diffusion, a Gaussian source."""
     x, dx = 0.5 * (faces[1:] + faces[:-1]), np.diff(faces)
-    n = len(x)
     # Diffusion coefficient of each face; half a cell at the two ends
     d = nu / np.concatenate([[dx[0] / 2], np.diff(x), [dx[-1] / 2]])
     matrix = np.diag(-a - d[:-1] - d[1:]) + np.diag(a + d[1:-1], -1) + np.diag(d[1:-1], 1)

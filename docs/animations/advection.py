@@ -145,7 +145,8 @@ def convergence():
     curves = []
     for name, color, run in runs:
         solution, = left.plot(problem.x, run.states[0], color=color, lw=2)
-        history, = right.semilogy([], [], color=color, lw=2.2, label=f"{name} : {run.iterations} itérations")
+        history, = right.semilogy([], [], color=color, lw=2.2,
+                                  label=f"{name} : {run.iterations} itérations")
         curves.append((run, solution, history))
     left.set(xlim=(0, 1), ylim=(-0.1, 2.2))
     left.set_xlabel("$x$", fontsize=15)

@@ -98,6 +98,27 @@ Steady Computation
 .. automodule:: zefir.numerics.pseudo_time
    :members:
 
+Boundary Layers
+---------------
+
+Self-Similar Laminar Profiles
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. automodule:: zefir.boundary_layer.similarity
+   :members:
+
+Turbulent Profile
+~~~~~~~~~~~~~~~~~
+
+.. automodule:: zefir.boundary_layer.turbulent
+   :members:
+
+Compressible Flat Plate
+~~~~~~~~~~~~~~~~~~~~~~~
+
+.. automodule:: zefir.boundary_layer.compressible
+   :members:
+
 Course Figures
 --------------
 

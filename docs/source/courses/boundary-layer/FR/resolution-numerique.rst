@@ -80,3 +80,22 @@ Pour une valeur donnée de :math:`f''(0)`, l'intégration de l'équation fournit
 
 dont on cherche la racine. Sa dérivée n'est pas connue : on utilise la méthode de
 la sécante.
+
+Avec le package ``zefir``
+-------------------------
+
+Les profils du cours se recalculent avec ``zefir.boundary_layer`` :
+
+.. code-block:: python
+
+   from zefir.boundary_layer import falkner_skan, flat_plate, turbulent_profile
+
+   plaque = flat_plate()
+   plaque.wall_shear          # f''(0) = 0,4696
+   plaque.velocity([1, 2, 3]) # u/u_e pour trois valeurs de eta
+
+   profils = falkner_skan(attached=[0.5, 0, -0.16], reversed_flow=[-0.16])
+   profils["attached", -0.16].velocity(2.0)
+
+   turbulent = turbulent_profile(re_theta=1e4)
+   turbulent.y, turbulent.u   # y+ et u+

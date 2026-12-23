@@ -25,7 +25,7 @@ avec, pour l'air, :math:`r_g = 287{,}05` J/K/kg et :math:`\gamma = 1{,}4`.
 
   où :math:`C_{f_i}` est le coefficient de frottement incompressible.
 
-.. figure:: /_static/cours/couche-limite/fonction_compressibilite.png
+.. figure:: /_static/figures/couche-limite/fonction_compressibilite.png
    :width: 70%
    :alt: Fonction de compressibilité en fonction du nombre de Mach
 
@@ -62,7 +62,7 @@ conduit au système
 avec :math:`f(0) = f'(0) = 0`, :math:`f'(\eta_{max}) = g(\eta_{max}) = 1`, et à la
 paroi :math:`g(0) = T_p/T_{ie}` ou :math:`g'(0) = 0`.
 
-.. figure:: /_static/cours/couche-limite/levy_lees.png
+.. figure:: /_static/figures/couche-limite/levy_lees.png
    :width: 55%
    :alt: Profils de vitesse de Levy-Lees
 
@@ -98,7 +98,7 @@ Le sens du flux de chaleur dépend de la position de :math:`T_p` par rapport à
 - paroi froide, :math:`T_p < T_f` : :math:`\Phi_p < 0`, le fluide chauffe la
   paroi.
 
-.. figure:: /_static/cours/couche-limite/profils_temperature.png
+.. figure:: /_static/figures/couche-limite/profils_temperature.png
    :width: 100%
    :alt: Profils de température d'une plaque plane laminaire
 
