@@ -66,7 +66,7 @@ Efforts s'appliquant à un volume de fluide
   faut un tenseur pour l'exprimer :
   :math:`\vec{F}_v = \oiint_{\partial V} \overline{\overline{\sigma_v}}\cdot\vec{n}\,dS`.
 
-.. figure:: /_static/cours/cfd/surface_normales.png
+.. figure:: /_static/figures/cfd/surface_normales.png
    :width: 50%
    :alt: Surface et ses vecteurs normaux
 

@@ -83,6 +83,39 @@ Finite Volume Schemes
 .. automodule:: zefir.compressible.euler1d
    :members:
 
+Equilibrium Air
+~~~~~~~~~~~~~~~
+
+.. automodule:: zefir.compressible.equilibrium_air
+   :members:
+
+Meshes
+------
+
+Curves
+~~~~~~
+
+.. automodule:: zefir.mesh.outline
+   :members:
+
+Structured Meshes
+~~~~~~~~~~~~~~~~~
+
+.. automodule:: zefir.mesh.structured
+   :members:
+
+Unstructured Meshes
+~~~~~~~~~~~~~~~~~~~
+
+.. automodule:: zefir.mesh.unstructured
+   :members:
+
+Quality
+~~~~~~~
+
+.. automodule:: zefir.mesh.quality
+   :members:
+
 Numerical Methods
 -----------------
 

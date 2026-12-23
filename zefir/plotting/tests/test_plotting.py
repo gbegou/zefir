@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import pytest
 
-from zefir.plotting import Animation, course_style, figure_cm, find_ffmpeg
+from zefir.plotting import Animation, canvas_cm, course_style, figure_cm, find_ffmpeg
 
 
 def test_course_style_is_temporary():
@@ -20,6 +20,13 @@ def test_unknown_setting_is_refused():
 def test_figure_size_in_centimetres():
     fig = figure_cm(25.4, 12.7)
     assert fig.get_size_inches().tolist() == pytest.approx([10, 5])
+    plt.close(fig)
+
+
+def test_canvas_is_in_centimetres_from_the_top():
+    fig, ax = canvas_cm(12, 6)
+    assert ax.get_xlim() == (0, 12) and ax.get_ylim() == (6, 0)
+    assert fig.get_size_inches()[0] * fig.dpi == pytest.approx(2400, rel=0.01)
     plt.close(fig)
 
 

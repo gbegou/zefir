@@ -44,15 +44,15 @@ Selon la géométrie, certaines topologies sont plus adaptées que d'autres.
 .. list-table::
    :widths: 33 34 33
 
-   * - .. figure:: /_static/cours/cfd/grille_H.png
+   * - .. figure:: /_static/figures/cfd/grille_H.png
           :alt: Grille en H
 
           Grille en H
-     - .. figure:: /_static/cours/cfd/grille_C.png
+     - .. figure:: /_static/figures/cfd/grille_C.png
           :alt: Grille en C
 
           Grille en C
-     - .. figure:: /_static/cours/cfd/grille_O.png
+     - .. figure:: /_static/figures/cfd/grille_O.png
           :alt: Grille en O
 
           Grille en O
@@ -67,13 +67,13 @@ Pour gagner en flexibilité, on combine des topologies élémentaires dans diff�
 régions du domaine : c'est l'approche **multi-bloc**. Construire la topologie d'une
 géométrie complexe peut demander plusieurs mois de travail.
 
-.. figure:: /_static/cours/cfd/multibloc_H.png
+.. figure:: /_static/figures/cfd/multibloc_H.png
    :width: 80%
    :alt: Maillage en H à 6 blocs autour d'un profil
 
    Topologie en H à 6 blocs.
 
-.. figure:: /_static/cours/cfd/topologie_CH.png
+.. figure:: /_static/figures/cfd/topologie_CH.png
    :width: 60%
    :alt: Topologie C-H autour d'un profil
 
@@ -85,11 +85,11 @@ une perte de précision. La topologie O-H (*butterfly*) à 5 blocs l'évite.
 .. list-table::
    :widths: 50 50
 
-   * - .. figure:: /_static/cours/cfd/conduite_H.png
+   * - .. figure:: /_static/figures/cfd/conduite_H.png
           :alt: Section circulaire maillée avec un bloc en H
 
           Un bloc en H
-     - .. figure:: /_static/cours/cfd/conduite_OH.png
+     - .. figure:: /_static/figures/cfd/conduite_OH.png
           :alt: Section circulaire maillée avec une topologie O-H
 
           Topologie O-H à 5 blocs
@@ -104,11 +104,11 @@ un transfert d'information assez précis à travers le raccord.
 .. list-table::
    :widths: 50 50
 
-   * - .. figure:: /_static/cours/cfd/raccord_coincident.png
+   * - .. figure:: /_static/figures/cfd/raccord_coincident.png
           :alt: Raccord coïncident
 
           Raccord coïncident
-     - .. figure:: /_static/cours/cfd/raccord_non_coincident.png
+     - .. figure:: /_static/figures/cfd/raccord_non_coincident.png
           :alt: Raccord non coïncident
 
           Raccord non coïncident
@@ -121,7 +121,7 @@ L'information passe d'un maillage à l'autre par interpolation, ce qui est déli
 Cette technique est très utilisée pour des corps en mouvement relatif, avec un maillage
 attaché à chaque corps.
 
-.. figure:: /_static/cours/cfd/chimere.png
+.. figure:: /_static/figures/cfd/chimere.png
    :width: 60%
    :alt: Maillage chimère autour d'un profil
 
@@ -146,7 +146,7 @@ couches nécessaires pour couvrir la hauteur :math:`\delta` est
 
    N = \log_r\left( 1 - \frac{(1 - r)\,\delta}{\Delta y_1} \right)
 
-.. figure:: /_static/cours/cfd/raffinement_cl.png
+.. figure:: /_static/figures/cfd/raffinement_cl.png
    :width: 65%
    :alt: Progression géométrique des mailles dans la couche limite
 
