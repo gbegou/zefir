@@ -86,5 +86,21 @@ napoleon_preprocess_types = False
 napoleon_type_aliases = None
 napoleon_attr_annotations = True
 
+# -- Course figures ----------------------------------------------------------
+def draw_figures(app):
+    """Draw the missing figures and videos of the courses."""
+    import matplotlib
+    from sphinx.util import logging
+
+    matplotlib.use("Agg")
+    sys.path.insert(0, os.path.join(app.confdir, ".."))
+    from build_figures import build
+
+    build(log=logging.getLogger(__name__).info)
+
+
+def setup(app):
+    app.connect("builder-inited", draw_figures)
+
 # -- Options for todo --------------------------------------------------------
 todo_include_todos = True

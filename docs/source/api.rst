@@ -68,6 +68,27 @@ Superposition
    :undoc-members:
    :show-inheritance:
 
+Compressible Flows
+------------------
+
+Riemann Problem
+~~~~~~~~~~~~~~~
+
+.. automodule:: zefir.compressible.riemann
+   :members:
+
+Finite Volume Schemes
+~~~~~~~~~~~~~~~~~~~~~
+
+.. automodule:: zefir.compressible.euler1d
+   :members:
+
+Course Figures
+--------------
+
+.. automodule:: zefir.plotting
+   :members:
+
 GUI Components
 --------------
 

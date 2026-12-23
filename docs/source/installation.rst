@@ -7,7 +7,7 @@ Requirements
 - Python 3.10 or higher
 - NumPy >= 1.20
 - Matplotlib >= 3.5
-- PySide6 >= 6.0
+- PySide6 >= 6.0, for the interactive windows only
 
 Installing from Source
 ----------------------
@@ -23,9 +23,9 @@ Installing from Source
 
 .. code-block:: bash
 
-   pip install -e .
+   pip install -e ".[gui]"
 
-This will install all dependencies automatically.
+Without ``[gui]``, the computations and the figures work but not the interactive windows.
 
 Verifying Installation
 ----------------------

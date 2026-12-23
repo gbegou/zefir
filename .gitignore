@@ -2,3 +2,5 @@ dist
 **/__pycache__
 docs/build
 sandbox
+# Drawn by docs/build_figures.py
+docs/source/_static/figures
