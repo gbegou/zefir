@@ -18,8 +18,8 @@ où :math:`\zeta` est le **coefficient de perte de charge singulière**.
 négligeables sur les parois, régime permanent. On note
 :math:`p_g = P + \rho g z` la pression génératrice.
 
-.. figure:: /_static/cours/slide-145.jpg
-   :width: 100%
+.. figure:: /_static/figures/pertes-de-charge/elargissement_brusque.png
+   :width: 75%
    :alt: Élargissement brusque
 
    Élargissement brusque, avec les zones de fluide mort dans les angles.
@@ -67,8 +67,8 @@ L'expérience montre que la perte de charge entre :math:`S_1` et la section
 contractée :math:`\sigma` est négligeable : elle se situe entre :math:`\sigma`
 et :math:`S_2`, où l'on retrouve un élargissement brusque.
 
-.. figure:: /_static/cours/slide-147.jpg
-   :width: 100%
+.. figure:: /_static/figures/pertes-de-charge/retrecissement_brusque.png
+   :width: 75%
    :alt: Rétrécissement brusque
 
    Rétrécissement brusque et section contractée :math:`\sigma`.
@@ -95,8 +95,8 @@ Divergent ou diffuseur
 Un tel dispositif modifie la répartition des vitesses dans la section. Son
 intérêt est d'**éviter le décollement** et la formation de tourbillons.
 
-.. figure:: /_static/cours/slide-148.jpg
-   :width: 100%
+.. figure:: /_static/figures/pertes-de-charge/diffuseur.png
+   :width: 75%
    :alt: Divergent ou diffuseur
 
    Diffuseur de demi-angle :math:`\theta`.
@@ -114,8 +114,8 @@ Un diaphragme est introduit dans la conduite. Dans la section contractée
 :math:`\sigma` il se forme un jet à la vitesse :math:`\vec{v}`, qui s'élargit
 brusquement jusqu'à atteindre :math:`\vec{v}_2 = \vec{v}_1`.
 
-.. figure:: /_static/cours/slide-149.jpg
-   :width: 100%
+.. figure:: /_static/figures/pertes-de-charge/diaphragme.png
+   :width: 80%
    :alt: Diaphragme
 
    Diaphragme et section contractée.
@@ -131,8 +131,8 @@ brusquement jusqu'à atteindre :math:`\vec{v}_2 = \vec{v}_1`.
 Coudes
 ------
 
-.. figure:: /_static/cours/slide-150.jpg
-   :width: 100%
+.. figure:: /_static/figures/pertes-de-charge/coudes.png
+   :width: 95%
    :alt: Coudes
 
    Les trois types de coudes traités.

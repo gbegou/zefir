@@ -5,10 +5,11 @@ Style of the course figures: colours, fonts, sizes in centimetres, videos.
 import shutil
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Callable, ContextManager, Dict, Iterator, NamedTuple, Tuple, Union
+from typing import Any, Callable, ContextManager, Dict, Iterator, NamedTuple, Sequence, Tuple, Union
 
 import matplotlib
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 from numpy.typing import NDArray
@@ -89,6 +90,31 @@ def canvas_cm(width: float, height: float) -> Tuple[Figure, Axes]:
     return fig, ax
 
 
+def sketch(width: float, height: float) -> Tuple[Figure, Axes]:
+    """Figure without margins, to draw in centimetres, origin at the bottom left."""
+    fig = plt.figure(figsize=(width * CM, height * CM))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set(xlim=(0, width), ylim=(0, height))
+    ax.axis("off")
+    return fig, ax
+
+
+def arrow(ax: Axes, a: Sequence[float], b: Sequence[float], c: str = "k", lw: float = 1.0,
+          style: str = "-|>", ms: float = 8, z: float = 3) -> None:
+    """Arrow from a to b."""
+    ax.annotate("", b, a, zorder=z, arrowprops=dict(
+        arrowstyle=style, color=c, lw=lw, shrinkA=0, shrinkB=0, mutation_scale=ms))
+
+
+def wall(ax: Axes, x0: float, x1: float, y: float, side: int = -1, spacing: float = 0.35,
+         h: float = 0.28) -> None:
+    """Hatched wall, solid below the line (side = -1) or above."""
+    ax.plot([x0, x1], [y, y], "k", lw=1.5, zorder=4)
+    for x in np.arange(x0, x1 - 0.9 * h, spacing):
+        ax.plot([x, x + h], [y + side * h, y] if side < 0 else [y, y + h],
+                color="k", lw=0.8)
+
+
 def draw_mesh(ax: Axes, nodes: NDArray, color: str = "k", lw: float = 0.35, **kwargs: Any) -> None:
     """Lines of a structured mesh, nodes of shape (nj, ni, 2)."""
     x, y = nodes[..., 0], nodes[..., 1]
@@ -149,7 +175,7 @@ def find_ffmpeg() -> str:
 
 
 __all__ = [
-    "Animation", "BLUE", "CM", "COURSE_STYLE", "GREEN", "GREY", "RED",
+    "Animation", "BLUE", "CM", "COURSE_STYLE", "GREEN", "GREY", "RED", "arrow",
     "canvas_cm", "course_style", "decimal", "draw_mesh", "figure_cm", "figure_language",
-    "find_ffmpeg", "tr",
+    "find_ffmpeg", "sketch", "tr", "wall",
 ]

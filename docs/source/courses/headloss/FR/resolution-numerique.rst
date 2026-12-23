@@ -42,8 +42,8 @@ et :math:`x_{i+1}` est choisi tel que :math:`y_i(x_{i+1}) = 0`, d'où
 
       x_{i+1} = x_i - \frac{f(x_i)}{f'(x_i)}
 
-.. figure:: /_static/cours/slide-137.jpg
-   :width: 100%
+.. figure:: /_static/figures/pertes-de-charge/newton_raphson.png
+   :width: 70%
    :alt: Méthode de Newton-Raphson
 
    Construction géométrique des itérés de Newton-Raphson.
@@ -64,8 +64,8 @@ coefficient directeur entre les deux derniers points évalués :
 
    f'(x_i) \simeq \frac{f(x_i) - f(x_{i-1})}{x_i - x_{i-1}}
 
-.. figure:: /_static/cours/slide-138.jpg
-   :width: 100%
+.. figure:: /_static/figures/pertes-de-charge/secante.png
+   :width: 70%
    :alt: Méthode de la sécante
 
    Variante de la sécante.

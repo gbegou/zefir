@@ -107,18 +107,20 @@ Expérimentalement, :math:`\Delta H_r` est proportionnel à :math:`L/D`, d'où
 Effets de la rugosité de paroi
 ------------------------------
 
-.. figure:: /_static/cours/slide-125.jpg
-   :width: 100%
-   :alt: Expériences de Nikuradse
+.. figure:: /_static/figures/pertes-de-charge/nikuradse.png
+   :width: 80%
+   :alt: Lois de Nikuradse
 
-   Nikuradse J., 1933, *Laws of flow in rough pipes*, NACA — relation entre
-   :math:`\log(100\Lambda)` et :math:`\log Re` pour différentes rugosités.
+   Relation entre :math:`\log(100\Lambda)` et :math:`\log Re` pour différentes
+   rugosités relatives, tracée avec les lois de Nikuradse J., 1933, *Laws of
+   flow in rough pipes*, NACA. :math:`r` est le rayon du tube, :math:`k` la
+   taille des grains de sable.
 
 Régimes d'écoulement
 --------------------
 
-.. figure:: /_static/cours/slide-126.jpg
-   :width: 100%
+.. figure:: /_static/figures/pertes-de-charge/regimes_frottement.png
+   :width: 90%
    :alt: Régimes d'écoulement
 
    Les trois régimes en échelle logarithmique.
@@ -149,12 +151,39 @@ Diagramme de Moody
 Le diagramme de Moody regroupe tous les régimes sur un même graphe
 :math:`\Lambda = \Lambda(Re, \varepsilon/D)`.
 
-.. figure:: /_static/cours/slide-127.jpg
+.. figure:: /_static/figures/pertes-de-charge/moody.png
    :width: 100%
    :alt: Diagramme de Moody
 
-   Diagramme de Moody, avec la table des rugosités :math:`\varepsilon` par
-   matériau.
+   Diagramme de Moody, tracé avec la formule de Colebrook-White. La courbe en
+   tirets marque le début du régime rugueux.
+
+.. list-table:: Rugosité de quelques matériaux
+   :header-rows: 1
+   :widths: 65 35
+
+   * - Matériau
+     - :math:`\varepsilon` (mm)
+   * - Béton grossier
+     - 0,25
+   * - Béton neuf lisse
+     - 0,025
+   * - Tube laminé
+     - 0,0025
+   * - Verre, Plexiglas
+     - 0,0025
+   * - Fer, fonte
+     - 0,15
+   * - Égout usé
+     - 3,0
+   * - Acier, revêtement ciment
+     - 0,1
+   * - Acier rouillé
+     - 0,5
+   * - Acier de construction ou forgé
+     - 0,025
+   * - Canalisation d'eau usée
+     - 1,0
 
 Calcul de :math:`\Lambda`
 -------------------------

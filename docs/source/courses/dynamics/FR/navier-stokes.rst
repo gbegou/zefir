@@ -48,8 +48,8 @@ efforts visqueux font intervenir le **tenseur des contraintes visqueuses**
 
    \vec{F}_v = \oiint_{\partial V} \overline{\overline{\sigma_v}} \cdot \vec{n}\, \mathrm{d}S
 
-.. figure:: /_static/cours/slide-081.jpg
-   :width: 100%
+.. figure:: /_static/figures/dynamique/efforts_volume_fluide.png
+   :width: 75%
    :alt: Efforts s'appliquant à un volume de fluide
 
    Efforts volumiques et surfaciques sur un volume de fluide.

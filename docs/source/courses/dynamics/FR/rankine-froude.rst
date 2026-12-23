@@ -20,8 +20,8 @@ Hypothèses
 - hélice en translation uniforme ;
 - pressions et vitesses uniformes loin en amont et en aval.
 
-.. figure:: /_static/cours/slide-092.jpg
-   :width: 100%
+.. figure:: /_static/figures/dynamique/helice_rankine_froude.png
+   :width: 85%
    :alt: Tube de courant traversant le disque d'hélice
 
    Tube de courant, évolution de la vitesse et saut de pression au passage du
@@ -75,12 +75,6 @@ la théorie :
    La vitesse au disque est la **moyenne** des vitesses amont et aval. La
    moitié de l'accélération du fluide a donc déjà eu lieu en amont du disque,
    l'autre moitié se produit en aval.
-
-.. figure:: /_static/cours/slide-091.jpg
-   :width: 100%
-   :alt: Rankine et Froude
-
-   William Rankine (1820-1872) et Robert Edmund Froude (1846-1924).
 
 Modélisation en CFD
 -------------------

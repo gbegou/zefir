@@ -68,11 +68,12 @@ En cartésien, avec :math:`\mathrm{d}\vec{l} = (\mathrm{d}x, \mathrm{d}y, \mathr
    v_z\,\mathrm{d}x - v_x\,\mathrm{d}z = 0, \quad
    v_x\,\mathrm{d}y - v_y\,\mathrm{d}x = 0
 
-.. figure:: /_static/cours/slide-010.jpg
-   :width: 100%
+.. figure:: /_static/figures/cinematique/ligne_courant.png
+   :width: 80%
    :alt: Définition de la ligne de courant
 
-   Ligne de courant : tangente en chaque point au vecteur vitesse.
+   Ligne de courant : tangente en chaque point au vecteur vitesse, au même
+   instant :math:`t`.
 
 Tube de courant
 ^^^^^^^^^^^^^^^
@@ -84,8 +85,8 @@ infiniment petite, on parle de **filet de courant**.
 Une propriété essentielle en découle : le fluide ne traverse pas la paroi d'un
 tube de courant, puisque la vitesse y est partout tangente.
 
-.. figure:: /_static/cours/slide-011.jpg
-   :width: 100%
+.. figure:: /_static/figures/cinematique/tube_courant.png
+   :width: 80%
    :alt: Tube de courant
 
    Tube de courant s'appuyant sur un contour fermé.
@@ -96,11 +97,12 @@ Trajectoire
 Une **trajectoire** est l'ensemble des positions occupées par une **même**
 particule :math:`M` au cours du temps. C'est une notion lagrangienne.
 
-.. figure:: /_static/cours/slide-012.jpg
-   :width: 100%
+.. figure:: /_static/figures/cinematique/trajectoire.png
+   :width: 80%
    :alt: Trajectoire d'une particule fluide
 
-   Trajectoire : positions successives d'une même particule.
+   Trajectoire : positions successives d'une même particule, à des instants
+   différents.
 
 Ligne d'émission
 ^^^^^^^^^^^^^^^^
@@ -109,8 +111,8 @@ Une **ligne d'émission** est l'ensemble des positions, à un instant donné, de
 toutes les particules passées par un même point. C'est ce que matérialise un
 filet de colorant ou de fumée injecté en un point fixe.
 
-.. figure:: /_static/cours/slide-013.jpg
-   :width: 100%
+.. figure:: /_static/figures/cinematique/ligne_emission.png
+   :width: 80%
    :alt: Ligne d'émission
 
    Ligne d'émission : particules ayant transité par un même point.
@@ -121,11 +123,14 @@ filet de colorant ou de fumée injecté en un point fixe.
    fondamental :** en écoulement *permanent*, lignes de courant, lignes
    d'émission et trajectoires sont confondues.
 
-.. figure:: /_static/cours/slide-014.jpg
+.. figure:: /_static/figures/cinematique/trajectoire_ligne_courant.png
    :width: 100%
    :alt: Comparaison trajectoire et ligne de courant
 
-   Trajectoire et ligne de courant ne coïncident qu'en régime permanent.
+   Écoulement instationnaire uniforme, dont la direction oscille au cours du
+   temps : lignes de courant à l'instant :math:`t`, trajectoire de la première
+   particule émise et ligne d'émission. Les trois ne coïncident qu'en régime
+   permanent.
 
 Vorticité
 ---------
@@ -157,11 +162,13 @@ Un écoulement tel que :math:`\vec{\Omega} = \vec{0}` partout est dit
 **irrotationnel**. C'est l'hypothèse centrale du chapitre
 :doc:`potentiel-fonction-courant`.
 
-.. figure:: /_static/cours/slide-016.jpg
-   :width: 100%
-   :alt: Rotationnel de vitesse
+.. figure:: /_static/figures/cinematique/rotationnel.png
+   :width: 90%
+   :alt: Rotation solide et tourbillon libre
 
-   Interprétation du rotationnel de vitesse.
+   Particules qui suivent un cercle : elles tournent sur elles-mêmes dans la
+   rotation solide, pas dans le tourbillon libre, irrotationnel en dehors de
+   son centre.
 
 Circulation
 -----------
@@ -185,8 +192,8 @@ surface :math:`S` s'appuyant sur :math:`\mathcal{C}` :
 La circulation joue un rôle central dans la portance : elle réapparaît au
 chapitre :doc:`cylindre` sous la forme du théorème de Kutta-Joukowski.
 
-.. figure:: /_static/cours/slide-017.jpg
-   :width: 100%
+.. figure:: /_static/figures/cinematique/circulation.png
+   :width: 55%
    :alt: Notion de circulation
 
    Circulation du vecteur vitesse le long d'un contour fermé.
@@ -212,9 +219,3 @@ Types d'écoulements
      - viscosité négligée, :math:`\mu = 0`
    * - plan (bidimensionnel)
      - :math:`v_z = 0` et :math:`\partial / \partial z = 0`
-
-.. figure:: /_static/cours/slide-018.jpg
-   :width: 100%
-   :alt: Quelques types d'écoulements
-
-   Classification des écoulements.
