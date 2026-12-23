@@ -6,6 +6,4 @@ sandbox
 docs/source/_static/figures
 # Exported by docs/build_notebooks.py
 docs/source/_static/notebooks
-# Compiled by Sphinx
-*.mo
 __marimo__
