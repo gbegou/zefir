@@ -56,7 +56,8 @@ change in one of them:
 ```bash
 python docs/check_translations.py
 ```
-lists the translations that are late, or do not have the same number of equations.
+lists the pages changed in one language only, in either direction, and those that do
+not have the same number of equations.
 The texts of the figures are translated in their scripts, with `zefir.plotting.tr`.
 
 ## Notebooks
