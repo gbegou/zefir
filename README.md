@@ -46,6 +46,13 @@ python docs/build_figures.py --output my_slides   # everything, in another folde
 Videos need ffmpeg, or `pip install imageio-ffmpeg`. Building the documentation
 draws what is missing.
 
+## Notebooks
+The [marimo](https://marimo.io) notebooks of `docs/notebooks` become pages with
+sliders in the documentation. To work on one:
+```bash
+marimo edit docs/notebooks/shock_tube.py
+```
+
 ## Project organization
 - `zefir/potential`: potential flows
 - `zefir/compressible`: exact Riemann solution, 1D finite volume schemes, air at equilibrium
@@ -56,6 +63,7 @@ draws what is missing.
 - `zefir/plotting`: style of the course figures, videos
 - `zefir/gui`: interactive windows
 - `docs/figures`, `docs/animations`: scripts of the course figures and videos
+- `docs/notebooks`: notebooks published as pages with sliders
 - `docs/source/_static/interactive`: interactive pages (JavaScript), readable without Internet
 - `docs/source`: documentation and courses
 

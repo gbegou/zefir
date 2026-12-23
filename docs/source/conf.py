@@ -99,8 +99,19 @@ def draw_figures(app):
     build(log=logging.getLogger(__name__).info)
 
 
+def export_notebooks(app):
+    """Export the notebooks as pages with sliders."""
+    from sphinx.util import logging
+
+    sys.path.insert(0, os.path.join(app.confdir, ".."))
+    from build_notebooks import build
+
+    build(log=logging.getLogger(__name__).info)
+
+
 def setup(app):
     app.connect("builder-inited", draw_figures)
+    app.connect("builder-inited", export_notebooks)
 
 # -- Options for todo --------------------------------------------------------
 todo_include_todos = True
