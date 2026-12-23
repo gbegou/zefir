@@ -6,22 +6,22 @@ This directory contains unit tests for the potential flow implementations.
 
 ### Run all flow tests
 ```bash
-pytest zefir/potential/flows/tests -v
+pytest zefir/potential/complex/tests -v
 ```
 
 ### Run with coverage
 ```bash
-pytest zefir/potential/flows/tests --cov=zefir.potential.complex --cov-report=html
+pytest zefir/potential/complex/tests --cov=zefir.potential.complex --cov-report=html
 ```
 
 ### Run specific test file
 ```bash
-pytest zefir/potential/flows/tests/test_uniform.py -v
+pytest zefir/potential/complex/tests/test_uniform.py -v
 ```
 
 ### Run specific test
 ```bash
-pytest zefir/potential/flows/tests/test_uniform.py::TestUniformFlow::test_creation -v
+pytest zefir/potential/complex/tests/test_uniform.py::TestUniformFlow::test_creation -v
 ```
 
 ## Test Structure
@@ -33,6 +33,7 @@ pytest zefir/potential/flows/tests/test_uniform.py::TestUniformFlow::test_creati
 - `test_vortex.py` - Tests for SingularVortexFlow
 - `test_power.py` - Tests for PowerFlow
 - `test_superposition.py` - Tests for PotentialSuperposition
+- `test_joukowski.py` - Tests for JoukowskiTransform
 
 ## Test Coverage
 
@@ -43,7 +44,4 @@ All tests verify:
 - ✅ Edge cases (singularities, invalid inputs)
 - ✅ Derivative levels (0 and 1)
 
-## CI/CD
-
-Tests are automatically run on every push to the main branch via GitLab CI/CD.
-See `.gitlab-ci.yml` for configuration.
+Continuous integration: see `TESTING.md`.

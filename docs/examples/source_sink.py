@@ -19,7 +19,7 @@ flow = PotentialSuperposition([source, sink])
 # Create a grid
 x = np.linspace(-2, 2, 150)
 y = np.linspace(-2, 2, 150)
-X, Y = np.meshgrid(x, y, indexing='ij')
+X, Y = np.meshgrid(x, y)
 Z = X + 1j * Y
 
 # Evaluate

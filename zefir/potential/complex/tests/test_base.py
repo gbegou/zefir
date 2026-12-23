@@ -3,6 +3,7 @@
 import numpy as np
 import pytest
 from zefir.potential.complex.base import FlowMetadata, ComplexPotential
+from zefir.potential import SingularSourceFlow, SingularVortexFlow
 from zefir.typing import FrameType, ParamType
 
 
@@ -80,3 +81,20 @@ class TestComplexPotential:
         flow = ComplexPotential()
         flow.update_parameters({"nonexistent": 1.0})
         # Should not raise an error
+
+class TestCylindricalFrame:
+    """Velocity components (vr, vtheta) in the cylindrical frame."""
+
+    z = 2.0 * np.exp(1j * np.array([0.0, 0.7, np.pi / 2, 2.5, -1.2]))
+
+    def test_source_is_radial(self):
+        """A source has vr = q/(2 pi r) and vtheta = 0."""
+        v = SingularSourceFlow(3.0, (0.0, 0.0)).velocity(self.z, FrameType.CYLINDRICAL)
+        np.testing.assert_allclose(v.real, 3.0 / (4 * np.pi))
+        np.testing.assert_allclose(v.imag, 0.0, atol=1e-14)
+
+    def test_vortex_is_azimuthal(self):
+        """A vortex has vr = 0 and vtheta = Gamma/(2 pi r)."""
+        v = SingularVortexFlow(3.0, (0.0, 0.0)).velocity(self.z, FrameType.CYLINDRICAL)
+        np.testing.assert_allclose(v.real, 0.0, atol=1e-14)
+        np.testing.assert_allclose(v.imag, 3.0 / (4 * np.pi))

@@ -1,7 +1,0 @@
-# Main CI configuration - includes modular job definitions
-include:
-  - local: '.gitlab-ci/stages.yml'
-  - local: '.gitlab-ci/build.yml'
-  - local: '.gitlab-ci/tests.yml'
-  - local: '.gitlab-ci/docs.yml'
-  - local: '.gitlab-ci/deploy.yml'

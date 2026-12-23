@@ -15,7 +15,7 @@ flow = UniformFlow(infinite_velocity=(1.0, 0.0))
 # Create a grid for evaluation
 x = np.linspace(-2, 2, 100)
 y = np.linspace(-2, 2, 100)
-X, Y = np.meshgrid(x, y, indexing='ij')
+X, Y = np.meshgrid(x, y)
 Z = X + 1j * Y
 
 # Evaluate the flow

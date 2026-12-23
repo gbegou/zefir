@@ -35,7 +35,7 @@ To launch the GUI:
 
 .. code-block:: python
 
-    from zefir.potential import PotentialFlowGUI
+    from zefir.gui.potential import PotentialFlowGUI
     import sys
     from PySide6.QtWidgets import QApplication
 
@@ -48,7 +48,7 @@ Or simply:
 
 .. code-block:: python
 
-    from zefir.potential import main
+    from zefir.gui.potential import main
     main()
 
 Command Line Usage

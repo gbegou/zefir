@@ -7,7 +7,7 @@ name = "zefir"
 dynamic = ["version"]
 description = 'ZEFIR provides Engineering students with Fluid mechanics Instructional Resources'
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 license = "MIT"
 keywords = []
 authors = [
@@ -16,24 +16,26 @@ authors = [
 classifiers = [
   "Development Status :: 4 - Beta",
   "Programming Language :: Python",
-  "Programming Language :: Python :: 3.8",
-  "Programming Language :: Python :: 3.9",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: Implementation :: CPython",
   "Programming Language :: Python :: Implementation :: PyPy",
 ]
 dependencies = [
-    "numpy>=1.20,<2.0",
+    "numpy>=1.20",
     "matplotlib>=3.5",
     "PySide6>=6.0",
 ]
 
 [project.optional-dependencies]
-dev = [
+test = [
     "pytest>=8.0",
-    "pytest-cov>=5.0,<7.0",
+    "pytest-cov>=5.0",
+]
+dev = [
+    "zefir[test]",
     "sphinx>=8.0",
     "pydata-sphinx-theme>=0.15",
     "sphinx-autodoc-typehints>=2.0",
@@ -41,13 +43,13 @@ dev = [
 ]
 
 [project.urls]
-Documentation = "https://gitlab.com/gbegou/zefir/-/blob/main/README.md"
-License = "https://gitlab.com/gbegou/zefir/-/blob/main/LICENSE"
-Issues = "https://gitlab.com/gbegou/zefir/issues"
-Source = "https://gitlab.com/gbegou/zefir"
+Documentation = "https://gbegou.github.io/zefir/"
+License = "https://github.com/gbegou/zefir/blob/main/LICENSE"
+Issues = "https://github.com/gbegou/zefir/issues"
+Source = "https://github.com/gbegou/zefir"
 
 [project.scripts]
-zefir = "zefir.potential:run_gui"
+zefir = "zefir.__main__:main"
 
 [tool.hatch.version]
 path = "zefir/__about__.py"

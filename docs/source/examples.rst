@@ -53,7 +53,7 @@ The example Python scripts can be viewed directly in the repository:
 
 .. code-block:: bash
 
-   # View on GitLab
-   https://gitlab.com/gbegou/zefir/-/tree/main/docs/examples
+   # View on GitHub
+   https://github.com/gbegou/zefir/tree/main/docs/examples
 
 Or browse the local ``docs/examples/`` directory.

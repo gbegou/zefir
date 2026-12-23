@@ -3,11 +3,12 @@
 Chapitre 2 — Dynamique des fluides
 ==================================
 
-.. warning::
 
-   Chapitre en cours de rédaction. La structure et les résultats principaux
-   sont en place ; les démonstrations détaillées restent à reprendre depuis le
-   support PowerPoint (planches 72 à 105).
+Le chapitre précédent décrivait le mouvement sans en chercher les causes. On
+s'attaque ici aux efforts : le théorème de transport de Reynolds fournit
+l'outil de dérivation sur un domaine mobile, dont découlent l'équation de
+Navier-Stokes, puis — par simplifications successives — l'équation d'Euler, le
+théorème de Bernoulli et sa généralisation de Cotton-Fortier.
 
 .. toctree::
    :maxdepth: 2

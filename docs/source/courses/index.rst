@@ -5,6 +5,9 @@ Cours de mécanique des fluides
 
 Cours de Guillaume Bégou dispensé dans le cadre du cursus ingénieur de l'ESTACA.
 
+Textes et figures sous licence `CC BY-NC-ND 4.0
+<https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr>`_.
+
 
 .. toctree::
    :maxdepth: 2
