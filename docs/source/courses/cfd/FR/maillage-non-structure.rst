@@ -10,7 +10,7 @@ nœuds :
 - en 2D : triangles, quadrilatères ou polygones ;
 - en 3D : tétraèdres, hexaèdres, prismes, pyramides ou polyèdres.
 
-.. figure:: /_static/cours/cfd/non_structure.png
+.. figure:: /_static/figures/cfd/non_structure.png
    :width: 55%
    :alt: Maillage triangulaire autour d'un profil
 
@@ -35,11 +35,11 @@ triangles est maximisé.
 .. list-table::
    :widths: 50 50
 
-   * - .. figure:: /_static/cours/cfd/delaunay_non.png
+   * - .. figure:: /_static/figures/cfd/delaunay_non.png
           :alt: Un nœud est à l'intérieur du cercle circonscrit
 
           Critère non respecté
-     - .. figure:: /_static/cours/cfd/delaunay_oui.png
+     - .. figure:: /_static/figures/cfd/delaunay_oui.png
           :alt: Aucun nœud à l'intérieur du cercle circonscrit
 
           Critère respecté
@@ -58,15 +58,15 @@ domaine.
 .. list-table::
    :widths: 33 34 33
 
-   * - .. figure:: /_static/cours/cfd/poly_1.png
+   * - .. figure:: /_static/figures/cfd/poly_1.png
           :alt: Maillage triangulaire initial
 
           Triangles
-     - .. figure:: /_static/cours/cfd/poly_2.png
+     - .. figure:: /_static/figures/cfd/poly_2.png
           :alt: Barycentres reliés autour des nœuds intérieurs
 
           Barycentres reliés
-     - .. figure:: /_static/cours/cfd/poly_3.png
+     - .. figure:: /_static/figures/cfd/poly_3.png
           :alt: Maillage polygonal final
 
           Maillage polygonal
@@ -98,11 +98,11 @@ des tétraèdres dans le reste du domaine.
 .. list-table::
    :widths: 42 58
 
-   * - .. figure:: /_static/cours/cfd/tetra_paroi.png
+   * - .. figure:: /_static/figures/cfd/tetra_paroi.png
           :alt: Couche limite maillée en triangles
 
           Triangles déformés à la paroi
-     - .. figure:: /_static/cours/cfd/hybride.png
+     - .. figure:: /_static/figures/cfd/hybride.png
           :alt: Maillage hybride autour d'un profil
 
           Maillage hybride
@@ -114,7 +114,7 @@ Les nœuds sont équidistants et les mailles sont des carrés (2D) ou des cubes 
 raffinement local divise les mailles en sous-mailles : on parle de *quadtree* en 2D et
 d'*octree* en 3D. Le procédé peut être automatisé.
 
-.. figure:: /_static/cours/cfd/cartesien_raffinements.png
+.. figure:: /_static/figures/cfd/cartesien_raffinements.png
    :width: 65%
    :alt: Quatre niveaux de raffinement cartésien
 
@@ -131,11 +131,11 @@ Les parois courbes demandent un traitement spécial :
 .. list-table::
    :widths: 50 50
 
-   * - .. figure:: /_static/cours/cfd/frontiere_immergee.png
+   * - .. figure:: /_static/figures/cfd/frontiere_immergee.png
           :alt: Frontière en marches d'escalier ou immergée
 
           Marches d'escalier ou IBM (points)
-     - .. figure:: /_static/cours/cfd/cut_cell.png
+     - .. figure:: /_static/figures/cfd/cut_cell.png
           :alt: Mailles coupées par la paroi
 
           Cut-cells

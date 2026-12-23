@@ -77,7 +77,7 @@ on l'exprime avec la vitesse de frottement :math:`u_\tau = \sqrt{\tau_p/\rho}` :
    U^+ = \frac{u}{u_\tau}, \qquad y^+ = \frac{y\,u_\tau}{\nu}, \qquad
    U^+ = \frac{1}{0{,}41}\ln y^+ + 5{,}0 \quad\text{(zone log)}
 
-.. figure:: /_static/cours/cfd/loi_paroi.png
+.. figure:: /_static/figures/cfd/loi_paroi.png
    :width: 65%
    :alt: Loi de paroi
 
@@ -111,11 +111,11 @@ résolution de cette zone. Deux approches existent.
 .. list-table::
    :widths: 50 50
 
-   * - .. figure:: /_static/cours/cfd/paroi_bas_re.png
+   * - .. figure:: /_static/figures/cfd/paroi_bas_re.png
           :alt: Maillage de paroi pour un modèle bas-Reynolds
 
           Modèle bas-Reynolds
-     - .. figure:: /_static/cours/cfd/paroi_lois.png
+     - .. figure:: /_static/figures/cfd/paroi_lois.png
           :alt: Maillage de paroi pour une loi de paroi
 
           Loi de paroi

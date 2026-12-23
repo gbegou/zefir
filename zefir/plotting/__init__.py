@@ -4,11 +4,13 @@ Style of the course figures: colours, fonts, sizes in centimetres, videos.
 
 import shutil
 from pathlib import Path
-from typing import Any, Callable, ContextManager, Dict, NamedTuple, Union
+from typing import Any, Callable, ContextManager, Dict, NamedTuple, Tuple, Union
 
 import matplotlib
 import matplotlib.pyplot as plt
+from matplotlib.axes import Axes
 from matplotlib.figure import Figure
+from numpy.typing import NDArray
 
 BLUE = "#00509A"
 RED = "#C00000"
@@ -46,6 +48,27 @@ def figure_cm(width: float, height: float, **kwargs: Any) -> Figure:
     """New figure with its size in centimetres, as in PowerPoint."""
     kwargs.setdefault("dpi", 300)
     return plt.figure(figsize=(width * CM, height * CM), **kwargs)
+
+
+def canvas_cm(width: float, height: float) -> Tuple[Figure, Axes]:
+    """
+    Figure without margins, to draw in centimetres.
+
+    The origin is at the top left, as in PowerPoint: y goes down. The image is
+    about 2400 pixels wide, for the thin lines of the meshes.
+    """
+    fig = figure_cm(width, height, dpi=min(600, max(200, int(2400 / (width * CM)))))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set(xlim=(0, width), ylim=(height, 0))
+    ax.axis("off")
+    return fig, ax
+
+
+def draw_mesh(ax: Axes, nodes: NDArray, color: str = "k", lw: float = 0.35, **kwargs: Any) -> None:
+    """Lines of a structured mesh, nodes of shape (nj, ni, 2)."""
+    x, y = nodes[..., 0], nodes[..., 1]
+    ax.plot(x, y, color=color, lw=lw, solid_capstyle="round", **kwargs)
+    ax.plot(x.T, y.T, color=color, lw=lw, **kwargs)
 
 
 class Animation(NamedTuple):
@@ -102,5 +125,5 @@ def find_ffmpeg() -> str:
 
 __all__ = [
     "Animation", "BLUE", "CM", "COURSE_STYLE", "GREEN", "GREY", "RED",
-    "course_style", "figure_cm", "find_ffmpeg",
+    "canvas_cm", "course_style", "draw_mesh", "figure_cm", "find_ffmpeg",
 ]

@@ -23,7 +23,7 @@ The code is licensed under the **MIT License** — you are free to use, modify,
 and share it, provided the license notice is included. See the
 [LICENSE](./LICENSE) file for details.
 
-The course texts and figures in `docs/source/courses` and `docs/source/_static/cours`, and the images drawn for them, are licensed under
+The course texts in `docs/source/courses`, and the figures and videos drawn for them, are licensed under
 **CC BY-NC-ND 4.0** (attribution, no commercial use, no modified versions).
 See their [LICENSE](./docs/source/courses/LICENSE) file.
 
@@ -48,7 +48,8 @@ draws what is missing.
 
 ## Project organization
 - `zefir/potential`: potential flows
-- `zefir/compressible`: exact Riemann solution, 1D finite volume schemes
+- `zefir/compressible`: exact Riemann solution, 1D finite volume schemes, air at equilibrium
+- `zefir/mesh`: structured, unstructured and Cartesian meshes, skewness
 - `zefir/numerics`: 1D advection, time schemes, steady residual
 - `zefir/boundary_layer`: Falkner-Skan, Levy-Lees, turbulent profile, compressibility
 - `zefir/plotting`: style of the course figures, videos

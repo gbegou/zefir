@@ -10,15 +10,15 @@ domaine, la résolution par le **solveur**, puis le **post-traitement**.
 .. list-table::
    :widths: 33 34 33
 
-   * - .. figure:: /_static/cours/cfd/intro_geometrie.png
+   * - .. figure:: /_static/figures/cfd/intro_geometrie.png
           :alt: Géométrie d'un profil
 
           Géométrie
-     - .. figure:: /_static/cours/cfd/intro_maillage.png
+     - .. figure:: /_static/figures/cfd/intro_maillage.png
           :alt: Maillage autour du profil
 
           Maillage
-     - .. figure:: /_static/cours/cfd/intro_champ.png
+     - .. figure:: /_static/figures/cfd/intro_champ.png
           :alt: Champ calculé autour du profil
 
           Post-traitement

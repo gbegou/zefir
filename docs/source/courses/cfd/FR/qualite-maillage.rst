@@ -17,15 +17,15 @@ La *skewness* (distorsion) quantifie la qualité d'une maille, de 0 (maille idé
 .. list-table::
    :widths: 30 35 35
 
-   * - .. figure:: /_static/cours/cfd/skew_rectangle.png
+   * - .. figure:: /_static/figures/cfd/skew_rectangle.png
           :alt: Rectangle
 
           Skewness 0
-     - .. figure:: /_static/cours/cfd/skew_parallelogramme.png
+     - .. figure:: /_static/figures/cfd/skew_parallelogramme.png
           :alt: Parallélogramme
 
           Angles minimal et maximal
-     - .. figure:: /_static/cours/cfd/skew_quadrilatere.png
+     - .. figure:: /_static/figures/cfd/skew_quadrilatere.png
           :alt: Quadrilatère d'angles 45, 65, 100 et 150 degrés
 
           Skewness 0,67
@@ -38,18 +38,18 @@ sphère) circonscrit :
    \text{skewness} = \frac{\text{taille optimale} - \text{taille réelle}}
      {\text{taille optimale}}
 
-.. figure:: /_static/cours/cfd/skew_triangle.png
+.. figure:: /_static/figures/cfd/skew_triangle.png
    :width: 45%
    :alt: Maille réelle et maille optimale dans le même cercle circonscrit
 
 .. list-table:: Deux maillages d'un même domaine
    :widths: 50 50
 
-   * - .. figure:: /_static/cours/cfd/skew_maillage_tri.png
+   * - .. figure:: /_static/figures/cfd/skew_maillage_tri.png
           :alt: Domaine maillé en triangles
 
           Triangles, pire skewness 0,517
-     - .. figure:: /_static/cours/cfd/skew_maillage_quad.png
+     - .. figure:: /_static/figures/cfd/skew_maillage_quad.png
           :alt: Domaine maillé en quadrilatères
 
           Quadrilatères, pire skewness 0,590
@@ -66,7 +66,7 @@ maillage qui ne l'est pas.
 
 Ces recommandations peuvent être relâchées dans les régions d'écoulement uniforme.
 
-.. figure:: /_static/cours/cfd/recommandations.png
+.. figure:: /_static/figures/cfd/recommandations.png
    :width: 60%
    :alt: Mailles déformées et variation brutale de taille
 
