@@ -47,15 +47,17 @@ Videos need ffmpeg, or `pip install imageio-ffmpeg`. Building the documentation
 draws what is missing.
 
 ## Languages
-The documentation is published in French, and in English in its `en` folder. The
-courses are written in French and the other pages in English. Translations are in
-`docs/locales/<language>`, one paragraph after the other. After a change in a page:
+A page and its translation are two complete files:
+- course chapters: `FR/page.rst` and `EN/page.rst`, with the same name
+- other pages: `page.rst` and `page_fr.rst` or `page_en.rst`
+
+The language link at the top of the site finds the other file by its name. After a
+change in one of them:
 ```bash
-python docs/update_translations.py
+python docs/check_translations.py
 ```
-lists what is to be translated again; until then, the paragraph is shown in its
-original language. The texts of the figures are translated in their scripts, with
-`zefir.plotting.tr`.
+lists the translations that are late, or do not have the same number of equations.
+The texts of the figures are translated in their scripts, with `zefir.plotting.tr`.
 
 ## Notebooks
 The [marimo](https://marimo.io) notebooks of `docs/notebooks` become pages with

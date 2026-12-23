@@ -29,14 +29,7 @@ extensions = [
 templates_path = ['_templates']
 exclude_patterns = []
 
-# Two sites are built from the same pages: this one, and the English one with
-# `sphinx-build -D language=en docs/source <output>/en`. The courses are written
-# in French and the other pages in English; see docs/update_translations.py.
-language = 'fr'
-locale_dirs = ['../locales']
-gettext_compact = False
-gettext_location = False
-gettext_uuid = False
+language = 'en'
 
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
@@ -52,6 +45,7 @@ html_theme_options = {
     "navbar_center": ["navbar-nav"],
     "navbar_end": ["navbar-icon-links"],
     "navbar_persistent": ["language-switch", "search-button"],
+    "header_links_before_dropdown": 7,
     "footer_start": ["copyright", "sphinx-version"],
     "show_prev_next": True,
     "logo": {
@@ -60,6 +54,29 @@ html_theme_options = {
         "alt_text": "zefir",
     },
 }
+
+# -- Languages ---------------------------------------------------------------
+# A page and its translation are two files: FR/page.rst and EN/page.rst in the
+# courses, otherwise page.rst and page_fr.rst or page_en.rst.
+def translation(page, pages):
+    """Name of the same page in the other language, or None."""
+    names = [page.replace("/FR/", "/EN/"), page.replace("/EN/", "/FR/"),
+             page + "_fr", page + "_en", page.removesuffix("_fr"), page.removesuffix("_en")]
+    return next((name for name in names if name != page and name in pages), None)
+
+
+def add_language(app, page, template, context, doctree):
+    """Language of the page, and link to the other one, for the templates."""
+    in_french = (page.endswith("_fr") or "/FR/" in page
+                 or page.startswith("courses/") and "/EN/" not in page
+                 and not page.endswith("_en"))
+    context["language"] = "fr" if in_french else "en"
+    context["other_language"] = "en" if in_french else "fr"
+    default = "index_fr"
+    if page.startswith("courses/"):
+        default = "courses/index_en" if in_french else "courses/index"
+    context["other_page"] = translation(page, app.env.found_docs) or default
+
 
 # HTML context
 html_context = {
@@ -120,6 +137,7 @@ def export_notebooks(app):
 def setup(app):
     app.connect("builder-inited", draw_figures)
     app.connect("builder-inited", export_notebooks)
+    app.connect("html-page-context", add_language)
 
 # -- Options for todo --------------------------------------------------------
 todo_include_todos = True

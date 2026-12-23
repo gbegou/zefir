@@ -1,6 +1,4 @@
-{# Link to the same page in the other language: French at the root, English in en/ #}
-{%- if language == "en" %}
-<a class="nav-link" lang="fr" hreflang="fr" href="{{ content_root }}../{{ pagename }}{{ file_suffix }}">Français</a>
-{%- else %}
-<a class="nav-link" lang="en" hreflang="en" href="{{ content_root }}en/{{ pagename }}{{ file_suffix }}">English</a>
-{%- endif %}
+{# Link to the same page in the other language, or to the start of its pages (see conf.py) #}
+<a class="nav-link" lang="{{ other_language }}" hreflang="{{ other_language }}" href="{{ pathto(other_page) }}">
+  {{- "Français" if other_language == "fr" else "English" -}}
+</a>
